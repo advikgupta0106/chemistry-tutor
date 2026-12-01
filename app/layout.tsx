@@ -1,13 +1,29 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
+import ThemeSync from "@/components/ThemeSync";
 import { SITE_URL } from "@/lib/siteUrl";
+import { THEME_SCRIPT } from "@/lib/themeScript";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
+});
+
+// Headings.
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
+// Formulas.
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 const SITE_NAME = "Atomica";
@@ -59,8 +75,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased`}>
+    // The script below sets data-theme before React loads, so <html> is
+    // expected to differ from the server's markup.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className={`${inter.variable} ${poppins.variable} ${jetbrains.variable} font-sans antialiased`}>
+        <ThemeSync />
         {children}
         <Analytics />
       </body>

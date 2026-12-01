@@ -110,7 +110,7 @@ export default function PrecipitationScene({ anim, progress, uid }: SceneProps) 
 
       {bubbledIn ? (
         <>
-          <path d={`M150,10 L150,22 L${originX + 4},22 L${originX + 4},${BEAKER.bottom - 14}`} fill="none" stroke="#6b6478" strokeWidth={2.5} />
+          <path d={`M150,10 L150,22 L${originX + 4},22 L${originX + 4},${BEAKER.bottom - 14}`} fill="none" stroke="var(--bench-muted)" strokeWidth={2.5} />
           <Bubbles
             count={GAS_BUBBLES[anim.gas.amount]}
             xMin={originX}
@@ -127,7 +127,7 @@ export default function PrecipitationScene({ anim, progress, uid }: SceneProps) 
         <g opacity={tilt}>
           {/* tube pivots about its mouth at (50, 30), body pointing up-left */}
           <g transform={`translate(50 30) rotate(${-75 + tilt * 25})`}>
-            <rect x={-6} y={-46} width={12} height={46} rx={6} fill="rgba(244,244,246,0.06)" stroke="#3a3650" strokeWidth={1.5} />
+            <rect x={-6} y={-46} width={12} height={46} rx={6} fill="rgba(244,244,246,0.06)" stroke="var(--bench-muted)" strokeWidth={1.5} />
           </g>
           {pouring && <path d={`M51,32 Q56,50 ${originX},${SURFACE}`} stroke="#e8f1f4" strokeWidth={2} fill="none" opacity={0.5} />}
         </g>

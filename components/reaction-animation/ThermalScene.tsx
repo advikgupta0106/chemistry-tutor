@@ -69,8 +69,8 @@ export default function ThermalScene({ anim, progress, uid }: SceneProps) {
     return (
       <>
         <Burner cx={80} flameTop={150} />
-        <path d="M44,150 L116,150 M52,150 L46,190 M108,150 L114,190" stroke="#6b6478" strokeWidth={2} />
-        <path d="M46,128 Q80,160 114,128 Z" fill="#e9e6ee" stroke="#9b97a6" strokeWidth={1.5} />
+        <path d="M44,150 L116,150 M52,150 L46,190 M108,150 L114,190" stroke="var(--bench-muted)" strokeWidth={2} />
+        <path d="M46,128 Q80,160 114,128 Z" fill="var(--bench-ink)" stroke="var(--bench-ink)" strokeWidth={1.5} />
         <HeatedSolid cx={80} baseY={140} from={solid.from} to={target} change={change} shrink={shrink} halfWidth={24} />
       </>
     );
@@ -93,7 +93,7 @@ export default function ThermalScene({ anim, progress, uid }: SceneProps) {
       </defs>
       <Burner cx={tube.cx} flameTop={tube.bottom + 6} />
       {/* holder clamped near the mouth */}
-      <path d={`M${tube.cx - tube.halfWidth - 2},${tube.top + 14} L${tube.cx - tube.halfWidth - 30},${tube.top + 4}`} stroke="#6b6478" strokeWidth={3} strokeLinecap="round" />
+      <path d={`M${tube.cx - tube.halfWidth - 2},${tube.top + 14} L${tube.cx - tube.halfWidth - 30},${tube.top + 4}`} stroke="var(--bench-muted)" strokeWidth={3} strokeLinecap="round" />
 
       {gasColour && (
         <GasCloud
@@ -160,8 +160,8 @@ export default function ThermalScene({ anim, progress, uid }: SceneProps) {
 
       {limewater && (
         <>
-          <rect x={tube.cx - 12} y={tube.top - 7} width={24} height={9} rx={2} fill="#6b6478" />
-          <path d={`M${tube.cx},${tube.top - 7} L${tube.cx},30 L${lime.cx},30 L${lime.cx},${lime.bottom - 14}`} fill="none" stroke="#6b6478" strokeWidth={2} />
+          <rect x={tube.cx - 12} y={tube.top - 7} width={24} height={9} rx={2} fill="var(--bench-muted)" />
+          <path d={`M${tube.cx},${tube.top - 7} L${tube.cx},30 L${lime.cx},30 L${lime.cx},${lime.bottom - 14}`} fill="none" stroke="var(--bench-muted)" strokeWidth={2} />
           <TubeLiquid uid={uid} name="lime" geom={lime} top={limeTop} colour={lerpColor("#e8f1f4", "#f2efe8", milky)} />
           <Cloudiness colour="#f1f1ee" amount={milky * 0.85} x={lime.cx - 11} y={limeTop + 2} w={22} h={lime.bottom - limeTop - 8} seed={3} />
           <Bubbles

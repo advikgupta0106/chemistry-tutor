@@ -42,18 +42,18 @@ export default function DashboardClient({ topics }: { topics: Topic[] }) {
     <div className="mx-auto max-w-6xl px-6 pb-10 pt-8 md:px-10">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-text">Dashboard</h1>
-          <p className="text-sm text-text-dim">
+          <h1 className="text-2xl font-bold text-ink">Dashboard</h1>
+          <p className="text-sm text-muted">
             {userName ? `Welcome back, ${userName}!` : "Welcome back!"}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button className="relative flex h-10 w-10 items-center justify-center rounded-full bg-surface">
-            <Bell size={18} strokeWidth={1.5} className="text-text-dim" />
-            <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-accent" />
+          <button className="relative flex h-10 w-10 items-center justify-center rounded-full bg-card">
+            <Bell size={18} strokeWidth={1.5} className="text-muted" />
+            <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-pen" />
           </button>
-          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-surface">
-            <LayoutGrid size={18} strokeWidth={1.5} className="text-text-dim" />
+          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-card">
+            <LayoutGrid size={18} strokeWidth={1.5} className="text-muted" />
           </button>
         </div>
       </div>
@@ -66,12 +66,12 @@ export default function DashboardClient({ topics }: { topics: Topic[] }) {
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-[2fr_1fr]">
-        <div className="rounded-2xl border border-border bg-surface p-5">
-          <p className="mb-4 text-sm font-semibold text-text">Recently Studied</p>
+        <div className="rounded-2xl border border-grid bg-card p-5">
+          <p className="mb-4 text-sm font-semibold text-ink">Recently Studied</p>
           {stats.recentlyStudied.length === 0 ? (
-            <p className="text-sm text-text-dim">
+            <p className="text-sm text-muted">
               Nothing studied yet —{" "}
-              <Link href="/explore" className="font-medium text-accent-2">
+              <Link href="/explore" className="font-medium text-pen">
                 head to Explore
               </Link>{" "}
               to start a topic.
@@ -85,7 +85,7 @@ export default function DashboardClient({ topics }: { topics: Topic[] }) {
                   <ProgressRow
                     key={topic.id}
                     icon={topic.icon}
-                    tint={topic.tint}
+                    tint={topic.tint} topicId={topic.id}
                     title={topic.short_title ?? topic.title}
                     percent={t.percent}
                   />
@@ -95,7 +95,7 @@ export default function DashboardClient({ topics }: { topics: Topic[] }) {
           )}
         </div>
 
-        <div className="flex items-center justify-center rounded-2xl border border-border bg-surface p-5">
+        <div className="flex items-center justify-center rounded-2xl border border-grid bg-card p-5">
           <ProgressRing percent={stats.overallProgressPercent} />
         </div>
       </div>
@@ -115,11 +115,11 @@ export default function DashboardClient({ topics }: { topics: Topic[] }) {
         ) : (
           <Link
             href="/explore"
-            className="flex items-center justify-between rounded-2xl border border-border bg-surface p-6"
+            className="flex items-center justify-between rounded-2xl border border-grid bg-card p-6"
           >
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-text-dim">Get Started</p>
-              <p className="mt-1 text-lg font-bold text-text">Pick a topic to start learning</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Get Started</p>
+              <p className="mt-1 text-lg font-bold text-ink">Pick a topic to start learning</p>
             </div>
           </Link>
         )}

@@ -1,37 +1,197 @@
 @import "tailwindcss";
 
+/*
+ * Atomica — "Graph Paper Lab". The only place colours are defined: one set of
+ * CSS variables for light (:root) and one for dark ([data-theme="dark"]),
+ * mapped to Tailwind classes below. Components never use hex values.
+ *
+ * data-theme is set on <html> before first paint by the script in
+ * lib/themeScript.ts.
+ *
+ * Rules: hl-* are backgrounds only, always with `bench` text. hl-green means
+ * answered/science, hl-lavender means marked for review and nothing else. Red
+ * only ever means wrong. `pen` is anything tappable, plus formulas.
+ */
 :root {
-  --color-bg: #0B0A10;
-  --color-surface: #16141F;
-  --color-surface-2: #1E1B2A;
-  --color-border: #2A2738;
-  --color-accent: #8B5CF6;
-  --color-accent-2: #A78BFA;
-  --color-success: #4ADE80;
-  --color-warning: #FB923C;
-  --color-info: #60A5FA;
-  --color-danger: #F87171;
-  --color-text: #F4F4F6;
-  --color-text-dim: #9CA3AF;
+  color-scheme: light;
+  --paper: #FBFBF8;
+  --grid: #D6E4F0;
+  --card: #FFFFFF;
+  --ink: #10213F;
+  --muted: #56627A;
+  --pen: #1864AB;
+  --pen-tint: #D0EBFF;
+  --red-pen: #E03131;
+  --red-text: #C92A2A;
+  --tick: #237032;
+  --hl-yellow: #FFE066;
+  --hl-pink: #FF8FB1;
+  --hl-green: #8CE99A;
+  --hl-orange: #FFC078;
+  --hl-sky: #A5D8FF;
+  --hl-lavender: #D0BFFF;
+  --sticky: #FFF3BF;
+  --sticky-pink: #FFDEEB;
+  --sticky-green: #D3F9D8;
+  --bench: #1B2233;
+
+  /* Things drawn ON the bench, which is dark in both themes. These reuse the
+     dark theme's ink, muted and grid values and never change. */
+  --bench-ink: #E8EEF8;
+  --bench-muted: #9AA7C0;
+  --bench-panel: #22304A;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0F1626;
+  --grid: #22304A;
+  --card: #17203A;
+  --ink: #E8EEF8;
+  --muted: #9AA7C0;
+  --pen: #74B4FF;
+  --pen-tint: #1B3355;
+  --red-pen: #FF6B6B;
+  --red-text: #FF8787;
+  --tick: #69DB7C;
+  --hl-yellow: #FFD43B;
+  --hl-pink: #F783AC;
+  --hl-green: #8CE99A;
+  --hl-orange: #FFA94D;
+  --hl-sky: #74C0FC;
+  --hl-lavender: #B197FC;
+  --sticky: #3D3820;
+  --sticky-pink: #452A3C;
+  --sticky-green: #1F3D2C;
+  --bench: #070B14;
 }
 
 @theme inline {
-  --color-bg: var(--color-bg);
-  --color-surface: var(--color-surface);
-  --color-surface-2: var(--color-surface-2);
-  --color-border: var(--color-border);
-  --color-accent: var(--color-accent);
-  --color-accent-2: var(--color-accent-2);
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-info: var(--color-info);
-  --color-danger: var(--color-danger);
-  --color-text: var(--color-text);
-  --color-text-dim: var(--color-text-dim);
+  /* Drops Tailwind's own palette, so a raw class like bg-red-500 can't exist. */
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-grid: var(--grid);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-pen: var(--pen);
+  --color-pen-tint: var(--pen-tint);
+  --color-red-pen: var(--red-pen);
+  --color-red-text: var(--red-text);
+  --color-tick: var(--tick);
+  --color-hl-yellow: var(--hl-yellow);
+  --color-hl-pink: var(--hl-pink);
+  --color-hl-green: var(--hl-green);
+  --color-hl-orange: var(--hl-orange);
+  --color-hl-sky: var(--hl-sky);
+  --color-hl-lavender: var(--hl-lavender);
+  --color-sticky: var(--sticky);
+  --color-sticky-pink: var(--sticky-pink);
+  --color-sticky-green: var(--sticky-green);
+  --color-bench: var(--bench);
+  --color-bench-ink: var(--bench-ink);
+  --color-bench-muted: var(--bench-muted);
+  --color-bench-panel: var(--bench-panel);
+
   --font-sans: var(--font-inter);
+  --font-heading: var(--font-poppins);
+  --font-mono: var(--font-jetbrains);
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-poppins), var(--font-inter), sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pen);
+    outline-offset: 2px;
+  }
+}
+
+/* 22px graph grid: page background only. */
+.graph-page {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/*
+ * The grid never runs behind words. Text that isn't already on a solid
+ * surface (card, sticky, highlighter, …) gets a plain paper patch.
+ */
+@layer base {
+  .graph-page
+    :is(h1, h2, h3, p, label):not([class*="bg-"]):not(
+      :is(
+          .bg-card,
+          .bg-pen,
+          .bg-pen-tint,
+          .bg-sticky,
+          .bg-sticky-pink,
+          .bg-sticky-green,
+          .bg-hl-yellow,
+          .bg-hl-pink,
+          .bg-hl-green,
+          .bg-hl-orange,
+          .bg-hl-sky,
+          .bg-hl-lavender,
+          .bg-bench,
+          .bg-paper,
+          .on-paper
+        )
+        *
+    ) {
+    background-color: var(--paper);
+    box-shadow: 0 0 0 4px var(--paper);
+    border-radius: 2px;
+  }
+}
+
+/* The same patch for a whole row (a header, a nav link, a label). */
+.on-paper {
+  background-color: var(--paper);
+  box-shadow: 0 0 0 4px var(--paper);
+  border-radius: 2px;
+}
+
+/* A formula written in blue pen. */
+.formula {
+  font-family: var(--font-jetbrains), monospace;
+  color: var(--pen);
+}
+
+/* A highlighter swipe behind a few words. */
+.swipe {
+  background-color: var(--hl-yellow);
+  color: var(--bench);
+  border-radius: 3px 10px 4px 9px;
+  padding: 0 0.3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Beaker scrubber, on the bench. */
+.scrubber::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--pen);
+}
+.scrubber::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--pen);
 }

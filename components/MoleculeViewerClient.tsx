@@ -17,6 +17,9 @@ import {
   Bookmark,
 } from "lucide-react";
 import type { Molecule } from "@/lib/content";
+import { CPK_COLORS } from "@/lib/cpk";
+import { cssColor } from "@/lib/cssColor";
+import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
 import { isMoleculeBookmarked, toggleMoleculeBookmark } from "@/lib/bookmarks";
 import { localMolecule2DUrl, localMoleculeSdfUrl } from "@/lib/moleculeAssets";
@@ -65,16 +68,6 @@ const STYLE_SPECS: Record<Style, Record<string, unknown>> = {
 // colors via a single call — the documented, reliable way is to set a base
 // style for every atom, then re-apply a per-element selector on top for
 // each color so it overrides just those atoms.
-const CPK_COLORS: Record<string, string> = {
-  C: "#555555",
-  H: "#FFFFFF",
-  O: "#FF2222",
-  N: "#3050F8",
-  Cl: "#1FF01F",
-  S: "#FFFF30",
-  P: "#FF8000",
-};
-
 function applyStyle(viewer: Viewer3D, style: Style) {
   const spec = STYLE_SPECS[style];
   viewer.setStyle({}, spec);
@@ -231,12 +224,11 @@ export default function MoleculeViewerClient({
       let viewer: Viewer3D;
       try {
         // backgroundAlpha: 0 makes the WebGL canvas itself transparent, so
-        // the container's CSS gradient (set below) shows through instead of
-        // a flat, solid fill — 3Dmol has no built-in gradient background of
-        // its own. antialias smooths sphere edges, which reads as glossier
+        // the container's `bg-bench` shows through and follows a live theme
+        // switch. antialias smooths sphere edges, which reads as glossier
         // and more three-dimensional than the jagged default.
         viewer = $3Dmol.createViewer(container, {
-          backgroundColor: "#16141F",
+          backgroundColor: cssColor("bench"),
           backgroundAlpha: 0,
           antialias: true,
         });
@@ -330,7 +322,8 @@ export default function MoleculeViewerClient({
         viewer.addLabel(atom.elem, {
           position: { x: atom.x, y: atom.y, z: atom.z },
           fontSize: 10,
-          backgroundColor: "#8B5CF6",
+          fontColor: cssColor("bench-ink"),
+          backgroundColor: cssColor("bench-panel"),
           backgroundOpacity: 0.85,
           borderRadius: 4,
         });
@@ -365,7 +358,8 @@ export default function MoleculeViewerClient({
         measureFirstAtom.current = atom;
         viewer.addLabel("•", {
           position: atom,
-          backgroundColor: "#4ADE80",
+          fontColor: cssColor("bench"),
+          backgroundColor: cssColor("hl-yellow"),
           fontSize: 10,
         });
         viewer.render();
@@ -378,7 +372,8 @@ export default function MoleculeViewerClient({
         viewer.removeAllLabels();
         viewer.addLabel(`${dist} Å`, {
           position: atom,
-          backgroundColor: "#8B5CF6",
+          fontColor: cssColor("bench-ink"),
+          backgroundColor: cssColor("bench-panel"),
           fontSize: 11,
         });
         viewer.render();
@@ -405,15 +400,15 @@ export default function MoleculeViewerClient({
           <img
             src={localMolecule2DUrl(molecule.id)}
             alt={`${molecule.name} 2D structure`}
-            className="h-full w-full object-contain p-6"
+            className="h-full w-full rounded-2xl bg-bench-ink object-contain p-6"
           />
         );
       }
 
       if (image2DState === "loading") {
         return (
-          <div className="flex h-full w-full items-center justify-center bg-surface">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-accent" />
+          <div className="flex h-full w-full items-center justify-center bg-bench">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-bench-panel border-t-bench-ink" />
           </div>
         );
       }
@@ -421,20 +416,20 @@ export default function MoleculeViewerClient({
       if (image2DState === "error" || image2DState === "service-error") {
         const isServiceError = image2DState === "service-error";
         return (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-surface px-8 text-center">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-bench px-8 text-center">
             {isServiceError ? (
-              <ServerCrash size={28} strokeWidth={1.5} className="text-text-dim" />
+              <ServerCrash size={28} strokeWidth={1.5} className="text-bench-muted" />
             ) : (
-              <WifiOff size={28} strokeWidth={1.5} className="text-text-dim" />
+              <WifiOff size={28} strokeWidth={1.5} className="text-bench-muted" />
             )}
-            <p className="text-sm text-text-dim">
+            <p className="text-sm text-bench-muted">
               {isServiceError
                 ? "The molecule database is busy right now. Please try again in a moment."
                 : "Couldn't load the 2D structure. Check your connection and try again."}
             </p>
             <button
               onClick={() => setImage2DRetryCount((c) => c + 1)}
-              className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white"
+              className="rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
             >
               Retry
             </button>
@@ -447,7 +442,7 @@ export default function MoleculeViewerClient({
         <img
           src={image2DUrl ?? undefined}
           alt={`${molecule.name} 2D structure`}
-          className="h-full w-full object-contain p-6"
+          className="h-full w-full rounded-2xl bg-bench-ink object-contain p-6"
         />
       );
     }
@@ -461,33 +456,33 @@ export default function MoleculeViewerClient({
           className="h-full w-full"
         />
         {loadState === "loading" && (
-          <div className="absolute inset-0 flex items-center justify-center bg-surface">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-accent" />
+          <div className="absolute inset-0 flex items-center justify-center bg-bench">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-bench-panel border-t-bench-ink" />
           </div>
         )}
         {loadState === "error" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface px-8 text-center">
-            <WifiOff size={28} strokeWidth={1.5} className="text-text-dim" />
-            <p className="text-sm text-text-dim">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bench px-8 text-center">
+            <WifiOff size={28} strokeWidth={1.5} className="text-bench-muted" />
+            <p className="text-sm text-bench-muted">
               Couldn&apos;t load the 3D structure. Check your connection and try again.
             </p>
             <button
               onClick={handleRetry}
-              className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white"
+              className="rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
             >
               Retry
             </button>
           </div>
         )}
         {loadState === "service-error" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface px-8 text-center">
-            <ServerCrash size={28} strokeWidth={1.5} className="text-text-dim" />
-            <p className="text-sm text-text-dim">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bench px-8 text-center">
+            <ServerCrash size={28} strokeWidth={1.5} className="text-bench-muted" />
+            <p className="text-sm text-bench-muted">
               The molecule database is busy right now. Please try again in a moment.
             </p>
             <button
               onClick={handleRetry}
-              className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white"
+              className="rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
             >
               Retry
             </button>
@@ -509,37 +504,37 @@ export default function MoleculeViewerClient({
       <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:hidden">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-              <ArrowLeft size={18} strokeWidth={1.5} className="text-text" />
+            <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+              <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
             </Link>
-            <h1 className="text-lg font-bold text-text">Molecule Viewer</h1>
+            <h1 className="text-lg font-bold text-ink">Molecule Viewer</h1>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={handleToggleBookmark}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-surface"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-card"
             >
               <Bookmark
                 size={16}
                 strokeWidth={1.5}
-                className={bookmarked ? "fill-accent text-accent" : "text-text-dim"}
+                className={bookmarked ? "fill-pen text-pen" : "text-muted"}
               />
             </button>
-            <button className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-              <Share2 size={16} strokeWidth={1.5} className="text-text-dim" />
+            <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+              <Share2 size={16} strokeWidth={1.5} className="text-muted" />
             </button>
           </div>
         </div>
 
         <div className="mt-5 flex items-start justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-text">{molecule.name}</h2>
-            <p className="text-sm text-text-dim">{formatFormula(molecule.formula)}</p>
+            <h2 className="text-2xl font-bold text-ink">{molecule.name}</h2>
+            <p className="formula text-sm "><FormulaText text={formatFormula(molecule.formula)} /></p>
           </div>
           <ViewModeToggle viewMode={viewMode} setViewMode={setViewMode} />
         </div>
 
-        <div className="mt-4 aspect-square w-full overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-bg to-surface shadow-[0_0_36px_-6px_rgba(139,92,246,0.4)]">
+        <div className="mt-4 aspect-square w-full overflow-hidden rounded-2xl bg-bench">
           {renderCanvasArea(mobileContainerRef)}
         </div>
 
@@ -550,16 +545,16 @@ export default function MoleculeViewerClient({
           <ActionButton label="Reset" icon={RotateCcw} onClick={handleReset} />
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-surface p-4">
-          <p className="mb-1 text-sm font-semibold text-text">About {molecule.name}</p>
-          <p className="text-sm text-text-dim">{molecule.about}</p>
+        <div className="mt-4 rounded-2xl border border-grid bg-card p-4">
+          <p className="mb-1 text-sm font-semibold text-ink">About {molecule.name}</p>
+          <p className="text-sm text-muted">{molecule.about}</p>
         </div>
       </div>
 
       <div className="hidden md:flex md:h-screen">
-        <div className="w-72 shrink-0 border-r border-border p-6">
-          <h2 className="text-xl font-bold text-text">{molecule.name}</h2>
-          <p className="text-sm text-text-dim">{formatFormula(molecule.formula)}</p>
+        <div className="w-72 shrink-0 border-r border-grid p-6">
+          <h2 className="text-xl font-bold text-ink">{molecule.name}</h2>
+          <p className="formula text-sm "><FormulaText text={formatFormula(molecule.formula)} /></p>
 
           <div className="mt-6 flex flex-col gap-4">
             <InfoRow label="Molar Mass" value={`${molecule.molar_mass} g/mol`} />
@@ -569,39 +564,39 @@ export default function MoleculeViewerClient({
           </div>
 
           <div className="mt-6">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-dim">About</p>
-            <p className="text-sm text-text-dim">{molecule.about}</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">About</p>
+            <p className="text-sm text-muted">{molecule.about}</p>
           </div>
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex items-center justify-between px-6 pt-6">
             <div className="flex items-center gap-3">
-              <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-                <ArrowLeft size={18} strokeWidth={1.5} className="text-text" />
+              <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+                <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
               </Link>
-              <h1 className="text-lg font-bold text-text">Molecule Viewer</h1>
+              <h1 className="text-lg font-bold text-ink">Molecule Viewer</h1>
             </div>
             <div className="flex items-center gap-2">
               <ViewModeToggle viewMode={viewMode} setViewMode={setViewMode} />
               <button
                 onClick={handleToggleBookmark}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-surface"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-card"
               >
                 <Bookmark
                   size={16}
                   strokeWidth={1.5}
-                  className={bookmarked ? "fill-accent text-accent" : "text-text-dim"}
+                  className={bookmarked ? "fill-pen text-pen" : "text-muted"}
                 />
               </button>
-              <button className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-                <Share2 size={16} strokeWidth={1.5} className="text-text-dim" />
+              <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+                <Share2 size={16} strokeWidth={1.5} className="text-muted" />
               </button>
             </div>
           </div>
 
           <div className="flex min-h-0 flex-1 items-stretch gap-3 px-6 py-4">
-            <div className="aspect-square min-w-0 flex-1 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-bg to-surface shadow-[0_0_36px_-6px_rgba(139,92,246,0.4)]">
+            <div className="aspect-square min-w-0 flex-1 overflow-hidden rounded-2xl bg-bench">
               {renderCanvasArea(desktopContainerRef)}
             </div>
             <div className="flex flex-col gap-2">
@@ -614,13 +609,13 @@ export default function MoleculeViewerClient({
           </div>
 
           <div className="px-6">
-            <div className="flex w-fit gap-1 rounded-xl bg-surface-2 p-1">
+            <div className="flex w-fit gap-1 rounded-xl bg-paper p-1">
               {STYLE_LABELS.map(({ value, label }) => (
                 <button
                   key={value}
                   onClick={() => setStyle(value)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                    style === value ? "bg-accent text-white" : "text-text-dim"
+                    style === value ? "bg-pen text-paper" : "text-pen"
                   }`}
                 >
                   {label}
@@ -635,21 +630,21 @@ export default function MoleculeViewerClient({
                 key={m.id}
                 href={`/molecule/${m.id}`}
                 className={`flex shrink-0 flex-col items-center gap-1.5 rounded-xl border p-2 ${
-                  m.id === molecule.id ? "border-accent" : "border-border"
+                  m.id === molecule.id ? "border-pen" : "border-grid"
                 }`}
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-surface-2">
+                <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-bench-ink">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={localMolecule2DUrl(m.id)}
                     alt={`${m.name} molecular structure`}
-                    className="h-full w-full object-contain p-1"
+                    className="h-full w-full object-contain mix-blend-multiply p-1"
                   />
                 </div>
-                <span className="text-xs text-text-dim">{m.name}</span>
+                <span className="text-xs text-muted">{m.name}</span>
               </Link>
             ))}
-            <div className="flex h-14 w-9 shrink-0 items-center justify-center text-text-dim">
+            <div className="flex h-14 w-9 shrink-0 items-center justify-center text-muted">
               <ChevronRight size={18} strokeWidth={1.5} />
             </div>
           </div>
@@ -667,13 +662,13 @@ function ViewModeToggle({
   setViewMode: (v: "3D" | "2D") => void;
 }) {
   return (
-    <div className="flex gap-1 rounded-xl bg-surface-2 p-1">
+    <div className="flex gap-1 rounded-xl bg-paper p-1">
       {(["3D", "2D"] as const).map((v) => (
         <button
           key={v}
           onClick={() => setViewMode(v)}
           className={`rounded-lg px-3 py-1 text-xs font-semibold ${
-            viewMode === v ? "bg-accent text-white" : "text-text-dim"
+            viewMode === v ? "bg-pen text-paper" : "text-pen"
           }`}
         >
           {v}
@@ -686,8 +681,8 @@ function ViewModeToggle({
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-text-dim">{label}</p>
-      <p className="text-sm text-text">{value}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
+      <p className="text-sm text-ink">{value}</p>
     </div>
   );
 }
@@ -707,11 +702,11 @@ function ActionButton({
     <button
       onClick={onClick}
       className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 ${
-        active ? "border-accent bg-accent/10" : "border-border bg-surface"
+        active ? "border-pen bg-pen-tint" : "border-grid bg-card"
       }`}
     >
-      <Icon size={18} strokeWidth={1.5} className={active ? "text-accent" : "text-text-dim"} />
-      <span className={`text-[11px] ${active ? "text-accent" : "text-text-dim"}`}>{label}</span>
+      <Icon size={18} strokeWidth={1.5} className={active ? "text-pen" : "text-muted"} />
+      <span className={`text-[11px] ${active ? "text-pen" : "text-muted"}`}>{label}</span>
     </button>
   );
 }

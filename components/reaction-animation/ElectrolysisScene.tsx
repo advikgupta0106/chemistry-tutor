@@ -27,7 +27,7 @@ function GasLabel({ x, y, gas }: { x: number; y: number; gas: string }) {
   // "H2" → H + subscript 2
   const m = gas.match(/^([A-Za-z]+)(\d*)$/);
   return (
-    <text x={x} y={y} textAnchor="middle" fill="#9CA3AF" fontSize={9} fontWeight={600} fontFamily="Inter, sans-serif">
+    <text x={x} y={y} textAnchor="middle" fill="var(--bench-muted)" fontSize={9} fontWeight={600} fontFamily="Inter, sans-serif">
       {m ? m[1] : gas}
       {m && m[2] && (
         <tspan fontSize={6.5} dy={2.5}>
@@ -62,7 +62,7 @@ function CollectingTube({ cx, fill, colour }: { cx: number; fill: number; colour
       <path
         d={`M${cx - TUBE_HALF},${TUBE_BOTTOM} L${cx - TUBE_HALF},${TUBE_TOP + TUBE_HALF} A${TUBE_HALF},${TUBE_HALF} 0 0 1 ${cx + TUBE_HALF},${TUBE_TOP + TUBE_HALF} L${cx + TUBE_HALF},${TUBE_BOTTOM}`}
         fill="none"
-        stroke="#3a3650"
+        stroke="var(--bench-muted)"
         strokeWidth={2}
       />
     </g>
@@ -139,13 +139,13 @@ export default function ElectrolysisScene({ anim, progress, uid }: SceneProps) {
       <GasLabel x={ANODE_X} y={TUBE_TOP - 6} gas={e.anode.gas} />
 
       {/* battery and wiring: cathode to −, anode to + */}
-      <path d={`M${CATHODE_X},${BEAKER.bottom + 4} L${CATHODE_X},204 L70,204`} fill="none" stroke="#6b6478" strokeWidth={1.5} />
-      <path d={`M${ANODE_X},${BEAKER.bottom + 4} L${ANODE_X},204 L90,204`} fill="none" stroke="#6b6478" strokeWidth={1.5} />
-      <rect x={70} y={197} width={20} height={14} rx={2} fill="#2a2738" stroke="#6b6478" strokeWidth={1.2} />
-      <text x={75} y={207.5} textAnchor="middle" fill="#9CA3AF" fontSize={8} fontFamily="Inter, sans-serif">
+      <path d={`M${CATHODE_X},${BEAKER.bottom + 4} L${CATHODE_X},204 L70,204`} fill="none" stroke="var(--bench-muted)" strokeWidth={1.5} />
+      <path d={`M${ANODE_X},${BEAKER.bottom + 4} L${ANODE_X},204 L90,204`} fill="none" stroke="var(--bench-muted)" strokeWidth={1.5} />
+      <rect x={70} y={197} width={20} height={14} rx={2} fill="var(--bench-panel)" stroke="var(--bench-muted)" strokeWidth={1.2} />
+      <text x={75} y={207.5} textAnchor="middle" fill="var(--bench-muted)" fontSize={8} fontFamily="Inter, sans-serif">
         −
       </text>
-      <text x={85} y={207.5} textAnchor="middle" fill="#9CA3AF" fontSize={8} fontFamily="Inter, sans-serif">
+      <text x={85} y={207.5} textAnchor="middle" fill="var(--bench-muted)" fontSize={8} fontFamily="Inter, sans-serif">
         +
       </text>
       {/* current indicator */}

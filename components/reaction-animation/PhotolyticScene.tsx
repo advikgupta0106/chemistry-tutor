@@ -43,7 +43,7 @@ export default function PhotolyticScene({ anim, progress, uid }: SceneProps) {
       })}
 
       {/* china dish */}
-      <path d={`M42,${DISH_Y - 8} Q80,${DISH_Y + 26} 118,${DISH_Y - 8} Z`} fill="#b8b4c4" stroke="#9b97a6" strokeWidth={1.5} />
+      <path d={`M42,${DISH_Y - 8} Q80,${DISH_Y + 26} 118,${DISH_Y - 8} Z`} fill="var(--bench-muted)" stroke="var(--bench-ink)" strokeWidth={1.5} />
       <ellipse cx={80} cy={DISH_Y - 4} rx={32} ry={6} fill={lerpColor(solid.from, target, darken * 0.6)} />
       {/* grey silver specks spreading over the lit surface */}
       {Array.from({ length: 34 }).map((_, i) => {
@@ -63,7 +63,7 @@ export default function PhotolyticScene({ anim, progress, uid }: SceneProps) {
           />
         );
       })}
-      <path d={`M42,${DISH_Y - 8} Q80,${DISH_Y + 26} 118,${DISH_Y - 8}`} fill="none" stroke="#9b97a6" strokeWidth={1.5} />
+      <path d={`M42,${DISH_Y - 8} Q80,${DISH_Y + 26} 118,${DISH_Y - 8}`} fill="none" stroke="var(--bench-ink)" strokeWidth={1.5} />
     </>
   );
 }

@@ -45,16 +45,16 @@ function DiagramRow({ nodes }: { nodes: DiagramNode[] }) {
     <div className="flex items-center gap-3 overflow-x-auto">
       {nodes.map((node, i) => (
         <div key={i} className="flex shrink-0 items-center gap-3">
-          {i > 0 && <ArrowRight size={16} strokeWidth={1.5} className="shrink-0 text-text-dim" />}
+          {i > 0 && <ArrowRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" />}
           <div className="flex flex-col items-center gap-1">
             {node.type === "structure" ? (
               <MechanismStructure kind={node.kind} />
             ) : (
-              <div className="flex h-20 w-28 items-center justify-center text-sm text-text">
+              <div className="flex h-20 w-28 items-center justify-center text-sm text-ink">
                 {node.label}
               </div>
             )}
-            <span className="max-w-[7rem] text-center text-xs text-text-dim">{node.label}</span>
+            <span className="max-w-[7rem] text-center text-xs text-muted">{node.label}</span>
           </div>
         </div>
       ))}
@@ -72,30 +72,30 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-4xl md:px-10">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-            <ArrowLeft size={18} strokeWidth={1.5} className="text-text" />
+          <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+            <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
           </Link>
-          <h1 className="text-lg font-bold text-text">{mechanism.title}</h1>
+          <h1 className="text-lg font-bold text-ink">{mechanism.title}</h1>
         </div>
         <div className="flex items-center gap-2">
-          <button className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-            <List size={16} strokeWidth={1.5} className="text-text-dim" />
+          <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+            <List size={16} strokeWidth={1.5} className="text-muted" />
           </button>
-          <button className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-            <LayoutGrid size={16} strokeWidth={1.5} className="text-text-dim" />
+          <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+            <LayoutGrid size={16} strokeWidth={1.5} className="text-muted" />
           </button>
         </div>
       </div>
 
-      <div className="mt-5 flex gap-6 border-b border-border">
+      <div className="mt-5 flex gap-6 border-b border-grid">
         {(["Steps", "Overview"] as const).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`relative pb-3 text-sm font-medium ${tab === t ? "text-text" : "text-text-dim"}`}
+            className={`relative pb-3 text-sm font-medium ${tab === t ? "text-ink" : "text-muted"}`}
           >
             {t}
-            {tab === t && <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-accent" />}
+            {tab === t && <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-pen" />}
           </button>
         ))}
       </div>
@@ -103,11 +103,11 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
       {tab === "Overview" ? (
         <div className="mt-5 flex flex-col gap-3">
           {mechanism.steps.map((step) => (
-            <div key={step.number} className="rounded-2xl border border-border bg-surface p-4">
-              <p className="text-sm font-semibold text-text">
+            <div key={step.number} className="rounded-2xl border border-grid bg-card p-4">
+              <p className="text-sm font-semibold text-ink">
                 {step.number}. {step.title}
               </p>
-              <p className="mt-1 text-sm text-text-dim">{step.explanation}</p>
+              <p className="mt-1 text-sm text-muted">{step.explanation}</p>
             </div>
           ))}
         </div>
@@ -121,13 +121,13 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
                 onClick={() => setActiveStep(step.number)}
                 className={`flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 ${
                   step.number === activeStep
-                    ? "border-accent bg-accent text-white"
-                    : "border-border bg-surface text-text-dim"
+                    ? "border-pen bg-pen text-paper"
+                    : "border-pen bg-card text-pen"
                 }`}
               >
                 <span
                   className={`flex h-5 w-5 items-center justify-center rounded-full text-xs ${
-                    step.number === activeStep ? "bg-white/20" : "bg-surface-2"
+                    step.number === activeStep ? "bg-paper text-pen" : "bg-pen-tint"
                   }`}
                 >
                   {step.number}
@@ -145,13 +145,13 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
                 onClick={() => setActiveStep(step.number)}
                 className={`flex items-start gap-3 rounded-2xl border p-3 text-left ${
                   step.number === activeStep
-                    ? "border-accent bg-accent text-white"
-                    : "border-border bg-surface text-text"
+                    ? "border-pen bg-pen text-paper"
+                    : "border-grid bg-card text-ink"
                 }`}
               >
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                    step.number === activeStep ? "bg-white/20" : "bg-surface-2 text-text-dim"
+                    step.number === activeStep ? "bg-paper text-pen" : "bg-pen-tint text-ink"
                   }`}
                 >
                   {step.number}
@@ -162,27 +162,27 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
           </div>
 
           <div className="mt-5 min-w-0 flex-1 md:mt-0">
-            <h2 className="text-base font-bold text-text">
+            <h2 className="text-base font-bold text-ink">
               Step {current.number}: {current.title}
             </h2>
-            <p className="mt-2 text-sm text-text-dim">{current.explanation}</p>
+            <p className="mt-2 text-sm text-muted">{current.explanation}</p>
 
-            <div className="mt-4 rounded-2xl border border-border bg-surface p-4">
+            <div className="mt-4 rounded-2xl border border-grid bg-card p-4">
               <DiagramRow nodes={STEP_DIAGRAMS[current.number] ?? []} />
             </div>
 
             <div className="mt-4">
-              <p className="mb-2 text-sm font-semibold text-text">Example: {mechanism.example}</p>
-              <div className="rounded-2xl border border-border bg-surface p-4">
+              <p className="mb-2 text-sm font-semibold text-ink">Example: {mechanism.example}</p>
+              <div className="rounded-2xl border border-grid bg-card p-4">
                 <DiagramRow nodes={EXAMPLE_SEQUENCE} />
               </div>
             </div>
 
-            <div className="mt-4 flex gap-3 rounded-2xl border border-accent/30 bg-accent/10 p-4">
-              <Bookmark size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-accent" />
+            <div className="mt-4 flex gap-3 rounded-2xl border border-pen bg-pen-tint p-4">
+              <Bookmark size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-pen" />
               <div>
-                <p className="text-sm font-semibold text-accent-2">Key Point</p>
-                <p className="mt-1 text-sm text-text-dim">{current.key_point}</p>
+                <p className="text-sm font-semibold text-pen">Key Point</p>
+                <p className="mt-1 text-sm text-muted">{current.key_point}</p>
               </div>
             </div>
           </div>

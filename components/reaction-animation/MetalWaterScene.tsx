@@ -167,7 +167,7 @@ function SteamMetal({ anim, progress, uid }: SceneProps) {
       </defs>
       <Burner cx={tube.cx} flameTop={tube.bottom + 4} />
       {/* steam inlet from the left */}
-      <path d={`M8,72 L${tube.cx - 4},72 L${tube.cx - 4},${metalY - 12}`} fill="none" stroke="#6b6478" strokeWidth={2} />
+      <path d={`M8,72 L${tube.cx - 4},72 L${tube.cx - 4},${metalY - 12}`} fill="none" stroke="var(--bench-muted)" strokeWidth={2} />
       <TestTube geom={tube} />
       {glow && <circle cx={tube.cx} cy={metalY} r={12} fill="#ff6a2b" opacity={0.6 * seg(progress, 0.05, 0.25)} filter={`url(#${uid}-hot)`} />}
       {solid.shape === "strip" ? (
@@ -179,7 +179,7 @@ function SteamMetal({ anim, progress, uid }: SceneProps) {
       )}
       <SteamWisps x={tube.cx} y={metalY - 16} progress={progress} amount={0.8} spread={5} />
       {/* delivery tube to the collector */}
-      <path d={`M${tube.cx + 4},${tube.top - 4} L${tube.cx + 4},40 L140,40 L140,204 L122,204`} fill="none" stroke="#6b6478" strokeWidth={2} />
+      <path d={`M${tube.cx + 4},${tube.top - 4} L${tube.cx + 4},40 L140,40 L140,204 L122,204`} fill="none" stroke="var(--bench-muted)" strokeWidth={2} />
       <GasCollector cx={120} fill={seg(progress, 0.2, 1) * 0.7} progress={progress} bubbling={progress > 0.2} tubeTop={120} />
     </>
   );

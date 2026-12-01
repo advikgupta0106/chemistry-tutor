@@ -102,27 +102,27 @@ export default function BeakerAnimation({ beakerView }: { beakerView: BeakerView
 
   if (!beakerView?.animation) {
     return (
-      <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface-2 py-8 text-center">
-        <WifiOff size={20} strokeWidth={1.5} className="text-text-dim" />
-        <p className="text-xs text-text-dim">Animation data unavailable for this reaction.</p>
+      <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-bench bg-bench py-8 text-center">
+        <WifiOff size={20} strokeWidth={1.5} className="text-bench-muted" />
+        <p className="text-xs text-bench-muted">Animation data unavailable for this reaction.</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-4">
-      <div className="mx-auto aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-xl bg-gradient-to-b from-bg to-surface-2">
+    <div className="rounded-2xl border border-grid bg-card p-4">
+      <div className="mx-auto aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-xl bg-bench">
         <svg viewBox="0 0 160 220" className="h-full w-full" role="img" aria-label={beakerView.observation}>
           <ReactionScene beakerView={beakerView} progress={progress} uid={uid} />
         </svg>
       </div>
 
-      <p className="mt-3 text-sm text-text-dim">{beakerView.observation}</p>
+      <p className="mt-3 text-sm text-muted">{beakerView.observation}</p>
 
       <div className="mt-3 flex items-center gap-3">
         <button
           onClick={handleReplay}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-white"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pen text-paper"
           aria-label="Replay"
         >
           <RotateCcw size={14} strokeWidth={2} />
@@ -135,7 +135,7 @@ export default function BeakerAnimation({ beakerView }: { beakerView: BeakerView
           value={progress}
           onChange={(e) => handleScrub(Number(e.target.value))}
           aria-label="Scrub through the reaction"
-          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-surface-2 accent-accent"
+          className="h-1.5 flex-1 cursor-pointer scrubber appearance-none rounded-full bg-grid accent-pen"
         />
       </div>
 

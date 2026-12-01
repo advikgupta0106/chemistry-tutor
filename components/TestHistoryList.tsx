@@ -36,40 +36,40 @@ export default function TestHistoryList({ limit = 5 }: { limit?: number }) {
       {active && (
         <Link
           href="/past-papers/test"
-          className="flex items-center gap-3 rounded-xl border border-warning/50 bg-warning/10 p-3 text-sm hover:border-warning"
+          className="flex items-center gap-3 rounded-xl border border-grid bg-sticky p-3 text-sm hover:border-grid"
         >
-          <PlayCircle size={18} strokeWidth={1.5} className="shrink-0 text-warning" />
-          <span className="flex-1 text-text">
+          <PlayCircle size={18} strokeWidth={1.5} className="shrink-0 text-ink" />
+          <span className="flex-1 text-ink">
             {!active.submittedAt
               ? "You have a test in progress."
               : stillMarking
                 ? "Your last test is still being marked."
                 : "Your last test’s results are ready."}
           </span>
-          <span className="font-semibold text-warning">{active.submittedAt ? "View" : "Resume"}</span>
+          <span className="font-semibold text-ink">{active.submittedAt ? "View" : "Resume"}</span>
         </Link>
       )}
 
       {history.length > 0 && (
         <>
-          <p className="mt-4 text-sm font-semibold text-text">
+          <p className="mt-4 text-sm font-semibold text-ink">
             {history.length === 1 ? "Last test" : `Last ${Math.min(limit, history.length)} tests`}
           </p>
           <ul className="mt-2 flex flex-col gap-2">
             {history.slice(0, limit).map((h) => (
-              <li key={h.id} className="rounded-xl border border-border bg-surface p-3">
+              <li key={h.id} className="rounded-xl border border-grid bg-card p-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium text-text">
+                  <p className="text-sm font-medium text-ink">
                     {h.mode === "quick" ? "Quick test" : "Section test"}
-                    <span className="ml-2 text-xs font-normal text-text-dim">
+                    <span className="ml-2 text-xs font-normal text-muted">
                       {new Date(h.finishedAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
                     </span>
                   </p>
-                  <p className="text-sm font-bold text-text">
+                  <p className="text-sm font-bold text-ink">
                     {fmtScore(h.total)} / {h.maxMarks}
                   </p>
                 </div>
-                <p className="mt-1 text-xs text-text-dim">
+                <p className="mt-1 text-xs text-muted">
                   Practice mark {fmtScore(h.practiceTotal)} / {h.maxMarks} · {fmtDuration(h.timeTakenSec)}
                   {h.weakestChapter ? ` · Weakest: ${h.weakestChapter}` : ""}
                 </p>

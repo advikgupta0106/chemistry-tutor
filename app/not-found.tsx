@@ -9,24 +9,24 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-bg px-6 text-center">
-      <div className="mb-8">
+    <div className="flex min-h-screen flex-col items-center graph-page justify-center px-6 text-center">
+      <div className="on-paper mb-8 p-2">
         <Logo size="md" />
       </div>
 
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/15">
-        <FlaskConical size={28} strokeWidth={1.5} className="text-accent" />
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-pen-tint">
+        <FlaskConical size={28} strokeWidth={1.5} className="text-pen" />
       </div>
 
-      <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-accent">404</p>
-      <h1 className="mt-2 text-xl font-bold text-text">This page doesn&apos;t exist</h1>
-      <p className="mt-2 max-w-xs text-sm text-text-dim">
+      <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-pen">404</p>
+      <h1 className="mt-2 text-xl font-bold text-ink">This page doesn&apos;t exist</h1>
+      <p className="mt-2 max-w-xs text-sm text-muted">
         The page you&apos;re looking for may have moved or the link might be broken.
       </p>
 
       <Link
         href="/"
-        className="mt-8 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white"
+        className="mt-8 rounded-xl bg-pen px-6 py-3 text-sm font-semibold text-paper"
       >
         Back to home
       </Link>

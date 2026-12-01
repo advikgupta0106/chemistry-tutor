@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Beaker, Bookmark, Check, ChevronRight, PenLine } from "lucide-react";
 import type { Topic, Chapter, Molecule } from "@/lib/content";
+import FormulaText from "@/components/FormulaText";
 import { formatChapterText } from "@/lib/formatFormula";
 import { isChapterRead, markChapterRead, unmarkChapterRead, getProgress } from "@/lib/progress";
 import AskDoubt from "@/components/AskDoubt";
@@ -49,13 +50,13 @@ export default function ChapterReaderClient({
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href={`/explore/${topic.id}`}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-card"
           >
-            <ArrowLeft size={18} strokeWidth={1.5} className="text-text" />
+            <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
           </Link>
           <div className="min-w-0">
-            <p className="text-xs text-text-dim">{topic.short_title ?? topic.title}</p>
-            <h1 className="truncate text-lg font-bold text-text">
+            <p className="text-xs text-muted">{topic.short_title ?? topic.title}</p>
+            <h1 className="truncate text-lg font-bold text-ink">
               {chapter.number}. {chapter.title}
             </h1>
           </div>
@@ -63,7 +64,7 @@ export default function ChapterReaderClient({
         {hasContent && (
           <button
             onClick={() => setQuizMode(true)}
-            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-xs font-semibold text-white"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-pen px-3 py-2 text-xs font-semibold text-paper"
           >
             <PenLine size={14} strokeWidth={2} />
             Practice
@@ -72,21 +73,21 @@ export default function ChapterReaderClient({
       </div>
 
       {chapter.summary && (
-        <p className="mt-5 text-sm text-text-dim">{formatChapterText(chapter.summary)}</p>
+        <p className="mt-5 text-sm text-muted"><FormulaText text={formatChapterText(chapter.summary)} /></p>
       )}
 
       {!hasContent && (
-        <div className="mt-6 rounded-2xl border border-border bg-surface p-5 text-center">
-          <p className="text-sm text-text-dim">This chapter&apos;s content hasn&apos;t been written yet.</p>
+        <div className="mt-6 rounded-2xl border border-grid bg-card p-5 text-center">
+          <p className="text-sm text-muted">This chapter&apos;s content hasn&apos;t been written yet.</p>
         </div>
       )}
 
       <div className="mt-6 flex flex-col gap-6">
         {chapter.sections.map((section, i) => (
           <div key={i}>
-            <h2 className="text-base font-semibold text-text">{section.heading}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-text-dim">
-              {formatChapterText(section.body)}
+            <h2 className="text-base font-semibold text-ink">{section.heading}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              <FormulaText text={formatChapterText(section.body)} />
             </p>
 
             {section.molecule_ids && section.molecule_ids.length > 0 && (
@@ -98,17 +99,17 @@ export default function ChapterReaderClient({
                     <Link
                       key={id}
                       href={`/molecule/${id}`}
-                      className="flex shrink-0 flex-col items-center gap-1.5 rounded-xl border border-border bg-surface p-2"
+                      className="flex shrink-0 flex-col items-center gap-1.5 rounded-xl border border-grid bg-card p-2"
                     >
-                      <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-surface-2">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-bench-ink">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={localMolecule2DUrl(molecule.id)}
                           alt={`${molecule.name} molecular structure`}
-                          className="h-full w-full object-contain p-1"
+                          className="h-full w-full object-contain mix-blend-multiply p-1"
                         />
                       </div>
-                      <span className="text-xs text-text-dim">{molecule.name}</span>
+                      <span className="text-xs text-muted">{molecule.name}</span>
                     </Link>
                   );
                 })}
@@ -116,11 +117,11 @@ export default function ChapterReaderClient({
             )}
 
             {section.key_point && (
-              <div className="mt-3 flex gap-3 rounded-2xl border border-accent/30 bg-accent/10 p-4">
-                <Bookmark size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-accent" />
+              <div className="mt-3 flex gap-3 rounded-2xl border border-pen bg-pen-tint p-4">
+                <Bookmark size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-pen" />
                 <div>
-                  <p className="text-sm font-semibold text-accent-2">Key Point</p>
-                  <p className="mt-1 text-sm text-text-dim">{formatChapterText(section.key_point)}</p>
+                  <p className="text-sm font-semibold text-pen">Key Point</p>
+                  <p className="mt-1 text-sm text-muted"><FormulaText text={formatChapterText(section.key_point)} /></p>
                 </div>
               </div>
             )}
@@ -131,7 +132,7 @@ export default function ChapterReaderClient({
       <button
         onClick={toggleRead}
         className={`mt-8 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold ${
-          read ? "border border-border text-text-dim" : "bg-accent text-white"
+          read ? "border border-grid text-muted" : "bg-pen text-paper"
         }`}
       >
         {read ? (
@@ -147,18 +148,18 @@ export default function ChapterReaderClient({
       {hasContent && (
         <Link
           href={`/reactions?topic=${topic.id}&chapter=${chapter.id}`}
-          className="mt-6 flex items-center justify-between rounded-2xl border border-border bg-surface p-4"
+          className="mt-6 flex items-center justify-between rounded-2xl border border-grid bg-card p-4"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/15">
-              <Beaker size={18} strokeWidth={1.5} className="text-accent" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-pen-tint">
+              <Beaker size={18} strokeWidth={1.5} className="text-pen" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-text">Solve a reaction</p>
-              <p className="text-xs text-text-dim">Using the method from this chapter</p>
+              <p className="text-sm font-semibold text-ink">Solve a reaction</p>
+              <p className="text-xs text-muted">Using the method from this chapter</p>
             </div>
           </div>
-          <ChevronRight size={18} strokeWidth={1.5} className="text-text-dim" />
+          <ChevronRight size={18} strokeWidth={1.5} className="text-muted" />
         </Link>
       )}
 

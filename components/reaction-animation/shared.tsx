@@ -16,7 +16,7 @@ export type SceneProps = {
 export const VIEW_W = 160;
 export const VIEW_H = 220;
 
-export const GLASS = "#3a3650";
+export const GLASS = "var(--bench-muted)";
 export const GLASS_FILL = "rgba(244, 244, 246, 0.04)";
 
 export function clamp01(x: number): number {
@@ -114,11 +114,11 @@ export function Burner({ cx, flameTop, base = 212 }: { cx: number; flameTop: num
     <g>
       <path
         d={`M${cx - 18},${base} L${cx - 14},${bodyTop + 4} Q${cx},${bodyTop - 2} ${cx + 14},${bodyTop + 4} L${cx + 18},${base} Z`}
-        fill="#2a2738"
+        fill="var(--bench-panel)"
         stroke={GLASS}
         strokeWidth={1.5}
       />
-      <rect x={cx - 3} y={wickTop} width={6} height={bodyTop - wickTop + 2} rx={1} fill="#6b6478" />
+      <rect x={cx - 3} y={wickTop} width={6} height={bodyTop - wickTop + 2} rx={1} fill="var(--bench-muted)" />
       <g className="anim-flicker" style={{ transformOrigin: `${cx}px ${wickTop}px` }}>
         <path
           d={`M${cx},${flameTop} C${cx + 9},${flameTop + flameH * 0.45} ${cx + 8},${wickTop} ${cx},${wickTop} C${cx - 8},${wickTop} ${cx - 9},${flameTop + flameH * 0.45} ${cx},${flameTop} Z`}
@@ -160,12 +160,12 @@ export function Thermometer({
   const colour = temperature === "hot" ? "#ef4444" : "#60a5fa";
   return (
     <g>
-      <rect x={x - 3} y={top} width={6} height={bulbY - top} rx={3} fill="#1e1b2a" stroke="#6b6478" strokeWidth={1} />
+      <rect x={x - 3} y={top} width={6} height={bulbY - top} rx={3} fill="var(--bench-panel)" stroke="var(--bench-muted)" strokeWidth={1} />
       {[0.25, 0.5, 0.75].map((t) => (
-        <line key={t} x1={x + 3} x2={x + 6} y1={bulbY - 4 - span * t} y2={bulbY - 4 - span * t} stroke="#6b6478" strokeWidth={0.8} />
+        <line key={t} x1={x + 3} x2={x + 6} y1={bulbY - 4 - span * t} y2={bulbY - 4 - span * t} stroke="var(--bench-muted)" strokeWidth={0.8} />
       ))}
       <rect x={x - 1.3} y={columnTop} width={2.6} height={bulbY - columnTop} fill={colour} />
-      <circle cx={x} cy={bulbY + 2} r={5} fill={colour} stroke="#6b6478" strokeWidth={1} />
+      <circle cx={x} cy={bulbY + 2} r={5} fill={colour} stroke="var(--bench-muted)" strokeWidth={1} />
     </g>
   );
 }

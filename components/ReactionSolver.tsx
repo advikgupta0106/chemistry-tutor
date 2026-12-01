@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, Sparkles } from "lucide-react";
+import FormulaText from "@/components/FormulaText";
 import { formatFormula, normalizeReactionInput } from "@/lib/formatFormula";
 import { API_URL } from "@/lib/apiUrl";
 import type { Topic } from "@/lib/content";
@@ -42,14 +43,14 @@ type SolveResult = {
 type RequestState = "idle" | "loading" | "error";
 
 const CONFIDENCE_CLASSES: Record<string, string> = {
-  high: "bg-success/15 text-success",
-  medium: "bg-warning/15 text-warning",
-  low: "bg-danger/15 text-danger",
+  high: "bg-sticky-green text-tick",
+  medium: "bg-sticky text-ink",
+  low: "bg-grid text-ink",
 };
 
 function ConfidencePill({ confidence }: { confidence: string }) {
   const key = confidence.trim().toLowerCase();
-  const classes = CONFIDENCE_CLASSES[key] ?? "bg-surface-2 text-text-dim";
+  const classes = CONFIDENCE_CLASSES[key] ?? "bg-paper text-muted";
   return (
     <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${classes}`}>
       {confidence}
@@ -189,14 +190,14 @@ function SolveTab({ topics }: { topics: Topic[] }) {
 
   return (
     <div className="mt-6">
-      <label htmlFor="chapter-select" className="text-sm font-medium text-text-dim">
+      <label htmlFor="chapter-select" className="text-sm font-medium text-muted">
         Chapter (optional)
       </label>
       <select
         id="chapter-select"
         value={chapterKey}
         onChange={(e) => setChapterKey(e.target.value)}
-        className="mt-2 w-full rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-accent"
+        className="mt-2 w-full rounded-xl border border-muted bg-card px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-pen"
       >
         <option value="">No chapter — use the standard method</option>
         {classTopics.map((topic) => (
@@ -210,7 +211,7 @@ function SolveTab({ topics }: { topics: Topic[] }) {
         ))}
       </select>
 
-      <label htmlFor="reaction-input" className="mt-4 block text-sm font-medium text-text-dim">
+      <label htmlFor="reaction-input" className="mt-4 block text-sm font-medium text-muted">
         Reaction
       </label>
       <textarea
@@ -220,7 +221,7 @@ function SolveTab({ topics }: { topics: Topic[] }) {
         onChange={(e) => setReaction(e.target.value)}
         placeholder="CH3COOH + NaOH, or MnO4- + Fe2+"
         rows={3}
-        className="mt-2 w-full resize-none rounded-2xl border border-border bg-surface-2 px-4 py-3 text-sm text-text placeholder:text-text-dim focus:outline-none focus:ring-2 focus:ring-accent"
+        className="mt-2 w-full resize-none rounded-2xl border border-muted bg-card px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-pen"
       />
 
       <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
@@ -230,7 +231,7 @@ function SolveTab({ topics }: { topics: Topic[] }) {
             type="button"
             onClick={() => insertAtCursor(insert)}
             aria-label={aria}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-sm font-medium text-text-dim hover:text-accent"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-paper text-sm font-medium text-muted hover:text-pen"
           >
             {label}
           </button>
@@ -238,42 +239,42 @@ function SolveTab({ topics }: { topics: Topic[] }) {
       </div>
 
       {reaction.trim() && (
-        <div className="mt-3 rounded-xl bg-surface-2 px-4 py-3">
-          <p className="text-xs font-medium uppercase tracking-wide text-text-dim">
+        <div className="mt-3 rounded-xl bg-paper px-4 py-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted">
             Parsed as
           </p>
-          <p className="mt-1 text-sm text-text">{formatFormula(reaction)}</p>
+          <p className="formula mt-1 text-sm "><FormulaText text={formatFormula(reaction)} /></p>
         </div>
       )}
 
       <button
         onClick={handleSolve}
         disabled={!reaction.trim() || state === "loading"}
-        className="mt-4 w-full rounded-xl bg-accent py-3 text-sm font-semibold text-white disabled:opacity-50"
+        className="mt-4 w-full rounded-xl bg-pen py-3 text-sm font-semibold text-paper disabled:border-grid disabled:bg-grid disabled:text-muted"
       >
         {state === "loading" ? "Solving…" : "Solve"}
       </button>
 
       {state === "error" && (
-        <div className="mt-5 flex items-start gap-3 rounded-2xl border border-border bg-surface p-4">
-          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-danger" />
-          <p className="text-sm text-text-dim">{errorMessage}</p>
+        <div className="mt-5 flex items-start gap-3 rounded-2xl bg-sticky p-4">
+          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
+          <p className="text-sm text-ink">{errorMessage}</p>
         </div>
       )}
 
       {result && (
-        <div className="mt-5 rounded-2xl border border-border bg-surface p-5">
+        <div className="mt-5 rounded-2xl border border-grid bg-card p-5">
           <div className="flex items-center gap-2">
-            <Sparkles size={16} strokeWidth={1.5} className="text-accent" />
-            <p className="text-xs font-medium uppercase tracking-wide text-text-dim">Method</p>
+            <Sparkles size={16} strokeWidth={1.5} className="text-pen" />
+            <p className="text-xs font-medium uppercase tracking-wide text-muted">Method</p>
           </div>
-          <p className="mt-1 text-base font-semibold text-text">{result.method}</p>
+          <p className="mt-1 text-base font-semibold text-ink">{result.method}</p>
 
           {result.steps.length > 0 && (
             <ol className="mt-3 flex flex-col gap-2.5">
               {result.steps.map((step, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-2 text-[11px] font-semibold text-accent">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-[11px] font-semibold text-pen">
                     {i + 1}
                   </span>
                   <MarkdownAnswer text={step} />
@@ -282,29 +283,29 @@ function SolveTab({ topics }: { topics: Topic[] }) {
             </ol>
           )}
 
-          <div className="mt-4 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-accent-2">
+          <div className="mt-4 rounded-xl border border-pen bg-pen-tint px-4 py-3">
+            <p className="text-xs font-medium uppercase tracking-wide text-pen">
               Final Equation
             </p>
-            <p className="mt-1 text-base font-semibold text-text">
-              {formatFormula(result.answer)}
+            <p className="formula mt-1 text-base font-semibold ">
+              <FormulaText text={formatFormula(result.answer)} />
             </p>
           </div>
 
-          <p className="mt-5 text-xs font-medium uppercase tracking-wide text-text-dim">
+          <p className="mt-5 text-xs font-medium uppercase tracking-wide text-muted">
             Explanation
           </p>
           <MarkdownAnswer text={result.explanation} className="mt-2" />
 
-          <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+          <div className="mt-5 flex items-center justify-between border-t border-grid pt-4">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-text-dim">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted">
                 Reaction Type
               </p>
-              <p className="mt-1 text-sm font-medium text-text">{result.reaction_type}</p>
+              <p className="mt-1 text-sm font-medium text-ink">{result.reaction_type}</p>
             </div>
             <div className="text-right">
-              <p className="text-xs font-medium uppercase tracking-wide text-text-dim">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted">
                 Confidence
               </p>
               <div className="mt-1">
@@ -337,18 +338,18 @@ export default function ReactionSolver({ topics }: { topics: Topic[] }) {
 
   return (
     <div>
-      <div className="flex gap-6 border-b border-border">
+      <div className="flex gap-6 border-b border-grid">
         {TABS.map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={`relative pb-3 text-sm font-medium ${
-              tab === t ? "text-text" : "text-text-dim"
+              tab === t ? "text-ink" : "text-muted"
             }`}
           >
             {t}
             {tab === t && (
-              <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-accent" />
+              <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-pen" />
             )}
           </button>
         ))}
@@ -357,7 +358,7 @@ export default function ReactionSolver({ topics }: { topics: Topic[] }) {
       {tab === "Solve" ? (
         <SolveTab topics={topics} />
       ) : (
-        <div className="mt-10 text-center text-sm text-text-dim">{tab} is coming soon.</div>
+        <div className="mt-10 text-center text-sm text-muted">{tab} is coming soon.</div>
       )}
     </div>
   );

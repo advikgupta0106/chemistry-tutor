@@ -6,6 +6,7 @@ import { Bookmark, ChevronRight } from "lucide-react";
 import type { Topic, Molecule } from "@/lib/content";
 import TopicIcon from "@/components/TopicIcon";
 import { getBookmarks, toggleTopicBookmark, toggleMoleculeBookmark } from "@/lib/bookmarks";
+import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
 import { localMolecule2DUrl } from "@/lib/moleculeAssets";
 
@@ -41,13 +42,13 @@ export default function BookmarksClient({
 
   return (
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <h1 className="text-lg font-bold text-text">Bookmarks</h1>
-      <p className="text-sm text-text-dim">Topics and molecules you&apos;ve saved.</p>
+      <h1 className="text-lg font-bold text-ink">Bookmarks</h1>
+      <p className="text-sm text-muted">Topics and molecules you&apos;ve saved.</p>
 
       {isEmpty && (
         <div className="mt-10 flex flex-col items-center gap-2 text-center">
-          <Bookmark size={28} strokeWidth={1.5} className="text-text-dim" />
-          <p className="text-sm text-text-dim">
+          <Bookmark size={28} strokeWidth={1.5} className="text-muted" />
+          <p className="text-sm text-muted">
             Nothing bookmarked yet. Tap the bookmark icon on a topic or molecule to save it here.
           </p>
         </div>
@@ -55,21 +56,21 @@ export default function BookmarksClient({
 
       {topics.length > 0 && (
         <div className="mt-6">
-          <p className="mb-3 text-sm font-semibold text-text-dim">Topics</p>
+          <p className="mb-3 text-sm font-semibold text-muted">Topics</p>
           <div className="flex flex-col gap-2.5">
             {topics.map((topic) => (
               <div
                 key={topic.id}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3"
+                className="flex items-center gap-3 rounded-2xl border border-grid bg-card p-3"
               >
                 <Link href={`/explore/${topic.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-                  <TopicIcon icon={topic.icon} tint={topic.tint} />
-                  <p className="truncate text-sm font-medium text-text">
+                  <TopicIcon icon={topic.icon} tint={topic.tint} topicId={topic.id} />
+                  <p className="truncate text-sm font-medium text-ink">
                     {topic.short_title ?? topic.title}
                   </p>
                 </Link>
                 <button onClick={() => removeTopic(topic.id)}>
-                  <Bookmark size={18} strokeWidth={1.5} className="fill-accent text-accent" />
+                  <Bookmark size={18} strokeWidth={1.5} className="fill-pen text-pen" />
                 </button>
               </div>
             ))}
@@ -79,33 +80,33 @@ export default function BookmarksClient({
 
       {molecules.length > 0 && (
         <div className="mt-6">
-          <p className="mb-3 text-sm font-semibold text-text-dim">Molecules</p>
+          <p className="mb-3 text-sm font-semibold text-muted">Molecules</p>
           <div className="flex flex-col gap-2.5">
             {molecules.map((molecule) => (
               <div
                 key={molecule.id}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3"
+                className="flex items-center gap-3 rounded-2xl border border-grid bg-card p-3"
               >
                 <Link
                   href={`/molecule/${molecule.id}`}
                   className="flex min-w-0 flex-1 items-center gap-3"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-2">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bench-ink">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={localMolecule2DUrl(molecule.id)}
                       alt={`${molecule.name} molecular structure`}
-                      className="h-full w-full object-contain p-1"
+                      className="h-full w-full object-contain mix-blend-multiply p-1"
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-text">{molecule.name}</p>
-                    <p className="text-xs text-text-dim">{formatFormula(molecule.formula)}</p>
+                    <p className="truncate text-sm font-medium text-ink">{molecule.name}</p>
+                    <p className="formula text-xs "><FormulaText text={formatFormula(molecule.formula)} /></p>
                   </div>
-                  <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-text-dim" />
+                  <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" />
                 </Link>
                 <button onClick={() => removeMolecule(molecule.id)}>
-                  <Bookmark size={18} strokeWidth={1.5} className="fill-accent text-accent" />
+                  <Bookmark size={18} strokeWidth={1.5} className="fill-pen text-pen" />
                 </button>
               </div>
             ))}

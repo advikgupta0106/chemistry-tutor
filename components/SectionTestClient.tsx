@@ -14,6 +14,7 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
+import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
 import { MAX_ANSWER_LENGTH, markAnswer } from "@/lib/markAnswer";
 import type { BoardChapter, BoardQuestion } from "@/lib/pastPapers";
@@ -195,12 +196,12 @@ function Setup({ questions, onStart }: { questions: BoardQuestion[]; onStart: (m
 
   return (
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <Link href="/past-papers" className="inline-flex items-center gap-1.5 text-sm text-text-dim hover:text-text">
+      <Link href="/past-papers" className="on-paper inline-flex items-center gap-1.5 text-sm text-pen">
         <ArrowLeft size={16} strokeWidth={1.5} />
         Past board questions
       </Link>
-      <h1 className="mt-3 text-lg font-bold text-text">Chemistry section tests</h1>
-      <p className="mt-1 text-sm text-text-dim">
+      <h1 className="mt-3 text-lg font-bold text-ink">Chemistry section tests</h1>
+      <p className="mt-1 text-sm text-muted">
         Class 10 · {questions.length} real CBSE board questions. Timed like the board exam (3 hours for 80 marks). You
         see answers and marks only after you submit.
       </p>
@@ -222,7 +223,7 @@ function Setup({ questions, onStart }: { questions: BoardQuestion[]; onStart: (m
         />
       </div>
 
-      <p className="mt-5 text-xs text-text-dim">
+      <p className="mt-5 text-xs text-muted">
         Questions you haven’t seen come first. Your test is saved as you go, so you can close the tab and come back —
         but the clock keeps running.
       </p>
@@ -232,16 +233,16 @@ function Setup({ questions, onStart }: { questions: BoardQuestion[]; onStart: (m
 
 function ModeCard(props: { title: string; minutes: number; marks: number; detail: string; onStart: () => void }) {
   return (
-    <div className="rounded-2xl border border-border bg-surface p-5">
+    <div className="rounded-2xl border border-grid bg-card p-5">
       <div className="flex items-center justify-between">
-        <p className="text-base font-semibold text-text">{props.title}</p>
-        <p className="flex items-center gap-1.5 text-sm text-text-dim">
+        <p className="text-base font-semibold text-ink">{props.title}</p>
+        <p className="flex items-center gap-1.5 text-sm text-muted">
           <Clock size={15} strokeWidth={1.5} />
           {props.minutes} min · {props.marks} marks
         </p>
       </div>
-      <p className="mt-1.5 text-sm text-text-dim">{props.detail}</p>
-      <button onClick={props.onStart} className="mt-4 w-full rounded-xl bg-accent py-3 text-sm font-semibold text-white">
+      <p className="mt-1.5 text-sm text-muted">{props.detail}</p>
+      <button onClick={props.onStart} className="mt-4 w-full rounded-xl bg-pen py-3 text-sm font-semibold text-paper">
         Start {props.title.toLowerCase()}
       </button>
     </div>
@@ -289,11 +290,11 @@ function InTest({
 
   return (
     <div className="mx-auto max-w-md px-6 pb-10 pt-6 md:max-w-2xl md:px-10">
-      <div className="sticky top-0 z-10 -mx-6 border-b border-border bg-bg/95 px-6 py-3 backdrop-blur md:-mx-10 md:px-10">
+      <div className="sticky top-0 z-10 -mx-6 border-b border-grid bg-paper px-6 py-3 backdrop-blur md:-mx-10 md:px-10">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-semibold text-text">{test.mode === "quick" ? "Quick test" : "Section test"}</p>
+          <p className="text-sm font-semibold text-ink">{test.mode === "quick" ? "Quick test" : "Section test"}</p>
           <p
-            className={`flex items-center gap-1.5 font-mono text-base font-bold tabular-nums ${lowTime ? "text-warning" : "text-text"}`}
+            className={`flex items-center gap-1.5 font-mono text-base font-bold tabular-nums ${lowTime ? "text-ink" : "text-ink"}`}
             role="timer"
             aria-label={`Time left ${clock(remaining)}`}
           >
@@ -302,7 +303,7 @@ function InTest({
           </p>
           <button
             onClick={() => setConfirmOpen(true)}
-            className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white"
+            className="rounded-xl bg-pen px-4 py-2 text-sm font-semibold text-paper"
           >
             Submit
           </button>
@@ -318,11 +319,11 @@ function InTest({
                 aria-label={`Question ${i + 1}${done ? ", answered" : ""}${isFlag ? ", flagged" : ""}`}
                 aria-current={i === index}
                 className={`relative h-8 w-8 rounded-lg border text-xs font-semibold ${
-                  i === index ? "border-accent" : "border-border"
-                } ${done ? "bg-accent/20 text-text" : "bg-surface-2 text-text-dim"}`}
+                  i === index ? "border-pen" : "border-grid"
+                } ${done ? "bg-pen-tint text-ink" : "bg-paper text-muted"}`}
               >
                 {i + 1}
-                {isFlag && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-warning" />}
+                {isFlag && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-hl-orange" />}
               </button>
             );
           })}
@@ -330,15 +331,15 @@ function InTest({
       </div>
 
       {(longShort || otherShort) && (
-        <p className="mt-3 flex items-start gap-2 text-xs text-text-dim">
-          <AlertTriangle size={14} strokeWidth={1.5} className="mt-0.5 shrink-0 text-warning" />
+        <p className="mt-3 flex items-start gap-2 text-xs text-muted">
+          <AlertTriangle size={14} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
           {longShort ? LONG_NOTE : "Some questions were swapped for the closest available marks."}
         </p>
       )}
 
-      <div className="mt-4 rounded-2xl border border-border bg-surface p-5">
+      <div className="mt-4 rounded-2xl border border-grid bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-text-dim">
+          <p className="text-xs text-muted">
             Question {index + 1} of {questions.length} · {q.marks} {q.marks === 1 ? "mark" : "marks"} ·{" "}
             {TYPE_LABEL[q.type]} · {chapterTitle.get(q.chapterId)}
           </p>
@@ -346,7 +347,7 @@ function InTest({
             onClick={toggleFlag}
             aria-pressed={flagged}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${
-              flagged ? "border-warning bg-warning/15 text-warning" : "border-border text-text-dim"
+              flagged ? "border-grid bg-sticky text-ink" : "border-grid text-muted"
             }`}
           >
             <Flag size={13} strokeWidth={1.5} />
@@ -354,7 +355,7 @@ function InTest({
           </button>
         </div>
 
-        <p className="mt-4 whitespace-pre-line text-base font-medium text-text">{displayText(q.text)}</p>
+        <p className="mt-4 whitespace-pre-line text-base font-medium text-ink"><FormulaText text={displayText(q.text)} /></p>
 
         {isObjective(q) ? (
           <div className="mt-4 flex flex-col gap-2.5" role="radiogroup">
@@ -367,18 +368,18 @@ function InTest({
                   aria-checked={on}
                   onClick={() => setAnswer({ selected: on ? undefined : o.label })}
                   className={`rounded-xl border p-3 text-left text-sm ${
-                    on ? "border-accent bg-accent/15 text-text" : "border-border bg-surface-2 text-text"
+                    on ? "border-pen bg-pen-tint text-ink" : "border-grid bg-paper text-ink"
                   }`}
                 >
                   <span className="mr-2 font-semibold">({o.label})</span>
-                  {formatFormula(o.text)}
+                  <FormulaText text={formatFormula(o.text)} />
                 </button>
               );
             })}
           </div>
         ) : (
           <div className="mt-4">
-            <label htmlFor={`t-${q.id}`} className="text-xs font-medium text-text-dim">
+            <label htmlFor={`t-${q.id}`} className="text-xs font-medium text-muted">
               Your answer
             </label>
             <textarea
@@ -387,9 +388,9 @@ function InTest({
               maxLength={MAX_ANSWER_LENGTH}
               onChange={(e) => setAnswer({ text: e.target.value })}
               rows={q.marks >= 4 ? 9 : 6}
-              className="mt-1.5 w-full rounded-xl border border-border bg-surface-2 p-3 text-sm text-text focus:border-accent focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-muted bg-card p-3 text-sm text-ink focus:border-pen focus:outline-none"
             />
-            <p className="mt-1 text-right text-xs text-text-dim">
+            <p className="mt-1 text-right text-xs text-muted">
               {(answer?.text ?? "").length} / {MAX_ANSWER_LENGTH}
             </p>
           </div>
@@ -400,7 +401,7 @@ function InTest({
         <button
           onClick={() => go(index - 1)}
           disabled={index === 0}
-          className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-border py-3 text-sm font-semibold text-text disabled:opacity-40"
+          className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-pen py-3 text-sm font-semibold text-pen disabled:border-grid disabled:bg-grid disabled:text-muted"
         >
           <ChevronLeft size={16} strokeWidth={2} />
           Previous
@@ -408,7 +409,7 @@ function InTest({
         {index < questions.length - 1 ? (
           <button
             onClick={() => go(index + 1)}
-            className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-accent py-3 text-sm font-semibold text-white"
+            className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-pen py-3 text-sm font-semibold text-paper"
           >
             Next
             <ChevronRight size={16} strokeWidth={2} />
@@ -416,7 +417,7 @@ function InTest({
         ) : (
           <button
             onClick={() => setConfirmOpen(true)}
-            className="flex flex-1 items-center justify-center rounded-xl bg-accent py-3 text-sm font-semibold text-white"
+            className="flex flex-1 items-center justify-center rounded-xl bg-pen py-3 text-sm font-semibold text-paper"
           >
             Review and submit
           </button>
@@ -425,24 +426,24 @@ function InTest({
 
       {confirmOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-bench/70 px-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="submit-title"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-5">
-            <p id="submit-title" className="text-base font-semibold text-text">
+          <div className="w-full max-w-sm rounded-2xl border border-grid bg-card p-5">
+            <p id="submit-title" className="text-base font-semibold text-ink">
               Submit your test?
             </p>
             {unanswered.length > 0 ? (
-              <p className="mt-2 text-sm text-text-dim">
+              <p className="mt-2 text-sm text-muted">
                 {unanswered.length} unanswered: question{unanswered.length > 1 ? "s" : ""} {unanswered.join(", ")}.
               </p>
             ) : (
-              <p className="mt-2 text-sm text-text-dim">You’ve answered every question.</p>
+              <p className="mt-2 text-sm text-muted">You’ve answered every question.</p>
             )}
             {test.flagged.length > 0 && (
-              <p className="mt-1 text-sm text-warning">
+              <p className="mt-1 text-sm text-ink">
                 {test.flagged.length} flagged for review:{" "}
                 {questions
                   .map((x, i) => (test.flagged.includes(x.id) ? i + 1 : 0))
@@ -451,16 +452,16 @@ function InTest({
                 .
               </p>
             )}
-            <p className="mt-2 text-sm text-text-dim">You can’t change your answers after submitting.</p>
+            <p className="mt-2 text-sm text-muted">You can’t change your answers after submitting.</p>
             <div className="mt-4 flex gap-3">
               <button
                 autoFocus
                 onClick={() => setConfirmOpen(false)}
-                className="flex-1 rounded-xl border border-border py-2.5 text-sm font-semibold text-text"
+                className="flex-1 rounded-xl border border-pen py-2.5 text-sm font-semibold text-pen"
               >
                 Keep working
               </button>
-              <button onClick={onSubmit} className="flex-1 rounded-xl bg-accent py-2.5 text-sm font-semibold text-white">
+              <button onClick={onSubmit} className="flex-1 rounded-xl bg-pen py-2.5 text-sm font-semibold text-paper">
                 Submit now
               </button>
             </div>
@@ -597,65 +598,65 @@ function Results({
 
   return (
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <Link href="/past-papers" className="inline-flex items-center gap-1.5 text-sm text-text-dim hover:text-text">
+      <Link href="/past-papers" className="on-paper inline-flex items-center gap-1.5 text-sm text-pen">
         <ArrowLeft size={16} strokeWidth={1.5} />
         Past board questions
       </Link>
-      <h1 className="mt-3 text-lg font-bold text-text">
+      <h1 className="mt-3 text-lg font-bold text-ink">
         {test.mode === "quick" ? "Quick test" : "Section test"} results
       </h1>
-      {test.autoSubmitted && <p className="mt-1 text-sm text-warning">Time ran out, so your test was submitted automatically.</p>}
+      {test.autoSubmitted && <p className="mt-1 text-sm text-ink">Time ran out, so your test was submitted automatically.</p>}
 
       {marking && (
-        <div className="mt-4 rounded-2xl border border-border bg-surface p-4" role="status" aria-live="polite">
-          <p className="flex items-center gap-2 text-sm font-medium text-text">
-            <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-accent motion-reduce:animate-none" />
+        <div className="mt-4 rounded-2xl border border-grid bg-card p-4" role="status" aria-live="polite">
+          <p className="flex items-center gap-2 text-sm font-medium text-ink">
+            <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-pen motion-reduce:animate-none" />
             Marking {Math.min(markedCount + 1, toMark.length)} of {toMark.length}…
           </p>
-          <div className="mt-2 h-1.5 w-full rounded-full bg-surface-2">
+          <div className="mt-2 h-1.5 w-full rounded-full bg-grid">
             <div
-              className="h-1.5 rounded-full bg-accent transition-all"
+              className="h-1.5 rounded-full bg-pen transition-all"
               style={{ width: `${(markedCount / Math.max(1, toMark.length)) * 100}%` }}
             />
           </div>
           {current && waited >= 6 && (
-            <p className="mt-2 text-xs text-text-dim">
+            <p className="mt-2 text-xs text-muted">
               Waking up the marking server. The first answer after a quiet spell can take up to a minute.
             </p>
           )}
-          <p className="mt-2 text-xs text-text-dim">Answers are marked one at a time. You can leave and come back.</p>
+          <p className="mt-2 text-xs text-muted">Answers are marked one at a time. You can leave and come back.</p>
         </div>
       )}
 
-      <div className="mt-4 rounded-2xl border border-border bg-surface p-5">
+      <div className="mt-4 rounded-2xl border border-grid bg-card p-5">
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-text-dim">Your score</p>
-            <p className="mt-1 text-3xl font-bold text-text">
-              {formatMarks(honest)} <span className="text-lg text-text-dim">/ {maxMarks}</span>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your score</p>
+            <p className="mt-1 text-3xl font-bold text-ink">
+              {formatMarks(honest)} <span className="text-lg text-muted">/ {maxMarks}</span>
             </p>
           </div>
-          <p className="text-right text-xs text-text-dim">
+          <p className="text-right text-xs text-muted">
             Time taken
             <br />
-            <span className="text-sm font-semibold text-text">{fmtDuration(timeTaken)}</span>
+            <span className="text-sm font-semibold text-ink">{fmtDuration(timeTaken)}</span>
           </p>
         </div>
         {practice > honest && (
-          <div className="mt-3 flex items-center justify-between rounded-lg bg-success/10 px-3 py-2">
-            <p className="text-xs font-medium text-success">Practice mark (includes +1 encouragement)</p>
-            <p className="text-sm font-bold text-success">
+          <div className="mt-3 flex items-center justify-between rounded-lg bg-sticky-green px-3 py-2">
+            <p className="text-xs font-medium text-tick">Practice mark (includes +1 encouragement)</p>
+            <p className="text-sm font-bold text-tick">
               {formatMarks(practice)} / {maxMarks}
             </p>
           </div>
         )}
-        {marking && <p className="mt-2 text-xs text-text-dim">Written answers still being marked count as 0 for now.</p>}
+        {marking && <p className="mt-2 text-xs text-muted">Written answers still being marked count as 0 for now.</p>}
         {errors.length > 0 && !marking && (
-          <div className="mt-3 flex items-center justify-between rounded-lg border border-danger/50 bg-danger/10 px-3 py-2">
-            <p className="text-xs text-text">
+          <div className="mt-3 flex items-center justify-between rounded-lg border border-grid bg-sticky px-3 py-2">
+            <p className="text-xs text-ink">
               {errors.length} answer{errors.length > 1 ? "s" : ""} couldn’t be marked yet.
             </p>
-            <button onClick={retryAll} className="inline-flex items-center gap-1 text-xs font-semibold text-text">
+            <button onClick={retryAll} className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
               <RotateCcw size={13} strokeWidth={1.5} />
               Retry
             </button>
@@ -663,31 +664,31 @@ function Results({
         )}
       </div>
 
-      <p className="mt-6 text-sm font-semibold text-text">Marks by chapter</p>
+      <p className="mt-6 text-sm font-semibold text-ink">Marks by chapter</p>
       <div className="mt-2 flex flex-col gap-2">
         {chapterRows.map((c) => (
-          <div key={c.id} className="rounded-xl border border-border bg-surface p-3">
+          <div key={c.id} className="rounded-xl border border-grid bg-card p-3">
             <div className="flex items-center justify-between text-sm">
-              <p className="text-text">
+              <p className="text-ink">
                 {chapterTitle.get(c.id)}
                 {weakest && weakest.id === c.id && !marking && (
-                  <span className="ml-2 rounded-md bg-warning/15 px-1.5 py-0.5 text-xs font-medium text-warning">
+                  <span className="ml-2 rounded-md bg-sticky px-1.5 py-0.5 text-xs font-medium text-ink">
                     Weakest
                   </span>
                 )}
               </p>
-              <p className="font-semibold text-text">
+              <p className="font-semibold text-ink">
                 {formatMarks(c.got)} / {c.max}
               </p>
             </div>
-            <div className="mt-2 h-1.5 w-full rounded-full bg-surface-2">
-              <div className="h-1.5 rounded-full bg-success" style={{ width: `${c.pct * 100}%` }} />
+            <div className="mt-2 h-1.5 w-full rounded-full bg-grid">
+              <div className="h-1.5 rounded-full bg-tick" style={{ width: `${c.pct * 100}%` }} />
             </div>
           </div>
         ))}
       </div>
 
-      <p className="mt-6 text-sm font-semibold text-text">Question by question</p>
+      <p className="mt-6 text-sm font-semibold text-ink">Question by question</p>
       <div className="mt-2 flex flex-col gap-3">
         {rows.map((r, i) => (
           <ResultRow
@@ -708,11 +709,11 @@ function Results({
         <button
           onClick={onNewTest}
           disabled={marking}
-          className="flex-1 rounded-xl bg-accent py-3 text-sm font-semibold text-white disabled:opacity-40"
+          className="flex-1 rounded-xl bg-pen py-3 text-sm font-semibold text-paper disabled:border-grid disabled:bg-grid disabled:text-muted"
         >
           New test
         </button>
-        <Link href="/past-papers" className="flex-1 rounded-xl border border-border py-3 text-center text-sm font-semibold text-text">
+        <Link href="/past-papers" className="flex-1 rounded-xl border border-pen py-3 text-center text-sm font-semibold text-pen">
           Done
         </Link>
       </div>
@@ -744,56 +745,56 @@ function ResultRow({
   const right = objective && same(answer?.selected, q.correctOption);
 
   return (
-    <details className="rounded-2xl border border-border bg-surface p-4" open={!objective && mark?.status === "done"}>
+    <details className="rounded-2xl border border-grid bg-card p-4" open={!objective && mark?.status === "done"}>
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-        <span className="min-w-0 text-sm text-text">
+        <span className="min-w-0 text-sm text-ink">
           <span className="font-semibold">Q{n}</span>
-          <span className="ml-2 text-xs text-text-dim">
+          <span className="ml-2 text-xs text-muted">
             {TYPE_LABEL[q.type]} · {chapter} · {q.sourceLabel}
           </span>
         </span>
-        <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-text">
+        <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-ink">
           {objective &&
             (right ? (
-              <Check size={16} strokeWidth={2} className="text-success" />
+              <Check size={16} strokeWidth={2} className="text-tick" />
             ) : (
-              <X size={16} strokeWidth={2} className="text-danger" />
+              <X size={16} strokeWidth={2} className="text-red-text" />
             ))}
           {mark?.status === "pending" || isCurrent ? (
-            <span className="text-xs font-normal text-text-dim">marking…</span>
+            <span className="text-xs font-normal text-muted">marking…</span>
           ) : mark?.status === "error" ? (
-            <span className="text-xs font-normal text-danger">not marked</span>
+            <span className="text-xs font-normal text-red-text">not marked</span>
           ) : (
             `${formatMarks(honest)} / ${q.marks}`
           )}
         </span>
       </summary>
 
-      <p className="mt-3 whitespace-pre-line text-sm text-text">{displayText(q.text)}</p>
+      <p className="mt-3 whitespace-pre-line text-sm text-ink"><FormulaText text={displayText(q.text)} /></p>
 
       {objective ? (
         <div className="mt-3 text-sm">
-          <p className={right ? "text-success" : "text-danger"}>
+          <p className={right ? "text-tick" : "text-red-text"}>
             Your answer: {answer?.selected ? `(${answer.selected}) ` : "not answered"}
             {answer?.selected ? formatFormula(q.options?.find((o) => same(o.label, answer.selected))?.text ?? "") : ""}
           </p>
-          <p className="mt-1 text-text">
+          <p className="mt-1 text-ink">
             Official answer: ({q.correctOption}) {official ? formatFormula(official.text) : ""}
           </p>
         </div>
       ) : (
         <div className="mt-3">
-          <p className="text-xs font-medium text-text-dim">Your answer</p>
-          <p className="mt-1 whitespace-pre-line rounded-lg bg-surface-2 p-3 text-sm text-text">
+          <p className="text-xs font-medium text-muted">Your answer</p>
+          <p className="mt-1 whitespace-pre-line rounded-lg bg-paper p-3 text-sm text-ink">
             {answer?.text?.trim() ? answer.text : "Not answered (0 marks)."}
           </p>
           {mark?.status === "done" && <AiMarkCard result={mark.result} stale={false} />}
           {mark?.status === "error" && (
-            <div className="mt-3 rounded-xl border border-danger/50 bg-danger/10 p-3" role="alert">
-              <p className="text-sm text-text">{mark.message}</p>
+            <div className="mt-3 rounded-xl border border-grid bg-sticky p-3" role="alert">
+              <p className="text-sm text-ink">{mark.message}</p>
               <button
                 onClick={onRetry}
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-text"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-pen px-3 py-1.5 text-xs font-semibold text-pen"
               >
                 <RotateCcw size={14} strokeWidth={1.5} />
                 Retry marking

@@ -50,7 +50,7 @@ export default function ReportError({
       <div className="mt-8 flex justify-center">
         <button
           onClick={() => setOpen(true)}
-          className="flex items-center gap-1.5 text-xs text-text-dim transition-colors hover:text-accent"
+          className="flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-pen"
         >
           <Flag size={13} strokeWidth={1.5} />
           Report an error
@@ -58,16 +58,16 @@ export default function ReportError({
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 px-6 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-bench/70 px-6 backdrop-blur-sm">
+          <div className="w-full max-w-sm rounded-2xl border border-grid bg-card p-6">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="text-base font-bold text-text">Report an error</h2>
-                <p className="mt-0.5 truncate text-xs text-text-dim">{chapter.title}</p>
+                <h2 className="text-base font-bold text-ink">Report an error</h2>
+                <p className="mt-0.5 truncate text-xs text-muted">{chapter.title}</p>
               </div>
               <button
                 onClick={handleClose}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-text-dim hover:text-text"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted hover:text-ink"
                 aria-label="Close"
               >
                 <X size={16} strokeWidth={1.5} />
@@ -81,9 +81,9 @@ export default function ReportError({
               placeholder="What's wrong? Include the section name and what the correct answer should be."
               rows={4}
               autoFocus
-              className="mt-4 w-full resize-none rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm text-text placeholder:text-text-dim focus:outline-none focus:ring-2 focus:ring-accent"
+              className="mt-4 w-full resize-none rounded-xl border border-muted bg-card px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-pen"
             />
-            <p className={`mt-1 text-[11px] text-text-dim ${isTooShort ? "text-left" : "text-right"}`}>
+            <p className={`mt-1 text-[11px] text-muted ${isTooShort ? "text-left" : "text-right"}`}>
               {isTooShort
                 ? "Please describe the error in a bit more detail."
                 : `${description.length}/${MAX_LENGTH}`}
@@ -92,14 +92,14 @@ export default function ReportError({
             <div className="mt-3 flex gap-2">
               <button
                 onClick={handleClose}
-                className="flex-1 rounded-xl border border-border py-2.5 text-sm font-semibold text-text-dim"
+                className="flex-1 rounded-xl border border-pen py-2.5 text-sm font-semibold text-pen"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSubmit}
                 disabled={isTooShort}
-                className="flex-1 rounded-xl bg-accent py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex-1 rounded-xl bg-pen py-2.5 text-sm font-semibold text-paper disabled:cursor-not-allowed disabled:border-grid disabled:bg-grid disabled:text-muted"
               >
                 Submit
               </button>

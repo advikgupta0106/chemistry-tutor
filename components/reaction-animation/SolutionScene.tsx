@@ -89,7 +89,7 @@ export default function SolutionScene({ anim, progress, uid }: SceneProps) {
 
       {bubbled && (
         <>
-          <path d={`M150,10 L150,22 L96,22 L96,${BEAKER.bottom - 14}`} fill="none" stroke="#6b6478" strokeWidth={2.5} />
+          <path d={`M150,10 L150,22 L96,22 L96,${BEAKER.bottom - 14}`} fill="none" stroke="var(--bench-muted)" strokeWidth={2.5} />
           <Bubbles
             count={GAS_BUBBLES[anim.gas.amount]}
             xMin={92}
@@ -106,8 +106,8 @@ export default function SolutionScene({ anim, progress, uid }: SceneProps) {
       {/* dropper adding the second liquid drop by drop */}
       {drops && (
         <>
-          <rect x={74} y={6} width={12} height={22} rx={5} fill="#6b6478" />
-          <path d="M76,28 L84,28 L81,46 L79,46 Z" fill="rgba(244,244,246,0.12)" stroke="#3a3650" strokeWidth={1.2} />
+          <rect x={74} y={6} width={12} height={22} rx={5} fill="var(--bench-muted)" />
+          <path d="M76,28 L84,28 L81,46 L79,46 Z" fill="rgba(244,244,246,0.12)" stroke="var(--bench-muted)" strokeWidth={1.2} />
           {Array.from({ length: 3 }).map((_, i) => {
             const pos = (progress * 3 + i / 3) % 1;
             if (progress > 0.9) return null;

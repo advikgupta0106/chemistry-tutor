@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AlertCircle, MessageCircleQuestion } from "lucide-react";
+import FormulaText from "@/components/FormulaText";
 import { formatFormula, formatChapterText } from "@/lib/formatFormula";
 import type { Chapter } from "@/lib/content";
 import { API_URL } from "@/lib/apiUrl";
@@ -68,12 +69,12 @@ export default function AskDoubt({
   }
 
   return (
-    <div className="mt-8 border-t border-border pt-6">
+    <div className="mt-8 border-t border-grid pt-6">
       <div className="flex items-center gap-2">
-        <MessageCircleQuestion size={18} strokeWidth={1.5} className="text-accent" />
-        <h2 className="text-base font-semibold text-text">Ask a Doubt</h2>
+        <MessageCircleQuestion size={18} strokeWidth={1.5} className="text-pen" />
+        <h2 className="text-base font-semibold text-ink">Ask a Doubt</h2>
       </div>
-      <p className="mt-1 text-sm text-text-dim">
+      <p className="mt-1 text-sm text-muted">
         Ask about this chapter — answers are based only on what&apos;s covered here.
       </p>
 
@@ -86,29 +87,29 @@ export default function AskDoubt({
             if (e.key === "Enter") handleAsk();
           }}
           placeholder="e.g. why is methane tetrahedral and not square planar?"
-          className="min-w-0 flex-1 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm text-text placeholder:text-text-dim focus:outline-none focus:ring-2 focus:ring-accent"
+          className="min-w-0 flex-1 rounded-xl border border-muted bg-card px-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-pen"
         />
         <button
           onClick={handleAsk}
           disabled={!question.trim() || state === "loading"}
-          className="shrink-0 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white disabled:opacity-50"
+          className="shrink-0 rounded-xl bg-pen px-5 py-3 text-sm font-semibold text-paper disabled:border-grid disabled:bg-grid disabled:text-muted"
         >
           {state === "loading" ? "Asking…" : "Ask"}
         </button>
       </div>
 
       {state === "error" && (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-border bg-surface p-4">
-          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-danger" />
-          <p className="text-sm text-text-dim">{errorMessage}</p>
+        <div className="mt-4 flex items-start gap-3 rounded-2xl bg-sticky p-4">
+          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
+          <p className="text-sm text-ink">{errorMessage}</p>
         </div>
       )}
 
       {pairs.length > 0 && (
         <div className="mt-4 flex flex-col gap-3">
           {pairs.map((pair, i) => (
-            <div key={i} className="rounded-2xl border border-border bg-surface p-4">
-              <p className="text-sm font-medium text-text">{formatFormula(pair.question)}</p>
+            <div key={i} className="rounded-2xl border border-grid bg-card p-4">
+              <p className="text-sm font-medium text-ink"><FormulaText text={formatFormula(pair.question)} /></p>
               <MarkdownAnswer text={pair.answer} className="mt-2" />
             </div>
           ))}

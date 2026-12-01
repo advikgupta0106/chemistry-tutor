@@ -28,13 +28,13 @@ export default function ClassSelectionModal() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 px-6 backdrop-blur-sm">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bench/70 px-6 backdrop-blur-sm">
+      <div className="w-full max-w-sm rounded-2xl border border-grid bg-card p-6">
         <div className="flex items-center gap-2">
-          <GraduationCap size={20} strokeWidth={1.5} className="text-accent" />
-          <h2 className="text-base font-bold text-text">Which class are you in?</h2>
+          <GraduationCap size={20} strokeWidth={1.5} className="text-pen" />
+          <h2 className="text-base font-bold text-ink">Which class are you in?</h2>
         </div>
-        <p className="mt-1 text-sm text-text-dim">
+        <p className="mt-1 text-sm text-muted">
           This sets which chapters and topics you see. You can change it later in Settings.
         </p>
 
@@ -43,10 +43,10 @@ export default function ClassSelectionModal() {
             <button
               key={opt.value}
               onClick={() => choose(opt.value)}
-              className="rounded-xl border border-border bg-surface-2 p-4 text-left hover:border-accent"
+              className="rounded-xl border border-grid bg-paper p-4 text-left hover:border-pen"
             >
-              <p className="text-sm font-semibold text-text">{opt.label}</p>
-              <p className="text-xs text-text-dim">{opt.hint}</p>
+              <p className="text-sm font-semibold text-ink">{opt.label}</p>
+              <p className="text-xs text-muted">{opt.hint}</p>
             </button>
           ))}
         </div>

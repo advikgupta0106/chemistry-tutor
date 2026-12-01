@@ -36,7 +36,7 @@ function Thermite({ anim, progress, uid }: SceneProps) {
         </filter>
       </defs>
       {/* sand tray */}
-      <path d="M30,160 L40,196 L120,196 L130,160 Z" fill="#2a2738" stroke="#6b6478" strokeWidth={1.5} />
+      <path d="M30,160 L40,196 L120,196 L130,160 Z" fill="var(--bench-panel)" stroke="var(--bench-muted)" strokeWidth={1.5} />
       <rect x={34} y={186} width={92} height={10} fill="#8a7a5c" opacity={0.6} />
       {/* unreacted powder mixture */}
       {mix > 0 &&
@@ -113,7 +113,7 @@ function PowderMix({ anim, progress }: SceneProps) {
         y1={150}
         x2={tube.cx + 30}
         y2={10}
-        stroke="#9b97a6"
+        stroke="var(--bench-ink)"
         strokeWidth={2.5}
         strokeLinecap="round"
         opacity={1 - seg(progress, 0.6, 0.75)}

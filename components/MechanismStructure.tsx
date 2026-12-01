@@ -12,12 +12,12 @@ const HEX_POINTS = [V0, V1, V2, V3, V4, V5].map((p) => `${p.x},${p.y}`).join(" "
 function AromaticRing({ substituentLabel }: { substituentLabel?: string }) {
   return (
     <>
-      <polygon points={HEX_POINTS} fill="none" stroke="white" strokeWidth={1.5} />
-      <circle cx={60} cy={60} r={16} fill="none" stroke="white" strokeWidth={1.5} />
+      <polygon points={HEX_POINTS} fill="none" stroke="var(--ink)" strokeWidth={1.5} />
+      <circle cx={60} cy={60} r={16} fill="none" stroke="var(--ink)" strokeWidth={1.5} />
       {substituentLabel && (
         <>
-          <line x1={V0.x} y1={V0.y} x2={V0.x} y2={V0.y - 14} stroke="white" strokeWidth={1.5} />
-          <text x={V0.x} y={V0.y - 18} textAnchor="middle" fontSize="11" fill="white">
+          <line x1={V0.x} y1={V0.y} x2={V0.x} y2={V0.y - 14} stroke="var(--ink)" strokeWidth={1.5} />
+          <text x={V0.x} y={V0.y - 18} textAnchor="middle" fontSize="11" fill="var(--ink)">
             {substituentLabel}
           </text>
         </>
@@ -38,13 +38,13 @@ function AreniumRing() {
     const oy = (dx / len) * 3;
     return (
       <>
-        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="white" strokeWidth={1.5} />
+        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--ink)" strokeWidth={1.5} />
         <line
           x1={a.x + ox}
           y1={a.y + oy}
           x2={b.x + ox}
           y2={b.y + oy}
-          stroke="white"
+          stroke="var(--ink)"
           strokeWidth={1.5}
         />
       </>
@@ -53,14 +53,14 @@ function AreniumRing() {
 
   return (
     <>
-      <polygon points={HEX_POINTS} fill="none" stroke="white" strokeWidth={1.5} />
+      <polygon points={HEX_POINTS} fill="none" stroke="var(--ink)" strokeWidth={1.5} />
       {doubleBond(V1, V2)}
       {doubleBond(V3, V4)}
-      <line x1={V0.x} y1={V0.y} x2={V0.x} y2={V0.y - 14} stroke="white" strokeWidth={1.5} />
-      <text x={V0.x} y={V0.y - 18} textAnchor="middle" fontSize="11" fill="white">
+      <line x1={V0.x} y1={V0.y} x2={V0.x} y2={V0.y - 14} stroke="var(--ink)" strokeWidth={1.5} />
+      <text x={V0.x} y={V0.y - 18} textAnchor="middle" fontSize="11" fill="var(--ink)">
         NO&#8322;
       </text>
-      <text x={60} y={64} textAnchor="middle" fontSize="14" fill="white">
+      <text x={60} y={64} textAnchor="middle" fontSize="14" fill="var(--ink)">
         +
       </text>
     </>
@@ -70,14 +70,14 @@ function AreniumRing() {
 function NitroniumIon() {
   return (
     <>
-      <text x={20} y={64} textAnchor="middle" fontSize="14" fill="white">O</text>
-      <text x={60} y={64} textAnchor="middle" fontSize="14" fill="white">N</text>
-      <text x={100} y={64} textAnchor="middle" fontSize="14" fill="white">O</text>
-      <line x1={28} y1={58} x2={50} y2={58} stroke="white" strokeWidth={1.5} />
-      <line x1={28} y1={64} x2={50} y2={64} stroke="white" strokeWidth={1.5} />
-      <line x1={70} y1={58} x2={92} y2={58} stroke="white" strokeWidth={1.5} />
-      <line x1={70} y1={64} x2={92} y2={64} stroke="white" strokeWidth={1.5} />
-      <text x={68} y={44} fontSize="12" fill="white">+</text>
+      <text x={20} y={64} textAnchor="middle" fontSize="14" fill="var(--ink)">O</text>
+      <text x={60} y={64} textAnchor="middle" fontSize="14" fill="var(--ink)">N</text>
+      <text x={100} y={64} textAnchor="middle" fontSize="14" fill="var(--ink)">O</text>
+      <line x1={28} y1={58} x2={50} y2={58} stroke="var(--ink)" strokeWidth={1.5} />
+      <line x1={28} y1={64} x2={50} y2={64} stroke="var(--ink)" strokeWidth={1.5} />
+      <line x1={70} y1={58} x2={92} y2={58} stroke="var(--ink)" strokeWidth={1.5} />
+      <line x1={70} y1={64} x2={92} y2={64} stroke="var(--ink)" strokeWidth={1.5} />
+      <text x={68} y={44} fontSize="12" fill="var(--ink)">+</text>
     </>
   );
 }

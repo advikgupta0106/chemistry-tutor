@@ -33,34 +33,34 @@ export default function TopicDetailClient({ topic }: { topic: Topic }) {
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link href="/explore" className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-            <ArrowLeft size={18} strokeWidth={1.5} className="text-text" />
+          <Link href="/explore" className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+            <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
           </Link>
-          <h1 className="text-lg font-bold text-text">{topic.title}</h1>
+          <h1 className="text-lg font-bold text-ink">{topic.title}</h1>
         </div>
         <button
           onClick={handleToggleBookmark}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-surface"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-card"
         >
           <Bookmark
             size={18}
             strokeWidth={1.5}
-            className={bookmarked ? "fill-accent text-accent" : "text-text-dim"}
+            className={bookmarked ? "fill-pen text-pen" : "text-muted"}
           />
         </button>
       </div>
 
       <div className="mt-5 flex items-center gap-3">
-        <TopicIcon icon={topic.icon} tint={topic.tint} />
+        <TopicIcon icon={topic.icon} tint={topic.tint} topicId={topic.id} />
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-text-dim">
+          <p className="text-sm text-muted">
             {readCount} of {topic.chapters.length} chapters read
           </p>
-          <div className="mt-1.5 h-1.5 w-full rounded-full bg-surface-2">
-            <div className="h-1.5 rounded-full bg-accent" style={{ width: `${percent}%` }} />
+          <div className="mt-1.5 h-1.5 w-full rounded-full bg-grid">
+            <div className="h-1.5 rounded-full bg-pen" style={{ width: `${percent}%` }} />
           </div>
         </div>
-        <span className="shrink-0 text-sm font-medium text-text-dim">{percent}%</span>
+        <span className="shrink-0 text-sm font-medium text-muted">{percent}%</span>
       </div>
 
       <div className="mt-6 flex flex-col gap-2.5">
@@ -70,22 +70,22 @@ export default function TopicDetailClient({ topic }: { topic: Topic }) {
             <Link
               key={chapter.id}
               href={`/explore/${topic.id}/${chapter.id}`}
-              className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3"
+              className="flex items-center gap-3 rounded-2xl border border-grid bg-card p-3"
             >
               {read ? (
-                <Check size={18} strokeWidth={2} className="shrink-0 text-success" />
+                <Check size={18} strokeWidth={2} className="shrink-0 text-tick" />
               ) : (
-                <Circle size={18} strokeWidth={1.5} className="shrink-0 text-text-dim" />
+                <Circle size={18} strokeWidth={1.5} className="shrink-0 text-muted" />
               )}
               <div className="min-w-0 flex-1">
-                <p className={`truncate text-sm ${read ? "text-text-dim line-through" : "text-text"}`}>
+                <p className={`truncate text-sm ${read ? "text-muted line-through" : "text-ink"}`}>
                   {chapter.number}. {chapter.title}
                 </p>
                 {chapter.estimated_minutes > 0 && (
-                  <p className="text-xs text-text-dim">{chapter.estimated_minutes} min</p>
+                  <p className="text-xs text-muted">{chapter.estimated_minutes} min</p>
                 )}
               </div>
-              <ChevronRight size={18} strokeWidth={1.5} className="shrink-0 text-text-dim" />
+              <ChevronRight size={18} strokeWidth={1.5} className="shrink-0 text-muted" />
             </Link>
           );
         })}

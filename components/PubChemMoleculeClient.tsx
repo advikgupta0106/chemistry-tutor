@@ -67,8 +67,8 @@ export default function PubChemMoleculeClient({
   if (state === "loading") {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-20 text-center md:max-w-2xl">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-accent" />
-        <p className="text-sm text-text-dim">Loading molecule from PubChem…</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-grid border-t-pen" />
+        <p className="text-sm text-muted">Loading molecule from PubChem…</p>
       </div>
     );
   }
@@ -76,13 +76,13 @@ export default function PubChemMoleculeClient({
   if (state === "service-error") {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-20 text-center md:max-w-2xl">
-        <ServerCrash size={28} strokeWidth={1.5} className="text-text-dim" />
-        <p className="text-sm text-text-dim">
+        <ServerCrash size={28} strokeWidth={1.5} className="text-muted" />
+        <p className="text-sm text-muted">
           The molecule database is busy right now. Please try again in a moment.
         </p>
         <button
           onClick={() => setRetryCount((c) => c + 1)}
-          className="mt-1 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white"
+          className="mt-1 rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
         >
           Retry
         </button>
@@ -93,8 +93,8 @@ export default function PubChemMoleculeClient({
   if (state === "not-found" || !molecule) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-20 text-center md:max-w-2xl">
-        <AlertCircle size={28} strokeWidth={1.5} className="text-text-dim" />
-        <p className="text-sm text-text-dim">Couldn&apos;t load this molecule from PubChem.</p>
+        <AlertCircle size={28} strokeWidth={1.5} className="text-muted" />
+        <p className="text-sm text-muted">Couldn&apos;t load this molecule from PubChem.</p>
       </div>
     );
   }

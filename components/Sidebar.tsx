@@ -31,7 +31,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-surface px-4 py-6 md:flex">
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-grid bg-card px-4 py-6 md:flex">
       <div className="px-2 pb-8">
         <Logo size="sm" />
       </div>
@@ -44,7 +44,7 @@ export default function Sidebar() {
               key={href}
               href={href}
               className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
-                active ? "bg-accent text-white" : "text-text-dim hover:bg-surface-2"
+                active ? "bg-pen text-paper" : "text-pen hover:bg-pen-tint"
               }`}
             >
               <Icon size={18} strokeWidth={1.5} />

@@ -83,8 +83,8 @@ function LimewaterTest({ anim, progress, uid }: SceneProps) {
       <Froth x={reactTube.cx - 13} w={26} y={surface} amount={anim.intensity === "violent" ? activity : 0} />
       <TestTube geom={reactTube} />
       {/* stopper + delivery tube */}
-      <rect x={reactTube.cx - 13} y={reactTube.top - 6} width={26} height={10} rx={2} fill="#6b6478" />
-      <path d={`M${reactTube.cx},${reactTube.top - 6} L${reactTube.cx},28 L${limeTube.cx},28 L${limeTube.cx},${limeTube.bottom - 14}`} fill="none" stroke="#6b6478" strokeWidth={2} />
+      <rect x={reactTube.cx - 13} y={reactTube.top - 6} width={26} height={10} rx={2} fill="var(--bench-muted)" />
+      <path d={`M${reactTube.cx},${reactTube.top - 6} L${reactTube.cx},28 L${limeTube.cx},28 L${limeTube.cx},${limeTube.bottom - 14}`} fill="none" stroke="var(--bench-muted)" strokeWidth={2} />
       <TubeLiquid uid={uid} name="lime" geom={limeTube} top={limeTop} colour={lerpColor("#e8f1f4", "#f2efe8", milky)} />
       <Cloudiness colour="#f1f1ee" amount={milky * 0.85} x={limeTube.cx - 12} y={limeTop + 2} w={24} h={limeTube.bottom - limeTop - 8} seed={3} />
       <Bubbles

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, X, RotateCcw } from "lucide-react";
 import type { Question, Topic } from "@/lib/content";
 import { recordAnswer } from "@/lib/progress";
+import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
 import { useUserClass, topicMatchesUserClass } from "@/lib/userClass";
 
@@ -98,8 +99,8 @@ export default function PracticeClient({
   if (classQuestions.length === 0) {
     return (
       <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-        <h1 className="text-lg font-bold text-text">Practice</h1>
-        <p className="mt-4 text-sm text-text-dim">No questions available yet.</p>
+        <h1 className="text-lg font-bold text-ink">Practice</h1>
+        <p className="mt-4 text-sm text-muted">No questions available yet.</p>
       </div>
     );
   }
@@ -108,28 +109,28 @@ export default function PracticeClient({
     const wrong = answered.filter((a) => !a.correct);
     return (
       <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-        <h1 className="text-lg font-bold text-text">Practice</h1>
-        <div className="mt-5 rounded-2xl border border-border bg-surface p-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-text-dim">Your Score</p>
-          <p className="mt-1 text-3xl font-bold text-text">
+        <h1 className="text-lg font-bold text-ink">Practice</h1>
+        <div className="mt-5 rounded-2xl border border-grid bg-card p-6 text-center">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your Score</p>
+          <p className="mt-1 text-3xl font-bold text-ink">
             {score} / {total}
           </p>
         </div>
 
         {wrong.length > 0 && (
           <div className="mt-5">
-            <p className="mb-3 text-sm font-semibold text-text">Review wrong answers</p>
+            <p className="mb-3 text-sm font-semibold text-ink">Review wrong answers</p>
             <div className="flex flex-col gap-3">
               {wrong.map((a) => (
-                <div key={a.question.id} className="rounded-2xl border border-border bg-surface p-4">
-                  <p className="text-sm font-medium text-text">{formatFormula(a.question.prompt)}</p>
-                  <p className="mt-2 text-sm text-danger">
+                <div key={a.question.id} className="rounded-2xl border border-grid bg-card p-4">
+                  <p className="text-sm font-medium text-ink"><FormulaText text={formatFormula(a.question.prompt)} /></p>
+                  <p className="mt-2 text-sm text-red-text">
                     Your answer: {a.question.options[a.selectedIndex]}
                   </p>
-                  <p className="text-sm text-success">
+                  <p className="text-sm text-tick">
                     Correct answer: {a.question.options[a.question.answer_index]}
                   </p>
-                  <p className="mt-2 text-sm text-text-dim">{a.question.explanation}</p>
+                  <p className="mt-2 text-sm text-muted">{a.question.explanation}</p>
                 </div>
               ))}
             </div>
@@ -138,14 +139,14 @@ export default function PracticeClient({
 
         <button
           onClick={handleRestart}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-semibold text-white"
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-pen py-3 text-sm font-semibold text-paper"
         >
           <RotateCcw size={16} strokeWidth={2} />
           Practice Again
         </button>
         <Link
           href="/"
-          className="mt-3 block w-full rounded-xl border border-border py-3 text-center text-sm font-semibold text-text"
+          className="mt-3 block w-full rounded-xl border border-pen py-3 text-center text-sm font-semibold text-pen"
         >
           Back Home
         </Link>
@@ -156,31 +157,31 @@ export default function PracticeClient({
   return (
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-bold text-text">Practice</h1>
-        <p className="text-sm text-text-dim">
+        <h1 className="text-lg font-bold text-ink">Practice</h1>
+        <p className="text-sm text-muted">
           Question {index + 1} of {total}
         </p>
       </div>
 
-      <div className="mt-2 h-1.5 w-full rounded-full bg-surface-2">
+      <div className="mt-2 h-1.5 w-full rounded-full bg-grid">
         <div
-          className="h-1.5 rounded-full bg-accent transition-all"
+          className="h-1.5 rounded-full bg-pen transition-all"
           style={{ width: `${((index + (selected !== null ? 1 : 0)) / total) * 100}%` }}
         />
       </div>
 
-      <div className="mt-5 rounded-2xl border border-border bg-surface p-5">
-        <p className="text-base font-medium text-text">{formatFormula(question.prompt)}</p>
+      <div className="mt-5 rounded-2xl border border-grid bg-card p-5">
+        <p className="text-base font-medium text-ink"><FormulaText text={formatFormula(question.prompt)} /></p>
 
         <div className="mt-4 flex flex-col gap-2.5">
           {question.options.map((option, i) => {
             const isCorrect = i === question.answer_index;
             const isSelected = i === selected;
-            let stateClasses = "border-border bg-surface-2 text-text";
+            let stateClasses = "border-pen bg-card text-ink hover:bg-pen-tint";
             if (selected !== null) {
-              if (isCorrect) stateClasses = "border-success bg-success/10 text-text";
-              else if (isSelected) stateClasses = "border-danger bg-danger/10 text-text";
-              else stateClasses = "border-border bg-surface-2 text-text-dim";
+              if (isCorrect) stateClasses = "border-tick bg-sticky-green text-ink ring-1 ring-inset ring-tick";
+              else if (isSelected) stateClasses = "border-red-pen bg-card text-ink ring-1 ring-inset ring-red-pen";
+              else stateClasses = "border-grid bg-card text-muted";
             }
             return (
               <button
@@ -191,10 +192,10 @@ export default function PracticeClient({
               >
                 <span>{option}</span>
                 {selected !== null && isCorrect && (
-                  <Check size={18} strokeWidth={2} className="shrink-0 text-success" />
+                  <Check size={18} strokeWidth={2} className="shrink-0 text-tick" />
                 )}
                 {selected !== null && isSelected && !isCorrect && (
-                  <X size={18} strokeWidth={2} className="shrink-0 text-danger" />
+                  <X size={18} strokeWidth={2} className="shrink-0 text-red-pen" />
                 )}
               </button>
             );
@@ -202,9 +203,9 @@ export default function PracticeClient({
         </div>
 
         {selected !== null && (
-          <div className="mt-4 rounded-xl bg-surface-2 p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text-dim">Explanation</p>
-            <p className="mt-1 text-sm text-text">{question.explanation}</p>
+          <div className="mt-4 rounded-xl bg-paper p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Explanation</p>
+            <p className="mt-1 text-sm text-ink">{question.explanation}</p>
           </div>
         )}
       </div>
@@ -212,7 +213,7 @@ export default function PracticeClient({
       {selected !== null && (
         <button
           onClick={handleNext}
-          className="mt-4 w-full rounded-xl bg-accent py-3 text-sm font-semibold text-white"
+          className="mt-4 w-full rounded-xl bg-pen py-3 text-sm font-semibold text-paper"
         >
           {index + 1 >= total ? "See Results" : "Next Question"}
         </button>

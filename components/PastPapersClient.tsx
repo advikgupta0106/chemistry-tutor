@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Lightbulb, Loader2, RotateCcw, Sparkles, Timer, X } from "lucide-react";
 import TestHistoryList from "@/components/TestHistoryList";
 import TopicIcon from "@/components/TopicIcon";
+import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
 import { useUserClass } from "@/lib/userClass";
 import { MAX_ANSWER_LENGTH, markAnswer, type AiMarkResult } from "@/lib/markAnswer";
@@ -99,38 +100,38 @@ export default function PastPapersClient({
   if (!chapter) {
     return (
       <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-        <Link href="/practice" className="inline-flex items-center gap-1.5 text-sm text-text-dim hover:text-text">
+        <Link href="/practice" className="on-paper inline-flex items-center gap-1.5 text-sm text-pen">
           <ArrowLeft size={16} strokeWidth={1.5} />
           Practice
         </Link>
-        <h1 className="mt-3 text-lg font-bold text-text">Past board questions</h1>
-        <p className="mt-1 text-sm text-text-dim">
+        <h1 className="mt-3 text-lg font-bold text-ink">Past board questions</h1>
+        <p className="mt-1 text-sm text-muted">
           Class 10 chemistry from CBSE Science board papers, 2022–2026, marked with the official marking schemes.
         </p>
 
         {userClass === "11" && (
-          <p className="mt-4 rounded-xl border border-border bg-surface-2 p-3 text-sm text-text-dim">
+          <p className="mt-4 rounded-xl border border-grid bg-paper p-3 text-sm text-muted">
             These are Class 10 questions. You can still practise them, or switch class in Settings.
           </p>
         )}
 
         <Link
           href="/past-papers/test"
-          className="mt-5 flex items-center gap-3 rounded-2xl border border-accent/50 bg-accent/10 p-4 hover:border-accent"
+          className="mt-5 flex items-center gap-3 rounded-2xl border border-pen bg-pen-tint p-4 hover:border-pen"
         >
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/20">
-            <Timer size={20} strokeWidth={1.5} className="text-accent" />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pen-tint">
+            <Timer size={20} strokeWidth={1.5} className="text-pen" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-text">Chemistry section tests</p>
-            <p className="mt-0.5 text-xs text-text-dim">Timed like the board exam, marked when you submit</p>
+            <p className="text-sm font-semibold text-ink">Chemistry section tests</p>
+            <p className="mt-0.5 text-xs text-muted">Timed like the board exam, marked when you submit</p>
           </div>
-          <ChevronRight size={18} strokeWidth={1.5} className="shrink-0 text-text-dim" />
+          <ChevronRight size={18} strokeWidth={1.5} className="shrink-0 text-muted" />
         </Link>
 
         <TestHistoryList limit={5} />
 
-        <p className="mt-6 text-sm font-semibold text-text">Practise by chapter</p>
+        <p className="mt-6 text-sm font-semibold text-ink">Practise by chapter</p>
         <div className="mt-3 flex flex-col gap-2.5">
           {chapters.map((c) => {
             const done = questions.filter((q) => q.chapterId === c.id && attempts[q.id]).length;
@@ -138,16 +139,16 @@ export default function PastPapersClient({
               <button
                 key={c.id}
                 onClick={() => openChapter(c.id)}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-left hover:border-accent/60"
+                className="flex items-center gap-3 rounded-2xl border border-grid bg-card p-4 text-left hover:border-pen"
               >
-                <TopicIcon icon={c.icon} tint={c.tint} />
+                <TopicIcon icon={c.icon} tint={c.tint} topicId={c.id} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-text">{c.title}</p>
-                  <p className="mt-0.5 text-xs text-text-dim">
+                  <p className="text-sm font-semibold text-ink">{c.title}</p>
+                  <p className="mt-0.5 text-xs text-muted">
                     {c.count} questions{done > 0 ? ` · ${done} attempted` : ""}
                   </p>
                 </div>
-                <ChevronRight size={18} strokeWidth={1.5} className="shrink-0 text-text-dim" />
+                <ChevronRight size={18} strokeWidth={1.5} className="shrink-0 text-muted" />
               </button>
             );
           })}
@@ -162,12 +163,12 @@ export default function PastPapersClient({
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
       <button
         onClick={() => setChapterId(null)}
-        className="inline-flex items-center gap-1.5 text-sm text-text-dim hover:text-text"
+        className="on-paper inline-flex items-center gap-1.5 text-sm text-pen"
       >
         <ArrowLeft size={16} strokeWidth={1.5} />
         Chapters
       </button>
-      <h1 className="mt-3 text-lg font-bold text-text">{chapter.title}</h1>
+      <h1 className="mt-3 text-lg font-bold text-ink">{chapter.title}</h1>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by marks">
         <FilterChip active={marksFilter === null} onClick={() => pickMarks(null)}>
@@ -181,17 +182,17 @@ export default function PastPapersClient({
       </div>
 
       {visible.length === 0 || !question ? (
-        <p className="mt-6 text-sm text-text-dim">No questions with these marks in this chapter.</p>
+        <p className="mt-6 text-sm text-muted">No questions with these marks in this chapter.</p>
       ) : (
         <>
           <div className="mt-5 flex items-center justify-between">
-            <p className="text-sm text-text-dim">
+            <p className="text-sm text-muted">
               Question {Math.min(index, visible.length - 1) + 1} of {visible.length}
             </p>
           </div>
-          <div className="mt-2 h-1.5 w-full rounded-full bg-surface-2">
+          <div className="mt-2 h-1.5 w-full rounded-full bg-grid">
             <div
-              className="h-1.5 rounded-full bg-accent transition-all"
+              className="h-1.5 rounded-full bg-pen transition-all"
               style={{ width: `${((Math.min(index, visible.length - 1) + 1) / visible.length) * 100}%` }}
             />
           </div>
@@ -208,7 +209,7 @@ export default function PastPapersClient({
             <button
               onClick={() => setIndex((i) => Math.max(0, i - 1))}
               disabled={index === 0}
-              className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-border py-3 text-sm font-semibold text-text disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-pen py-3 text-sm font-semibold text-pen disabled:border-grid disabled:bg-grid disabled:text-muted"
             >
               <ChevronLeft size={16} strokeWidth={2} />
               Previous
@@ -216,7 +217,7 @@ export default function PastPapersClient({
             <button
               onClick={() => setIndex((i) => Math.min(visible.length - 1, i + 1))}
               disabled={index >= visible.length - 1}
-              className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-accent py-3 text-sm font-semibold text-white disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-pen py-3 text-sm font-semibold text-paper disabled:border-grid disabled:bg-grid disabled:text-muted"
             >
               Next
               <ChevronRight size={16} strokeWidth={2} />
@@ -244,8 +245,8 @@ function FilterChip({
       onClick={onClick}
       disabled={disabled}
       aria-pressed={active}
-      className={`rounded-xl border px-3 py-1.5 text-xs font-medium disabled:opacity-35 ${
-        active ? "border-accent bg-accent text-white" : "border-border bg-surface-2 text-text-dim"
+      className={`rounded-xl border px-3 py-1.5 text-xs font-medium disabled:border-grid disabled:bg-grid disabled:text-muted ${
+        active ? "border-pen bg-pen text-paper" : "border-pen bg-card text-pen"
       }`}
     >
       {children}
@@ -267,20 +268,20 @@ function QuestionCard({
   const isOptionType = question.type === "mcq" || question.type === "assertion_reason";
 
   return (
-    <div className="mt-4 rounded-2xl border border-border bg-surface p-5">
+    <div className="mt-4 rounded-2xl border border-grid bg-card p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-lg bg-surface-2 px-2.5 py-1 text-xs font-medium text-text">
+        <span className="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-ink">
           {question.sourceLabel}
         </span>
-        <span className="text-xs text-text-dim">
+        <span className="text-xs text-muted">
           {question.marks} {question.marks === 1 ? "mark" : "marks"} · {TYPE_LABEL[question.type]}
         </span>
       </div>
       {question.alsoIn.length > 0 && (
-        <p className="mt-1.5 text-xs text-text-dim">Also in {question.alsoIn.join(", ")}</p>
+        <p className="mt-1.5 text-xs text-muted">Also in {question.alsoIn.join(", ")}</p>
       )}
 
-      <p className="mt-4 whitespace-pre-line text-base font-medium text-text">{displayText(question.text)}</p>
+      <p className="mt-4 whitespace-pre-line text-base font-medium text-ink"><FormulaText text={displayText(question.text)} /></p>
 
       {isOptionType ? (
         <OptionAnswer
@@ -329,11 +330,11 @@ function OptionAnswer({
         {options.map((o) => {
           const isCorrect = same(o.label, correct);
           const isSelected = same(o.label, selected);
-          let state = "border-border bg-surface-2 text-text";
+          let state = "border-pen bg-card text-ink hover:bg-pen-tint";
           if (selected !== null) {
-            if (isCorrect) state = "border-success bg-success/10 text-text";
-            else if (isSelected) state = "border-danger bg-danger/10 text-text";
-            else state = "border-border bg-surface-2 text-text-dim";
+            if (isCorrect) state = "border-tick bg-sticky-green text-ink ring-1 ring-inset ring-tick";
+            else if (isSelected) state = "border-red-pen bg-card text-ink ring-1 ring-inset ring-red-pen";
+            else state = "border-grid bg-card text-muted";
           }
           return (
             <button
@@ -344,11 +345,11 @@ function OptionAnswer({
             >
               <span>
                 <span className="mr-2 font-semibold">({o.label})</span>
-                {formatFormula(o.text)}
+                <FormulaText text={formatFormula(o.text)} />
               </span>
-              {selected !== null && isCorrect && <Check size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-success" />}
+              {selected !== null && isCorrect && <Check size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-tick" />}
               {selected !== null && isSelected && !isCorrect && (
-                <X size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-danger" />
+                <X size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-red-pen" />
               )}
             </button>
           );
@@ -356,14 +357,14 @@ function OptionAnswer({
       </div>
 
       {selected !== null && (
-        <div className="mt-4 rounded-xl border border-border bg-surface-2 p-3">
-          <p className={`text-sm font-semibold ${attempt?.correct ? "text-success" : "text-danger"}`}>
+        <div className="mt-4 rounded-xl border border-grid bg-paper p-3">
+          <p className={`text-sm font-semibold ${attempt?.correct ? "text-tick" : "text-red-text"}`}>
             {attempt?.correct ? "Correct" : "Not quite"}
           </p>
-          <p className="mt-1 text-sm text-text">
+          <p className="mt-1 text-sm text-ink">
             Official answer: ({correct}){official ? ` ${formatFormula(official.text)}` : ""}
           </p>
-          <button onClick={onReset} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-text-dim hover:text-text">
+          <button onClick={onReset} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink">
             <RotateCcw size={14} strokeWidth={1.5} />
             Try again
           </button>
@@ -449,7 +450,7 @@ function WrittenAnswer({
 
   return (
     <div className="mt-4">
-      <label htmlFor={`answer-${question.id}`} className="text-xs font-medium text-text-dim">
+      <label htmlFor={`answer-${question.id}`} className="text-xs font-medium text-muted">
         Your answer (optional)
       </label>
       <textarea
@@ -460,9 +461,9 @@ function WrittenAnswer({
         onBlur={() => attempt && draft !== attempt.answer && save({})}
         rows={5}
         placeholder="Write your answer, then mark it or check it against the marking scheme."
-        className="mt-1.5 w-full rounded-xl border border-border bg-surface-2 p-3 text-sm text-text placeholder:text-text-dim/70 focus:border-accent focus:outline-none"
+        className="mt-1.5 w-full rounded-xl border border-muted bg-card p-3 text-sm text-ink placeholder:text-muted focus:border-pen focus:outline-none"
       />
-      <p className="mt-1 text-right text-xs text-text-dim">
+      <p className="mt-1 text-right text-xs text-muted">
         {draft.length} / {MAX_ANSWER_LENGTH}
       </p>
 
@@ -470,7 +471,7 @@ function WrittenAnswer({
         <button
           onClick={requestMarking}
           disabled={!draft.trim() || status === "loading"}
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-accent py-3 text-sm font-semibold text-white disabled:opacity-40"
+          className="flex items-center justify-center gap-1.5 rounded-xl bg-pen py-3 text-sm font-semibold text-paper disabled:border-grid disabled:bg-grid disabled:text-muted"
         >
           <Sparkles size={16} strokeWidth={1.5} />
           {aiMark && !answerChanged ? "Mark again" : "Mark my answer"}
@@ -478,7 +479,7 @@ function WrittenAnswer({
         {!revealed && (
           <button
             onClick={() => save({ revealed: true })}
-            className="rounded-xl border border-border py-3 text-sm font-semibold text-text"
+            className="rounded-xl border border-pen py-3 text-sm font-semibold text-pen"
           >
             Show marking scheme
           </button>
@@ -486,12 +487,12 @@ function WrittenAnswer({
       </div>
 
       {status === "loading" && (
-        <div className="mt-3 flex items-start gap-3 rounded-xl border border-border bg-surface-2 p-3" role="status" aria-live="polite">
-          <Loader2 size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 animate-spin text-accent motion-reduce:animate-none" />
+        <div className="mt-3 flex items-start gap-3 rounded-xl border border-grid bg-paper p-3" role="status" aria-live="polite">
+          <Loader2 size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 animate-spin text-pen motion-reduce:animate-none" />
           <div className="text-sm">
-            <p className="font-medium text-text">Marking your answer… {elapsed > 0 ? `${elapsed}s` : ""}</p>
+            <p className="font-medium text-ink">Marking your answer… {elapsed > 0 ? `${elapsed}s` : ""}</p>
             {elapsed >= 6 && (
-              <p className="mt-1 text-text-dim">
+              <p className="mt-1 text-muted">
                 Waking up the marking server. The first answer after a quiet spell can take up to a minute.
               </p>
             )}
@@ -500,11 +501,11 @@ function WrittenAnswer({
       )}
 
       {status === "error" && error && (
-        <div className="mt-3 rounded-xl border border-danger/50 bg-danger/10 p-3" role="alert">
-          <p className="text-sm text-text">{error}</p>
+        <div className="mt-3 rounded-xl border border-grid bg-sticky p-3" role="alert">
+          <p className="text-sm text-ink">{error}</p>
           <button
             onClick={requestMarking}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-text"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-pen px-3 py-1.5 text-xs font-semibold text-pen"
           >
             <RotateCcw size={14} strokeWidth={1.5} />
             Retry
@@ -518,23 +519,23 @@ function WrittenAnswer({
 
       {!revealed ? null : (
         <div className="mt-4">
-          <p className="text-sm font-semibold text-text">Official marking scheme</p>
-          <p className="mt-0.5 text-xs text-text-dim">Tick each point your answer covers.</p>
+          <p className="text-sm font-semibold text-ink">Official marking scheme</p>
+          <p className="mt-0.5 text-xs text-muted">Tick each point your answer covers.</p>
           <ul className="mt-3 flex flex-col gap-2">
             {points.map((p, i) => {
               if (isOrSeparator(p)) {
                 return (
-                  <li key={i} className="flex items-center gap-3 py-1 text-xs font-semibold text-text-dim">
-                    <span className="h-px flex-1 bg-border" />
+                  <li key={i} className="flex items-center gap-3 py-1 text-xs font-semibold text-muted">
+                    <span className="h-px flex-1 bg-grid" />
                     OR
-                    <span className="h-px flex-1 bg-border" />
+                    <span className="h-px flex-1 bg-grid" />
                   </li>
                 );
               }
               if (p.marks === null) {
                 return (
-                  <li key={i} className="whitespace-pre-line rounded-xl px-3 py-2 text-sm text-text-dim">
-                    {displayText(p.point ?? "")}
+                  <li key={i} className="whitespace-pre-line rounded-xl px-3 py-2 text-sm text-muted">
+                    <FormulaText text={displayText(p.point ?? "")} />
                   </li>
                 );
               }
@@ -543,17 +544,17 @@ function WrittenAnswer({
                 <li key={i}>
                   <label
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm ${
-                      on ? "border-success bg-success/10" : "border-border bg-surface-2"
+                      on ? "border-tick bg-sticky-green" : "border-grid bg-paper"
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={on}
                       onChange={() => toggle(i)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-success)]"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-tick"
                     />
-                    <span className="flex-1 whitespace-pre-line text-text">{displayText(p.point ?? "")}</span>
-                    <span className="shrink-0 rounded-lg bg-surface px-2 py-0.5 text-xs font-semibold text-text">
+                    <span className="flex-1 whitespace-pre-line text-ink"><FormulaText text={displayText(p.point ?? "")} /></span>
+                    <span className="shrink-0 rounded-lg bg-card px-2 py-0.5 text-xs font-semibold text-ink">
                       {formatMarks(p.marks)}
                     </span>
                   </label>
@@ -562,18 +563,18 @@ function WrittenAnswer({
             })}
           </ul>
 
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-border bg-surface-2 p-3">
-            <p className="text-sm text-text-dim">Your self-marked score</p>
-            <p className="text-lg font-bold text-text">
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-grid bg-paper p-3">
+            <p className="text-sm text-muted">Your self-marked score</p>
+            <p className="text-lg font-bold text-ink">
               {formatMarks(score)} / {question.marks}
             </p>
           </div>
           {rawScore > question.marks && (
-            <p className="mt-2 text-xs text-text-dim">
+            <p className="mt-2 text-xs text-muted">
               Capped at {question.marks}: only one branch of an “OR” choice counts.
             </p>
           )}
-          <button onClick={onReset} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-text-dim hover:text-text">
+          <button onClick={onReset} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink">
             <RotateCcw size={14} strokeWidth={1.5} />
             Start this question again
           </button>
@@ -591,44 +592,44 @@ export function AiMarkCard({ result, stale }: { result: AiMarkResult; stale: boo
   const bonusLabel = result.practice_bonus === 1 ? "+1" : `+${formatMarks(result.practice_bonus)}`;
 
   return (
-    <div className="mt-4 rounded-xl border border-border bg-surface-2 p-4">
+    <div className="mt-4 rounded-xl border border-grid bg-paper p-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-text">AI marking</p>
-        <p className="text-lg font-bold text-text">
+        <p className="text-sm font-semibold text-ink">AI marking</p>
+        <p className="text-lg font-bold text-ink">
           {formatMarks(result.total_awarded)} / {result.max_marks}
         </p>
       </div>
       {result.practice_bonus > 0 && (
-        <div className="mt-2 flex items-center justify-between rounded-lg bg-success/10 px-3 py-2">
-          <p className="text-xs font-medium text-success">Practice mark (includes {bonusLabel} encouragement)</p>
-          <p className="text-sm font-bold text-success">
+        <div className="mt-2 flex items-center justify-between rounded-lg bg-sticky-green px-3 py-2">
+          <p className="text-xs font-medium text-tick">Practice mark (includes {bonusLabel} encouragement)</p>
+          <p className="text-sm font-bold text-tick">
             {formatMarks(result.practice_total)} / {result.max_marks}
           </p>
         </div>
       )}
       {stale && (
-        <p className="mt-2 text-xs text-warning">You’ve changed your answer since this was marked. Mark it again to update.</p>
+        <p className="mt-2 text-xs text-ink">You’ve changed your answer since this was marked. Mark it again to update.</p>
       )}
 
       {result.feedback && (
-        <p className="mt-3 whitespace-pre-line text-sm text-text">{formatFormula(result.feedback)}</p>
+        <p className="mt-3 whitespace-pre-line text-sm text-ink"><FormulaText text={formatFormula(result.feedback)} /></p>
       )}
 
       {result.caution_notes.length > 0 && (
-        <div className="mt-3 rounded-lg border border-warning/40 bg-warning/10 p-3">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-warning">
+        <div className="mt-3 rounded-lg border border-grid bg-sticky p-3">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
             <Lightbulb size={14} strokeWidth={1.5} />
             Keep this in mind next time
           </p>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-text">
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-ink">
             {result.caution_notes.map((n, i) => (
-              <li key={i}>{formatFormula(n)}</li>
+              <li key={i}><FormulaText text={formatFormula(n)} /></li>
             ))}
           </ul>
         </div>
       )}
 
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-text-dim">Point by point</p>
+      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">Point by point</p>
       <ul className="mt-2 flex flex-col gap-2">
         {result.points.map((p, i) => {
           const firstOfBranch = i > 0 && p.branch !== result.points[i - 1].branch;
@@ -637,37 +638,37 @@ export function AiMarkCard({ result, stale }: { result: AiMarkResult; stale: boo
           return (
             <li key={i}>
               {firstOfBranch && (
-                <div className="mb-2 flex items-center gap-3 text-xs font-semibold text-text-dim">
-                  <span className="h-px flex-1 bg-border" />
+                <div className="mb-2 flex items-center gap-3 text-xs font-semibold text-muted">
+                  <span className="h-px flex-1 bg-grid" />
                   OR
-                  <span className="h-px flex-1 bg-border" />
+                  <span className="h-px flex-1 bg-grid" />
                 </div>
               )}
               <div
                 className={`rounded-lg border p-3 ${
-                  branches.length > 1 && p.branch !== counted ? "border-border opacity-60" : "border-border"
+                  branches.length > 1 && p.branch !== counted ? "border-grid opacity-60" : "border-grid"
                 }`}
               >
                 <div className="flex items-start gap-3">
-                  <p className="flex-1 whitespace-pre-line text-sm text-text">{displayText(p.point ?? "(drawn in the official scheme)")}</p>
+                  <p className="flex-1 whitespace-pre-line text-sm text-ink"><FormulaText text={displayText(p.point ?? "(drawn in the official scheme)")} /></p>
                   <span
                     className={`shrink-0 rounded-lg px-2 py-0.5 text-xs font-semibold ${
-                      full ? "bg-success/15 text-success" : none ? "bg-danger/15 text-danger" : "bg-warning/15 text-warning"
+                      full ? "bg-sticky-green text-tick" : none ? "bg-sticky text-red-text" : "bg-sticky text-ink"
                     }`}
                   >
                     {formatMarks(p.awarded_marks)} / {formatMarks(p.max_marks)}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-text-dim">{formatFormula(p.reason)}</p>
+                <p className="mt-1.5 text-xs text-muted"><FormulaText text={formatFormula(p.reason)} /></p>
               </div>
             </li>
           );
         })}
       </ul>
       {branches.length > 1 && (
-        <p className="mt-2 text-xs text-text-dim">Only your best branch of the “OR” choice counts; the other is dimmed.</p>
+        <p className="mt-2 text-xs text-muted">Only your best branch of the “OR” choice counts; the other is dimmed.</p>
       )}
-      <p className="mt-3 text-xs text-text-dim">AI marking is a guide. The official marking scheme is the final word.</p>
+      <p className="mt-3 text-xs text-muted">AI marking is a guide. The official marking scheme is the final word.</p>
     </div>
   );
 }

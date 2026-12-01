@@ -78,16 +78,16 @@ export default function SettingsClient() {
 
   return (
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <h1 className="text-lg font-bold text-text">Settings</h1>
-      <p className="text-sm text-text-dim">Manage your account and local data.</p>
+      <h1 className="text-lg font-bold text-ink">Settings</h1>
+      <p className="text-sm text-muted">Manage your account and local data.</p>
 
-      <div className="mt-6 rounded-2xl border border-border bg-surface p-4">
+      <div className="mt-6 rounded-2xl border border-grid bg-card p-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/15 text-lg font-bold text-accent-2">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pen-tint text-lg font-bold text-pen">
             {name.trim() ? name.trim()[0].toUpperCase() : "?"}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text-dim">Your Name</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your Name</p>
             <input
               type="text"
               value={name}
@@ -96,22 +96,22 @@ export default function SettingsClient() {
                 if (e.key === "Enter") handleSaveName();
               }}
               placeholder="Add your name"
-              className="mt-0.5 w-full bg-transparent text-sm font-medium text-text placeholder:text-text-dim focus:outline-none"
+              className="mt-0.5 w-full bg-transparent text-sm font-medium text-ink placeholder:text-muted focus:outline-none"
             />
           </div>
           <button
             onClick={handleSaveName}
-            className="shrink-0 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white"
+            className="shrink-0 rounded-lg bg-pen px-3 py-1.5 text-xs font-semibold text-paper"
           >
             Save
           </button>
         </div>
-        {nameSaved && <p className="mt-2 text-xs font-medium text-success">Saved.</p>}
+        {nameSaved && <p className="mt-2 text-xs font-medium text-tick">Saved.</p>}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-border bg-surface p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-text-dim">Class</p>
-        <p className="mt-0.5 text-xs text-text-dim">
+      <div className="mt-6 rounded-2xl border border-grid bg-card p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Class</p>
+        <p className="mt-0.5 text-xs text-muted">
           Sets which chapters and topics you see across the app.
         </p>
         <div className="mt-3 flex gap-2">
@@ -120,7 +120,7 @@ export default function SettingsClient() {
               key={c}
               onClick={() => handleChangeClass(c)}
               className={`flex-1 rounded-xl py-2.5 text-sm font-semibold ${
-                userClass === c ? "bg-accent text-white" : "border border-border text-text-dim"
+                userClass === c ? "bg-pen text-paper" : "bg-card text-pen ring-1 ring-inset ring-pen"
               }`}
             >
               Class {c}
@@ -130,24 +130,24 @@ export default function SettingsClient() {
       </div>
 
       <div className="mt-6">
-        <p className="mb-3 text-sm font-semibold text-text-dim">Data</p>
-        <p className="mb-3 text-xs text-text-dim">
+        <p className="mb-3 text-sm font-semibold text-muted">Data</p>
+        <p className="mb-3 text-xs text-muted">
           Everything in this app is stored only on this device for now (no account or server yet).
         </p>
         <div className="flex flex-col gap-2.5">
           {ACTIONS.map((action) => (
-            <div key={action.key} className="rounded-2xl border border-border bg-surface p-4">
+            <div key={action.key} className="rounded-2xl border border-grid bg-card p-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-text">{action.label}</p>
-                  <p className="text-xs text-text-dim">{action.description}</p>
+                  <p className="text-sm font-medium text-ink">{action.label}</p>
+                  <p className="text-xs text-muted">{action.description}</p>
                 </div>
                 <button
                   onClick={() => handleClick(action)}
                   className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                     confirming === action.key
-                      ? "bg-danger text-bg"
-                      : "border border-border text-text-dim"
+                      ? "bg-ink text-paper"
+                      : "border border-pen text-pen"
                   }`}
                 >
                   <Trash2 size={14} strokeWidth={1.5} />
@@ -155,16 +155,16 @@ export default function SettingsClient() {
                 </button>
               </div>
               {cleared === action.key && (
-                <p className="mt-2 text-xs font-medium text-success">Cleared.</p>
+                <p className="mt-2 text-xs font-medium text-tick">Cleared.</p>
               )}
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-border bg-surface p-4">
-        <p className="text-sm font-medium text-text">About</p>
-        <p className="mt-1 text-xs text-text-dim">Atomica — exam-ready chemistry for CBSE Class XI–XII.</p>
+      <div className="mt-6 rounded-2xl border border-grid bg-card p-4">
+        <p className="text-sm font-medium text-ink">About</p>
+        <p className="mt-1 text-xs text-muted">Atomica — exam-ready chemistry for CBSE Class XI–XII.</p>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Search, FlaskConical, Beaker, ChevronUp } from "lucide-react";
+import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
 import type { Reaction, Topic } from "@/lib/content";
 import ReactionSolver from "@/components/ReactionSolver";
@@ -43,27 +44,27 @@ export default function ReactionsClient({
 
   return (
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <h1 className="text-lg font-bold text-text">Reactions</h1>
-      <p className="text-sm text-text-dim">Solve, balance and browse reactions from the syllabus.</p>
+      <h1 className="text-lg font-bold text-ink">Reactions</h1>
+      <p className="text-sm text-muted">Solve, balance and browse reactions from the syllabus.</p>
 
       <div className="mt-6">
         <ReactionSolver topics={topics} />
       </div>
 
-      <div className="mt-8 border-t border-border pt-6">
-        <p className="text-xs font-medium uppercase tracking-wide text-text-dim">
+      <div className="mt-8 border-t border-grid pt-6">
+        <p className="text-xs font-medium uppercase tracking-wide text-muted">
           Reaction Library
         </p>
       </div>
 
       <div className="relative mt-4">
-        <Search size={18} strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-dim" />
+        <Search size={18} strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search reactions..."
-          className="w-full rounded-xl bg-surface py-3 pl-11 pr-4 text-sm text-text placeholder:text-text-dim outline-none"
+          className="w-full rounded-xl bg-card py-3 pl-11 pr-4 text-sm text-ink placeholder:text-muted outline-none"
         />
       </div>
 
@@ -71,7 +72,7 @@ export default function ReactionsClient({
         <button
           onClick={() => setTopicFilter("All")}
           className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
-            topicFilter === "All" ? "bg-accent text-white" : "bg-surface-2 text-text-dim"
+            topicFilter === "All" ? "bg-pen text-paper" : "bg-card text-pen ring-1 ring-inset ring-pen"
           }`}
         >
           All
@@ -81,7 +82,7 @@ export default function ReactionsClient({
             key={t.id}
             onClick={() => setTopicFilter(t.id)}
             className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
-              topicFilter === t.id ? "bg-accent text-white" : "bg-surface-2 text-text-dim"
+              topicFilter === t.id ? "bg-pen text-paper" : "bg-card text-pen ring-1 ring-inset ring-pen"
             }`}
           >
             {t.short_title ?? t.title}
@@ -92,16 +93,16 @@ export default function ReactionsClient({
 
       <div className="mt-5 flex flex-col gap-3">
         {filtered.length === 0 && (
-          <p className="py-8 text-center text-sm text-text-dim">No reactions match this filter.</p>
+          <p className="py-8 text-center text-sm text-muted">No reactions match this filter.</p>
         )}
         {filtered.map((reaction) => {
           const isOpen = openBeakerId === reaction.id;
           return (
-            <div key={reaction.id} className="rounded-2xl border border-border bg-surface p-4">
+            <div key={reaction.id} className="rounded-2xl border border-grid bg-card p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <FlaskConical size={16} strokeWidth={1.5} className="text-accent" />
-                  <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-medium text-accent-2">
+                  <FlaskConical size={16} strokeWidth={1.5} className="text-pen" />
+                  <span className="rounded-full bg-pen-tint px-2.5 py-0.5 text-xs font-medium text-pen">
                     {reaction.type}
                   </span>
                 </div>
@@ -109,7 +110,7 @@ export default function ReactionsClient({
                   <button
                     onClick={() => setOpenBeakerId(isOpen ? null : reaction.id)}
                     className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-                      isOpen ? "bg-accent text-white" : "bg-surface-2 text-accent-2"
+                      isOpen ? "bg-pen text-paper" : "bg-card text-pen ring-1 ring-inset ring-pen"
                     }`}
                   >
                     {isOpen ? (
@@ -126,8 +127,8 @@ export default function ReactionsClient({
                   </button>
                 )}
               </div>
-              <p className="mt-3 text-sm font-medium text-text">{formatFormula(reaction.equation)}</p>
-              <p className="mt-2 text-sm text-text-dim">{reaction.explanation}</p>
+              <p className="formula mt-3 text-sm font-medium "><FormulaText text={formatFormula(reaction.equation)} /></p>
+              <p className="mt-2 text-sm text-muted">{reaction.explanation}</p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {reaction.topics.map((topicId) => {
                   const topic = topicById[topicId];
@@ -135,7 +136,7 @@ export default function ReactionsClient({
                   return (
                     <span
                       key={topicId}
-                      className="rounded-full bg-surface-2 px-2 py-0.5 text-xs text-text-dim"
+                      className="rounded-full bg-paper px-2 py-0.5 text-xs text-muted"
                     >
                       {topic.short_title ?? topic.title}
                     </span>

@@ -7,13 +7,13 @@ export default function ProgressRing({ percent }: { percent: number }) {
     <div className="flex flex-col items-center">
       <div className="relative h-32 w-32">
         <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden="true">
-          <circle cx={60} cy={60} r={radius} fill="none" stroke="var(--color-surface-2)" strokeWidth={10} />
+          <circle cx={60} cy={60} r={radius} fill="none" stroke="var(--grid)" strokeWidth={10} />
           <circle
             cx={60}
             cy={60}
             r={radius}
             fill="none"
-            stroke="var(--color-success)"
+            stroke="var(--pen)"
             strokeWidth={10}
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -21,11 +21,11 @@ export default function ProgressRing({ percent }: { percent: number }) {
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-2xl font-bold text-text">{percent}%</span>
+          <span className="text-2xl font-bold text-ink">{percent}%</span>
         </div>
       </div>
-      <p className="mt-3 text-sm font-medium text-text">Overall Progress</p>
-      <p className="text-xs text-text-dim">Keep it up!</p>
+      <p className="mt-3 text-sm font-medium text-ink">Overall Progress</p>
+      <p className="text-xs text-muted">Keep it up!</p>
     </div>
   );
 }

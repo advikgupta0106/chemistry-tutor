@@ -40,8 +40,8 @@ export default function MoleculeHero() {
     >
       <defs>
         <radialGradient id="sphereGradient" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="var(--color-accent-2)" />
-          <stop offset="100%" stopColor="var(--color-accent)" />
+          <stop offset="0%" stopColor="var(--pen-tint)" />
+          <stop offset="100%" stopColor="var(--pen)" />
         </radialGradient>
         <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="6" result="blur" />
@@ -52,9 +52,9 @@ export default function MoleculeHero() {
         </filter>
       </defs>
 
-      <g opacity={0.05} stroke="var(--color-text)" strokeWidth="1">
+      <g opacity={0.05} stroke="var(--ink)" strokeWidth="1">
         {SCATTER.map((n, i) => (
-          <circle key={i} cx={n.x} cy={n.y} r={n.r} fill="var(--color-text)" />
+          <circle key={i} cx={n.x} cy={n.y} r={n.r} fill="var(--ink)" />
         ))}
       </g>
 
@@ -69,7 +69,7 @@ export default function MoleculeHero() {
               y1={from.y}
               x2={to.x}
               y2={to.y}
-              stroke="var(--color-accent)"
+              stroke="var(--pen)"
               strokeOpacity={0.5}
               strokeWidth={2}
             />

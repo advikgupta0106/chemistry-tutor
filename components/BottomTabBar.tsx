@@ -19,7 +19,7 @@ export default function BottomTabBar() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-grid bg-card md:hidden">
       <div className="mx-auto flex max-w-md items-center justify-between px-2 py-2">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -27,14 +27,14 @@ export default function BottomTabBar() {
             <Link
               key={href}
               href={href}
-              className="flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg py-1.5"
+              className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg py-1.5 ${active ? "bg-pen-tint" : ""}`}
             >
               <Icon
                 size={20}
                 strokeWidth={1.5}
-                className={active ? "text-accent" : "text-text-dim"}
+                className={active ? "text-pen" : "text-muted"}
               />
-              <span className={`truncate text-[11px] ${active ? "font-medium text-accent" : "text-text-dim"}`}>
+              <span className={`truncate text-[11px] ${active ? "font-medium text-pen" : "text-muted"}`}>
                 {label}
               </span>
             </Link>

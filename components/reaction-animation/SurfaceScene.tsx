@@ -52,7 +52,7 @@ export default function SurfaceScene({ anim, progress, uid }: SceneProps) {
             maxOpacity={0.55}
           />
         )}
-        <path d="M36,150 Q80,190 124,150 Z" fill="#b8b4c4" stroke="#9b97a6" strokeWidth={1.5} />
+        <path d="M36,150 Q80,190 124,150 Z" fill="var(--bench-muted)" stroke="var(--bench-ink)" strokeWidth={1.5} />
         {/* loose grains merging into one smooth, hard surface as it sets */}
         <ellipse cx={80} cy={153} rx={36} ry={7} fill={lerpColor(solid.from, target, change)} />
         {Array.from({ length: 26 }).map((_, i) => (
@@ -80,7 +80,7 @@ export default function SurfaceScene({ anim, progress, uid }: SceneProps) {
       <rect x={strip.x + 4} y={strip.y + 6} width={6} height={strip.h - 12} rx={3} fill="#ffffff" opacity={0.25 * (1 - change)} />
       <Patches x={strip.x + 3} y={strip.y + 3} w={strip.w - 6} h={strip.h - 6} colour={target} amount={change} seed={1} />
       <rect x={strip.x} y={strip.y} width={strip.w} height={strip.h} rx={4} fill={target} opacity={seg(change, 0.6, 1) * 0.8} />
-      <rect x={30} y={174} width={100} height={6} rx={2} fill="#2a2738" />
+      <rect x={30} y={174} width={100} height={6} rx={2} fill="var(--bench-muted)" />
     </>
   );
 }

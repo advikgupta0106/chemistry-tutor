@@ -124,19 +124,19 @@ export default function ExploreClient({ topics }: { topics: Topic[] }) {
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-surface"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-card"
           >
-            <ArrowLeft size={18} strokeWidth={1.5} className="text-text" />
+            <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
           </Link>
-          <h1 className="text-lg font-bold text-text">Explore Topics</h1>
+          <h1 className="text-lg font-bold text-ink">Explore Topics</h1>
         </div>
-        <button className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
-          <Filter size={16} strokeWidth={1.5} className="text-accent" />
+        <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
+          <Filter size={16} strokeWidth={1.5} className="text-pen" />
         </button>
       </div>
 
       <div className="relative mt-5">
-        <Search size={18} strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-dim" />
+        <Search size={18} strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
         <input
           type="text"
           value={search}
@@ -145,44 +145,44 @@ export default function ExploreClient({ topics }: { topics: Topic[] }) {
             if (e.key === "Enter") handleSearchSubmit();
           }}
           placeholder="Search topics, or ask a question..."
-          className="w-full rounded-xl bg-surface py-3 pl-11 pr-4 text-sm text-text placeholder:text-text-dim outline-none"
+          className="w-full rounded-xl bg-card py-3 pl-11 pr-4 text-sm text-ink placeholder:text-muted outline-none"
         />
       </div>
 
       {rateLimitMessage && (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-border bg-surface p-4">
-          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-danger" />
-          <p className="text-sm text-text-dim">{rateLimitMessage}</p>
+        <div className="mt-4 flex items-start gap-3 rounded-2xl bg-sticky p-4">
+          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
+          <p className="text-sm text-ink">{rateLimitMessage}</p>
         </div>
       )}
 
       {aiState === "loading" && (
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4">
-          <div className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-border border-t-accent" />
-          <p className="text-sm text-text-dim">Thinking…</p>
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-grid bg-card p-4">
+          <div className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-grid border-t-pen" />
+          <p className="text-sm text-muted">Thinking…</p>
         </div>
       )}
 
       {aiState === "idle" && aiResult && (
-        <div className="mt-4 rounded-2xl border border-accent/30 bg-accent/10 p-4">
+        <div className="mt-4 rounded-2xl border border-pen bg-pen-tint p-4">
           <div className="flex items-center gap-2">
-            <Sparkles size={16} strokeWidth={1.5} className="text-accent" />
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent-2">Answer</p>
+            <Sparkles size={16} strokeWidth={1.5} className="text-pen" />
+            <p className="text-xs font-semibold uppercase tracking-wide text-pen">Answer</p>
           </div>
           <MarkdownAnswer text={aiResult.answer} className="mt-2" />
 
           {(aiResult.related_topics.length > 0 || relatedChapter) && (
-            <div className="mt-3 flex flex-col gap-2 border-t border-accent/20 pt-3">
+            <div className="mt-3 flex flex-col gap-2 border-t border-pen pt-3">
               {relatedChapter && (
                 <Link
                   href={`/explore/${relatedChapter.topicId}/${aiResult.related_chapter_id}`}
-                  className="flex items-center justify-between rounded-xl bg-surface px-3 py-2 text-sm"
+                  className="flex items-center justify-between rounded-xl bg-card px-3 py-2 text-sm"
                 >
-                  <span className="text-text">
-                    {relatedChapter.topicTitle} <span className="text-text-dim">·</span>{" "}
+                  <span className="text-ink">
+                    {relatedChapter.topicTitle} <span className="text-muted">·</span>{" "}
                     {relatedChapter.chapterTitle}
                   </span>
-                  <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-text-dim" />
+                  <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" />
                 </Link>
               )}
               {aiResult.related_topics.length > 0 && (
@@ -194,7 +194,7 @@ export default function ExploreClient({ topics }: { topics: Topic[] }) {
                       <Link
                         key={topicId}
                         href={`/explore/${topicId}`}
-                        className="rounded-full bg-surface px-3 py-1.5 text-xs font-medium text-text"
+                        className="rounded-full bg-card px-3 py-1.5 text-xs font-medium text-ink"
                       >
                         {topic.short_title ?? topic.title}
                       </Link>
@@ -213,7 +213,7 @@ export default function ExploreClient({ topics }: { topics: Topic[] }) {
             key={f}
             onClick={() => setFilter(f)}
             className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
-              filter === f ? "bg-accent text-white" : "bg-surface-2 text-text-dim"
+              filter === f ? "bg-pen text-paper" : "bg-card text-pen ring-1 ring-inset ring-pen"
             }`}
           >
             {f}
@@ -224,14 +224,14 @@ export default function ExploreClient({ topics }: { topics: Topic[] }) {
 
       <div className="mt-5 flex flex-col gap-2.5">
         {filtered.length === 0 && (
-          <p className="py-8 text-center text-sm text-text-dim">No topics match this filter.</p>
+          <p className="py-8 text-center text-sm text-muted">No topics match this filter.</p>
         )}
         {filtered.map((topic) => (
           <TopicRow
             key={topic.id}
             href={`/explore/${topic.id}`}
             icon={topic.icon}
-            tint={topic.tint}
+            tint={topic.tint} topicId={topic.id}
             title={topic.title}
             subLabel={`${topic.chapters.length} Chapters`}
           />

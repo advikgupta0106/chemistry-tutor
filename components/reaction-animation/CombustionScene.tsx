@@ -11,8 +11,8 @@ const PLATE = { x: 38, y: 34, w: 84, h: 5 };
 function Plate({ soot, droplets, uid }: { soot: number; droplets: number; uid: string }) {
   return (
     <g>
-      <line x1={PLATE.x + PLATE.w} y1={PLATE.y + 2} x2={152} y2={12} stroke="#6b6478" strokeWidth={2} strokeLinecap="round" />
-      <rect x={PLATE.x} y={PLATE.y} width={PLATE.w} height={PLATE.h} rx={1.5} fill="#b9b8c2" />
+      <line x1={PLATE.x + PLATE.w} y1={PLATE.y + 2} x2={152} y2={12} stroke="var(--bench-muted)" strokeWidth={2} strokeLinecap="round" />
+      <rect x={PLATE.x} y={PLATE.y} width={PLATE.w} height={PLATE.h} rx={1.5} fill="var(--bench-muted)" />
       {soot > 0 && (
         <>
           <defs>
@@ -97,7 +97,7 @@ export default function CombustionScene({ anim, progress, uid }: SceneProps) {
             <feGaussianBlur stdDeviation={6} />
           </filter>
         </defs>
-        <rect x={34} y={176} width={92} height={6} rx={2} fill="#2a2738" />
+        <rect x={34} y={176} width={92} height={6} rx={2} fill="var(--bench-muted)" />
         <circle cx={80} cy={160} r={30} fill="#ff5a1f" opacity={glow * 0.55} filter={`url(#${uid}-ember)`} />
         <path
           d={`M${80 - 24 * scale},176 Q${80 - 26 * scale},${176 - 26 * scale} ${80 - 4 * scale},${176 - 30 * scale} Q${80 + 22 * scale},${176 - 30 * scale} ${80 + 24 * scale},176 Z`}
@@ -187,7 +187,7 @@ export default function CombustionScene({ anim, progress, uid }: SceneProps) {
             <feGaussianBlur stdDeviation={9} />
           </filter>
         </defs>
-        <path d={`M150,30 L84,${ribbonTop - 2} M150,40 L84,${ribbonTop + 4}`} stroke="#6b6478" strokeWidth={2.5} strokeLinecap="round" />
+        <path d={`M150,30 L84,${ribbonTop - 2} M150,40 L84,${ribbonTop + 4}`} stroke="var(--bench-muted)" strokeWidth={2.5} strokeLinecap="round" />
         <rect x={77} y={ribbonTop} width={6} height={front - ribbonTop} fill={solid.from} />
         {/* white powder dropping into a watch-glass below (NCERT Activity 1.1) */}
         <path d="M46,196 Q80,212 114,196" fill="none" stroke={GLASS} strokeWidth={2} />
@@ -214,8 +214,8 @@ export default function CombustionScene({ anim, progress, uid }: SceneProps) {
     const left = 1 - seg(progress, 0.15, 1) * 0.85;
     return (
       <>
-        <path d="M150,40 L98,140" stroke="#6b6478" strokeWidth={2.5} strokeLinecap="round" />
-        <path d="M60,140 Q80,164 100,140 Z" fill="#2a2738" stroke="#6b6478" strokeWidth={2} />
+        <path d="M150,40 L98,140" stroke="var(--bench-muted)" strokeWidth={2.5} strokeLinecap="round" />
+        <path d="M60,140 Q80,164 100,140 Z" fill="var(--bench-panel)" stroke="var(--bench-muted)" strokeWidth={2} />
         <ellipse cx={80} cy={142} rx={17 * left + 2} ry={4 * left + 1} fill={solid.from} />
         <Flame cx={80} baseY={140} height={40 * ignite * (0.5 + left * 0.5)} halfWidth={12} colour={flame.colour} />
       </>
@@ -231,12 +231,12 @@ export default function CombustionScene({ anim, progress, uid }: SceneProps) {
     <>
       {flame.fuel === "gas_jet" ? (
         <g>
-          <rect x={73} y={baseY} width={14} height={50} fill="#2a2738" stroke="#6b6478" strokeWidth={1.5} />
-          <rect x={60} y={200} width={40} height={10} rx={2} fill="#2a2738" stroke="#6b6478" strokeWidth={1.5} />
+          <rect x={73} y={baseY} width={14} height={50} fill="var(--bench-panel)" stroke="var(--bench-muted)" strokeWidth={1.5} />
+          <rect x={60} y={200} width={40} height={10} rx={2} fill="var(--bench-panel)" stroke="var(--bench-muted)" strokeWidth={1.5} />
         </g>
       ) : (
         <g>
-          <path d="M50,180 Q80,212 110,180 Z" fill="#2a2738" stroke="#6b6478" strokeWidth={1.5} />
+          <path d="M50,180 Q80,212 110,180 Z" fill="var(--bench-panel)" stroke="var(--bench-muted)" strokeWidth={1.5} />
           <rect x={77} y={baseY + 2} width={6} height={30} fill="#d8cfb8" />
         </g>
       )}
