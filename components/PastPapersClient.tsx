@@ -2,13 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Lightbulb, Loader2, RotateCcw, Sparkles, Timer, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, RotateCcw, Sparkles, Timer, X } from "lucide-react";
+import AiMarkChat from "@/components/AiMarkChat";
 import TestHistoryList from "@/components/TestHistoryList";
 import TopicIcon from "@/components/TopicIcon";
 import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
 import { useUserClass } from "@/lib/userClass";
-import { MAX_ANSWER_LENGTH, markAnswer, type AiMarkResult } from "@/lib/markAnswer";
+import { displayText, formatMarks } from "@/lib/boardText";
+import { MAX_ANSWER_LENGTH, markAnswer } from "@/lib/markAnswer";
 import type { BoardChapter, BoardQuestion, BoardQuestionType, MarkingPoint } from "@/lib/pastPapers";
 import {
   clearAttempt,
@@ -28,30 +30,6 @@ export const TYPE_LABEL: Record<BoardQuestionType, string> = {
   long: "Long answer",
   case_based: "Case-based",
 };
-
-// Board-paper text keeps the PDF's own line wrapping. Joining wrapped lines
-// back into sentences (while keeping real breaks before "(a)", "(i)", "OR",
-// bullets, "Assertion"/"Reason") reads far better on a phone — the words
-// themselves are untouched.
-const NEW_ITEM =
-  /^\s*(\(?[a-h]\)|\(?(?:i|ii|iii|iv|v|vi|vii|viii)\)|\([A-D]\)|\([IVX]+\)|[IVX]+\.|OR\b|•|||Assertion|Reason|Alternat|\d+\.\s|\(\d+\))/;
-
-export function displayText(raw: string): string {
-  const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
-  let out = "";
-  for (const line of lines) {
-    if (!out) out = line;
-    else out += NEW_ITEM.test(line) ? `\n${line}` : ` ${line}`;
-  }
-  return formatFormula(out);
-}
-
-export function formatMarks(n: number): string {
-  const whole = Math.floor(n);
-  const half = n - whole >= 0.5;
-  if (whole === 0 && half) return "½";
-  return `${whole}${half ? "½" : ""}`;
-}
 
 function isOrSeparator(p: MarkingPoint): boolean {
   return p.marks === null && (p.point ?? "").trim().toUpperCase() === "OR";
@@ -486,35 +464,17 @@ function WrittenAnswer({
         )}
       </div>
 
-      {status === "loading" && (
-        <div className="mt-3 flex items-start gap-3 rounded-xl border border-grid bg-paper p-3" role="status" aria-live="polite">
-          <Loader2 size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 animate-spin text-pen motion-reduce:animate-none" />
-          <div className="text-sm">
-            <p className="font-medium text-ink">Marking your answer… {elapsed > 0 ? `${elapsed}s` : ""}</p>
-            {elapsed >= 6 && (
-              <p className="mt-1 text-muted">
-                Waking up the marking server. The first answer after a quiet spell can take up to a minute.
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {status === "error" && error && (
-        <div className="mt-3 rounded-xl border border-grid bg-sticky p-3" role="alert">
-          <p className="text-sm text-ink">{error}</p>
-          <button
-            onClick={requestMarking}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-pen px-3 py-1.5 text-xs font-semibold text-pen"
-          >
-            <RotateCcw size={14} strokeWidth={1.5} />
-            Retry
-          </button>
-        </div>
-      )}
-
-      {aiMark && status !== "loading" && (
-        <AiMarkCard result={aiMark.result} stale={answerChanged} />
+      {(aiMark || status !== "idle") && (
+        <AiMarkChat
+          answer={status === "idle" ? aiMark?.answer ?? "" : draft.trim()}
+          reply={
+            status === "loading"
+              ? { kind: "loading", elapsed }
+              : status === "error"
+                ? { kind: "error", message: error ?? "Something went wrong while marking. Please try again.", onRetry: requestMarking }
+                : { kind: "result", result: aiMark!.result, stale: answerChanged }
+          }
+        />
       )}
 
       {!revealed ? null : (
@@ -580,95 +540,6 @@ function WrittenAnswer({
           </button>
         </div>
       )}
-    </div>
-  );
-}
-
-export function AiMarkCard({ result, stale }: { result: AiMarkResult; stale: boolean }) {
-  const branches = [...new Set(result.points.map((p) => p.branch))];
-  const branchTotal = (b: number) =>
-    result.points.filter((p) => p.branch === b).reduce((s, p) => s + p.awarded_marks, 0);
-  const counted = branches.reduce((best, b) => (branchTotal(b) > branchTotal(best) ? b : best), branches[0]);
-  const bonusLabel = result.practice_bonus === 1 ? "+1" : `+${formatMarks(result.practice_bonus)}`;
-
-  return (
-    <div className="mt-4 rounded-xl border border-grid bg-paper p-4">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-ink">AI marking</p>
-        <p className="text-lg font-bold text-ink">
-          {formatMarks(result.total_awarded)} / {result.max_marks}
-        </p>
-      </div>
-      {result.practice_bonus > 0 && (
-        <div className="mt-2 flex items-center justify-between rounded-lg bg-sticky-green px-3 py-2">
-          <p className="text-xs font-medium text-tick">Practice mark (includes {bonusLabel} encouragement)</p>
-          <p className="text-sm font-bold text-tick">
-            {formatMarks(result.practice_total)} / {result.max_marks}
-          </p>
-        </div>
-      )}
-      {stale && (
-        <p className="mt-2 text-xs text-ink">You’ve changed your answer since this was marked. Mark it again to update.</p>
-      )}
-
-      {result.feedback && (
-        <p className="mt-3 whitespace-pre-line text-sm text-ink"><FormulaText text={formatFormula(result.feedback)} /></p>
-      )}
-
-      {result.caution_notes.length > 0 && (
-        <div className="mt-3 rounded-lg border border-grid bg-sticky p-3">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
-            <Lightbulb size={14} strokeWidth={1.5} />
-            Keep this in mind next time
-          </p>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-ink">
-            {result.caution_notes.map((n, i) => (
-              <li key={i}><FormulaText text={formatFormula(n)} /></li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">Point by point</p>
-      <ul className="mt-2 flex flex-col gap-2">
-        {result.points.map((p, i) => {
-          const firstOfBranch = i > 0 && p.branch !== result.points[i - 1].branch;
-          const full = p.awarded_marks >= p.max_marks;
-          const none = p.awarded_marks === 0;
-          return (
-            <li key={i}>
-              {firstOfBranch && (
-                <div className="mb-2 flex items-center gap-3 text-xs font-semibold text-muted">
-                  <span className="h-px flex-1 bg-grid" />
-                  OR
-                  <span className="h-px flex-1 bg-grid" />
-                </div>
-              )}
-              <div
-                className={`rounded-lg border p-3 ${
-                  branches.length > 1 && p.branch !== counted ? "border-grid opacity-60" : "border-grid"
-                }`}
-              >
-                <div className="flex items-start gap-3">
-                  <p className="flex-1 whitespace-pre-line text-sm text-ink"><FormulaText text={displayText(p.point ?? "(drawn in the official scheme)")} /></p>
-                  <span
-                    className={`shrink-0 rounded-lg px-2 py-0.5 text-xs font-semibold ${
-                      full ? "bg-sticky-green text-tick" : none ? "bg-sticky text-red-text" : "bg-sticky text-ink"
-                    }`}
-                  >
-                    {formatMarks(p.awarded_marks)} / {formatMarks(p.max_marks)}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-xs text-muted"><FormulaText text={formatFormula(p.reason)} /></p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {branches.length > 1 && (
-        <p className="mt-2 text-xs text-muted">Only your best branch of the “OR” choice counts; the other is dimmed.</p>
-      )}
-      <p className="mt-3 text-xs text-muted">AI marking is a guide. The official marking scheme is the final word.</p>
     </div>
   );
 }

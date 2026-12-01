@@ -35,7 +35,9 @@ import {
   type TestMode,
   type WrittenMark,
 } from "@/lib/sectionTest";
-import { AiMarkCard, TYPE_LABEL, displayText, formatMarks } from "@/components/PastPapersClient";
+import AiMarkChat from "@/components/AiMarkChat";
+import { TYPE_LABEL } from "@/components/PastPapersClient";
+import { displayText, formatMarks } from "@/lib/boardText";
 import { fmtDuration } from "@/components/TestHistoryList";
 
 // Requests to /mark-answer are started at least this far apart, which keeps
@@ -784,22 +786,19 @@ function ResultRow({
         </div>
       ) : (
         <div className="mt-3">
-          <p className="text-xs font-medium text-muted">Your answer</p>
-          <p className="mt-1 whitespace-pre-line rounded-lg bg-paper p-3 text-sm text-ink">
-            {answer?.text?.trim() ? answer.text : "Not answered (0 marks)."}
-          </p>
-          {mark?.status === "done" && <AiMarkCard result={mark.result} stale={false} />}
-          {mark?.status === "error" && (
-            <div className="mt-3 rounded-xl border border-grid bg-sticky p-3" role="alert">
-              <p className="text-sm text-ink">{mark.message}</p>
-              <button
-                onClick={onRetry}
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-pen px-3 py-1.5 text-xs font-semibold text-pen"
-              >
-                <RotateCcw size={14} strokeWidth={1.5} />
-                Retry marking
-              </button>
-            </div>
+          {!answer?.text?.trim() ? (
+            <p className="text-sm text-muted">Not answered (0 marks).</p>
+          ) : (
+            <AiMarkChat
+              answer={answer.text.trim()}
+              reply={
+                mark?.status === "done"
+                  ? { kind: "result", result: mark.result, stale: false }
+                  : mark?.status === "error"
+                    ? { kind: "error", message: mark.message, onRetry }
+                    : { kind: "loading", elapsed: 0 }
+              }
+            />
           )}
         </div>
       )}
