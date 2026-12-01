@@ -60,7 +60,7 @@ export default function TopicDetailClient({ topic }: { topic: Topic }) {
             <div className="h-1.5 rounded-full bg-pen" style={{ width: `${percent}%` }} />
           </div>
         </div>
-        <span className="shrink-0 text-sm font-medium text-muted">{percent}%</span>
+        <span className="on-paper shrink-0 text-sm font-medium text-muted">{percent}%</span>
       </div>
 
       <div className="mt-6 flex flex-col gap-2.5">

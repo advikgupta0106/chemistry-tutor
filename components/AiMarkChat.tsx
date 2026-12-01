@@ -40,7 +40,7 @@ export default function AiMarkChat({ answer, reply }: { answer: string; reply: C
           <p className="text-sm text-ink">{reply.message}</p>
           <button
             onClick={reply.onRetry}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-pen px-3 py-1.5 text-xs font-semibold text-pen"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-pen bg-card px-3 py-1.5 text-xs font-semibold text-pen"
           >
             <RotateCcw size={14} strokeWidth={1.5} />
             Retry

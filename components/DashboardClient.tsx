@@ -66,7 +66,7 @@ export default function DashboardClient({ topics }: { topics: Topic[] }) {
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-[2fr_1fr]">
-        <div className="rounded-2xl border border-grid bg-card p-5">
+        <div className="min-w-0 rounded-2xl border border-grid bg-card p-5">
           <p className="mb-4 text-sm font-semibold text-ink">Recently Studied</p>
           {stats.recentlyStudied.length === 0 ? (
             <p className="text-sm text-muted">

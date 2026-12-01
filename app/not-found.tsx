@@ -14,11 +14,11 @@ export default function NotFound() {
         <Logo size="md" />
       </div>
 
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-pen-tint">
-        <FlaskConical size={28} strokeWidth={1.5} className="text-pen" />
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-hl-green">
+        <FlaskConical size={28} strokeWidth={1.5} className="text-bench" />
       </div>
 
-      <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-pen">404</p>
+      <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-ink">404</p>
       <h1 className="mt-2 text-xl font-bold text-ink">This page doesn&apos;t exist</h1>
       <p className="mt-2 max-w-xs text-sm text-muted">
         The page you&apos;re looking for may have moved or the link might be broken.

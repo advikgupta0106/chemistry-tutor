@@ -187,7 +187,7 @@ export default function PastPapersClient({
             <button
               onClick={() => setIndex((i) => Math.max(0, i - 1))}
               disabled={index === 0}
-              className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-pen py-3 text-sm font-semibold text-pen disabled:border-grid disabled:bg-grid disabled:text-muted"
+              className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-pen bg-card py-3 text-sm font-semibold text-pen disabled:border-grid disabled:bg-grid disabled:text-muted"
             >
               <ChevronLeft size={16} strokeWidth={2} />
               Previous
@@ -457,7 +457,7 @@ function WrittenAnswer({
         {!revealed && (
           <button
             onClick={() => save({ revealed: true })}
-            className="rounded-xl border border-pen py-3 text-sm font-semibold text-pen"
+            className="rounded-xl border border-pen bg-card py-3 text-sm font-semibold text-pen"
           >
             Show marking scheme
           </button>

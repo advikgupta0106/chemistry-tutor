@@ -50,7 +50,7 @@ export default function ReportError({
       <div className="mt-8 flex justify-center">
         <button
           onClick={() => setOpen(true)}
-          className="flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-pen"
+          className="on-paper flex items-center gap-1.5 text-xs text-pen"
         >
           <Flag size={13} strokeWidth={1.5} />
           Report an error
@@ -92,7 +92,7 @@ export default function ReportError({
             <div className="mt-3 flex gap-2">
               <button
                 onClick={handleClose}
-                className="flex-1 rounded-xl border border-pen py-2.5 text-sm font-semibold text-pen"
+                className="flex-1 rounded-xl border border-pen bg-card py-2.5 text-sm font-semibold text-pen"
               >
                 Cancel
               </button>

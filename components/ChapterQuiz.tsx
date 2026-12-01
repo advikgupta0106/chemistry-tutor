@@ -198,7 +198,7 @@ export default function ChapterQuiz({
         </button>
         <button
           onClick={onExit}
-          className="mt-3 block w-full rounded-xl border border-pen py-3 text-center text-sm font-semibold text-pen"
+          className="mt-3 block w-full rounded-xl border border-pen bg-card py-3 text-center text-sm font-semibold text-pen"
         >
           Back to Chapter
         </button>

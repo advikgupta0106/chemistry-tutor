@@ -86,7 +86,7 @@ export default function ChapterReaderClient({
         {chapter.sections.map((section, i) => (
           <div key={i}>
             <h2 className="text-base font-semibold text-ink">{section.heading}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-sm leading-relaxed text-ink">
               <FormulaText text={formatChapterText(section.body)} />
             </p>
 
@@ -117,11 +117,11 @@ export default function ChapterReaderClient({
             )}
 
             {section.key_point && (
-              <div className="mt-3 flex gap-3 rounded-2xl border border-pen bg-pen-tint p-4">
-                <Bookmark size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-pen" />
+              <div className="mt-3 flex gap-3 rounded-sm bg-sticky p-4 shadow-md">
+                <Bookmark size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
                 <div>
-                  <p className="text-sm font-semibold text-pen">Key Point</p>
-                  <p className="mt-1 text-sm text-muted"><FormulaText text={formatChapterText(section.key_point)} /></p>
+                  <p className="text-sm font-semibold text-ink">Key Point</p>
+                  <p className="mt-1 text-sm text-ink"><FormulaText text={formatChapterText(section.key_point)} /></p>
                 </div>
               </div>
             )}
@@ -132,7 +132,7 @@ export default function ChapterReaderClient({
       <button
         onClick={toggleRead}
         className={`mt-8 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold ${
-          read ? "border border-grid text-muted" : "bg-pen text-paper"
+          read ? "border border-pen bg-card text-pen" : "bg-pen text-paper"
         }`}
       >
         {read ? (

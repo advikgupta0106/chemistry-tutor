@@ -92,7 +92,7 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`relative pb-3 text-sm font-medium ${tab === t ? "text-ink" : "text-muted"}`}
+            className={`relative bg-paper px-1 pb-3 text-sm font-medium ${tab === t ? "text-ink" : "text-muted"}`}
           >
             {t}
             {tab === t && <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-pen" />}
@@ -178,11 +178,11 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
               </div>
             </div>
 
-            <div className="mt-4 flex gap-3 rounded-2xl border border-pen bg-pen-tint p-4">
-              <Bookmark size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-pen" />
+            <div className="mt-4 flex gap-3 rounded-sm bg-sticky p-4 shadow-md">
+              <Bookmark size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
               <div>
-                <p className="text-sm font-semibold text-pen">Key Point</p>
-                <p className="mt-1 text-sm text-muted">{current.key_point}</p>
+                <p className="text-sm font-semibold text-ink">Key Point</p>
+                <p className="mt-1 text-sm text-ink">{current.key_point}</p>
               </div>
             </div>
           </div>

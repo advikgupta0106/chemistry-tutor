@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Search, FlaskConical, Beaker, ChevronUp } from "lucide-react";
+import { chapterColour } from "@/lib/chapterColour";
 import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
 import type { Reaction, Topic } from "@/lib/content";
@@ -102,7 +103,7 @@ export default function ReactionsClient({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <FlaskConical size={16} strokeWidth={1.5} className="text-pen" />
-                  <span className="rounded-full bg-pen-tint px-2.5 py-0.5 text-xs font-medium text-pen">
+                  <span className="rounded-full bg-hl-green px-2.5 py-0.5 text-xs font-medium text-bench">
                     {reaction.type}
                   </span>
                 </div>
@@ -136,7 +137,7 @@ export default function ReactionsClient({
                   return (
                     <span
                       key={topicId}
-                      className="rounded-full bg-paper px-2 py-0.5 text-xs text-muted"
+                      className={`rounded-full px-2 py-0.5 text-xs text-bench ${chapterColour(topicId, topic.tint)}`}
                     >
                       {topic.short_title ?? topic.title}
                     </span>

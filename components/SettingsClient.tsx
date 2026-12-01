@@ -154,7 +154,7 @@ export default function SettingsClient() {
                   className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                     confirming === action.key
                       ? "bg-ink text-paper"
-                      : "border border-pen text-pen"
+                      : "border border-pen bg-card text-pen"
                   }`}
                 >
                   <Trash2 size={14} strokeWidth={1.5} />

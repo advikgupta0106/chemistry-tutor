@@ -451,7 +451,7 @@ function InTest({
               <button
                 autoFocus
                 onClick={() => setConfirmOpen(false)}
-                className="flex-1 rounded-xl border border-pen py-2.5 text-sm font-semibold text-pen"
+                className="flex-1 rounded-xl border border-pen bg-card py-2.5 text-sm font-semibold text-pen"
               >
                 Keep working
               </button>
@@ -760,7 +760,7 @@ function Results({
         >
           New test
         </button>
-        <Link href="/past-papers" className="flex-1 rounded-xl border border-pen py-3 text-center text-sm font-semibold text-pen">
+        <Link href="/past-papers" className="flex-1 rounded-xl border border-pen bg-card py-3 text-center text-sm font-semibold text-pen">
           Done
         </Link>
       </div>

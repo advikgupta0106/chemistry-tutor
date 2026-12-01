@@ -343,7 +343,7 @@ export default function ReactionSolver({ topics }: { topics: Topic[] }) {
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`relative pb-3 text-sm font-medium ${
+            className={`relative bg-paper px-1 pb-3 text-sm font-medium ${
               tab === t ? "text-ink" : "text-muted"
             }`}
           >

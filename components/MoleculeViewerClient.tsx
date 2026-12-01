@@ -629,7 +629,7 @@ export default function MoleculeViewerClient({
               <Link
                 key={m.id}
                 href={`/molecule/${m.id}`}
-                className={`flex shrink-0 flex-col items-center gap-1.5 rounded-xl border p-2 ${
+                className={`flex shrink-0 flex-col items-center gap-1.5 rounded-xl border bg-card p-2 ${
                   m.id === molecule.id ? "border-pen" : "border-grid"
                 }`}
               >

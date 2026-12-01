@@ -14,10 +14,10 @@ export default function WelcomePage() {
         </div>
 
         <div className="flex flex-col gap-3 pb-8">
-          <div className="on-paper mx-auto p-2">
+          <div className="on-paper flex justify-center py-2">
             <Logo size="lg" />
           </div>
-          <p className="text-xs font-medium tracking-[0.2em] text-pen">
+          <p className="text-xs font-medium tracking-[0.2em] text-muted">
             LEARN &bull; EXPLORE &bull; MASTER
           </p>
         </div>
