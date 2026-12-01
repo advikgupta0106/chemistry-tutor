@@ -340,7 +340,7 @@ function OptionAnswer({
             {attempt?.correct ? "Correct" : "Not quite"}
           </p>
           <p className="mt-1 text-sm text-ink">
-            Official answer: ({correct}){official ? ` ${formatFormula(official.text)}` : ""}
+            Official answer: ({correct}) {official ? <FormulaText text={formatFormula(official.text)} /> : ""}
           </p>
           <button onClick={onReset} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink">
             <RotateCcw size={14} strokeWidth={1.5} />

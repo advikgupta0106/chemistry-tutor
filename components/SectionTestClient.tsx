@@ -291,12 +291,14 @@ function InTest({
     }));
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-6 md:max-w-2xl md:px-10">
-      <div className="sticky top-0 z-10 -mx-6 border-b border-grid bg-paper px-6 py-3 backdrop-blur md:-mx-10 md:px-10">
+    <div className="mx-auto max-w-md px-6 pb-4 pt-6 md:max-w-2xl md:px-10">
+      <div className="sticky top-0 z-10 -mx-6 border-b border-grid bg-card px-6 py-3 md:-mx-10 md:px-10">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-ink">{test.mode === "quick" ? "Quick test" : "Section test"}</p>
           <p
-            className={`flex items-center gap-1.5 font-mono text-base font-bold tabular-nums ${lowTime ? "text-ink" : "text-ink"}`}
+            className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-base font-bold tabular-nums ${
+              lowTime ? "bg-hl-orange text-bench" : "bg-card text-ink"
+            }`}
             role="timer"
             aria-label={`Time left ${clock(remaining)}`}
           >
@@ -305,31 +307,19 @@ function InTest({
           </p>
           <button
             onClick={() => setConfirmOpen(true)}
-            className="rounded-xl bg-pen px-4 py-2 text-sm font-semibold text-paper"
+            className="rounded-xl border border-pen bg-card px-4 py-2 text-sm font-semibold text-pen"
           >
             Submit
           </button>
         </div>
-        <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Questions">
-          {questions.map((x, i) => {
-            const done = isAnswered(x, test.answers[x.id]);
-            const isFlag = test.flagged.includes(x.id);
-            return (
-              <button
-                key={x.id}
-                onClick={() => go(i)}
-                aria-label={`Question ${i + 1}${done ? ", answered" : ""}${isFlag ? ", flagged" : ""}`}
-                aria-current={i === index}
-                className={`relative h-8 w-8 rounded-lg border text-xs font-semibold ${
-                  i === index ? "border-pen" : "border-grid"
-                } ${done ? "bg-pen-tint text-ink" : "bg-paper text-muted"}`}
-              >
-                {i + 1}
-                {isFlag && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-hl-orange" />}
-              </button>
-            );
-          })}
-        </div>
+        <ProgressSegments
+          items={questions.map((x, i) => ({
+            answered: isAnswered(x, test.answers[x.id]),
+            review: test.flagged.includes(x.id),
+            current: i === index,
+          }))}
+          onGo={go}
+        />
       </div>
 
       {(longShort || otherShort) && (
@@ -340,22 +330,10 @@ function InTest({
       )}
 
       <div className="mt-4 rounded-2xl border border-grid bg-card p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-muted">
-            Question {index + 1} of {questions.length} · {q.marks} {q.marks === 1 ? "mark" : "marks"} ·{" "}
-            {TYPE_LABEL[q.type]} · {chapterTitle.get(q.chapterId)}
-          </p>
-          <button
-            onClick={toggleFlag}
-            aria-pressed={flagged}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${
-              flagged ? "border-grid bg-sticky text-ink" : "border-grid text-muted"
-            }`}
-          >
-            <Flag size={13} strokeWidth={1.5} />
-            {flagged ? "Flagged" : "Flag for review"}
-          </button>
-        </div>
+        <p className="text-xs text-muted">
+          Question {index + 1} of {questions.length} · {q.marks} {q.marks === 1 ? "mark" : "marks"} ·{" "}
+          {TYPE_LABEL[q.type]} · {chapterTitle.get(q.chapterId)}
+        </p>
 
         <p className="mt-4 whitespace-pre-line text-base font-medium text-ink"><FormulaText text={displayText(q.text)} /></p>
 
@@ -370,7 +348,7 @@ function InTest({
                   aria-checked={on}
                   onClick={() => setAnswer({ selected: on ? undefined : o.label })}
                   className={`rounded-xl border p-3 text-left text-sm ${
-                    on ? "border-pen bg-pen-tint text-ink" : "border-grid bg-paper text-ink"
+                    on ? "border-pen bg-pen-tint text-ink ring-1 ring-inset ring-pen" : "border-pen bg-card text-ink hover:bg-pen-tint"
                   }`}
                 >
                   <span className="mr-2 font-semibold">({o.label})</span>
@@ -399,19 +377,30 @@ function InTest({
         )}
       </div>
 
-      <div className="mt-4 flex gap-3">
+      {/* Sits above the tab bar on phones, at the bottom of the window on desktop. */}
+      <div className="sticky bottom-[4.25rem] z-10 -mx-6 mt-4 grid grid-cols-3 gap-3 border-t border-grid bg-card px-6 py-3 md:bottom-0 md:-mx-10 md:px-10">
         <button
           onClick={() => go(index - 1)}
           disabled={index === 0}
-          className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-pen py-3 text-sm font-semibold text-pen disabled:border-grid disabled:bg-grid disabled:text-muted"
+          className="flex items-center justify-center gap-1 rounded-xl border border-pen bg-card py-3 text-sm font-semibold text-pen disabled:border-grid disabled:bg-grid disabled:text-muted"
         >
           <ChevronLeft size={16} strokeWidth={2} />
-          Previous
+          Back
+        </button>
+        <button
+          onClick={toggleFlag}
+          aria-pressed={flagged}
+          className={`flex items-center justify-center gap-1.5 rounded-xl border py-3 text-sm font-semibold ${
+            flagged ? "border-hl-lavender bg-hl-lavender text-bench" : "border-pen bg-card text-pen"
+          }`}
+        >
+          <Flag size={16} strokeWidth={1.5} />
+          {flagged ? "Flagged" : "Flag"}
         </button>
         {index < questions.length - 1 ? (
           <button
             onClick={() => go(index + 1)}
-            className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-pen py-3 text-sm font-semibold text-paper"
+            className="flex items-center justify-center gap-1 rounded-xl bg-pen py-3 text-sm font-semibold text-paper"
           >
             Next
             <ChevronRight size={16} strokeWidth={2} />
@@ -419,9 +408,9 @@ function InTest({
         ) : (
           <button
             onClick={() => setConfirmOpen(true)}
-            className="flex flex-1 items-center justify-center rounded-xl bg-pen py-3 text-sm font-semibold text-paper"
+            className="flex items-center justify-center rounded-xl bg-pen py-3 text-sm font-semibold text-paper"
           >
-            Review and submit
+            Finish
           </button>
         )}
       </div>
@@ -445,8 +434,11 @@ function InTest({
               <p className="mt-2 text-sm text-muted">You’ve answered every question.</p>
             )}
             {test.flagged.length > 0 && (
-              <p className="mt-1 text-sm text-ink">
-                {test.flagged.length} flagged for review:{" "}
+              <p className="mt-2 text-sm text-muted">
+                <span className="rounded bg-hl-lavender px-1 font-semibold text-bench">
+                  {test.flagged.length} marked for review
+                </span>
+                : question{test.flagged.length > 1 ? "s" : ""}{" "}
                 {questions
                   .map((x, i) => (test.flagged.includes(x.id) ? i + 1 : 0))
                   .filter(Boolean)
@@ -471,6 +463,59 @@ function InTest({
         </div>
       )}
     </div>
+  );
+}
+
+// One tappable segment per question. Icons back up the colours: a tick for
+// answered, a flag for marked for review.
+function ProgressSegments({
+  items,
+  onGo,
+}: {
+  items: { answered: boolean; review: boolean; current: boolean }[];
+  onGo: (i: number) => void;
+}) {
+  const swatch = "inline-block h-3 w-3 rounded-sm border";
+  return (
+    <>
+      <div className="mt-3 flex gap-1" role="group" aria-label="Questions">
+        {items.map((it, i) => (
+          <button
+            key={i}
+            onClick={() => onGo(i)}
+            aria-label={`Question ${i + 1}, ${it.answered ? "answered" : "not answered"}${it.review ? ", marked for review" : ""}`}
+            aria-current={it.current ? "step" : undefined}
+            className={`flex h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-md border text-xs font-semibold leading-none ${
+              it.review
+                ? "border-hl-lavender bg-hl-lavender text-bench"
+                : it.answered
+                  ? "border-hl-green bg-hl-green text-bench"
+                  : "border-muted bg-card text-ink"
+            } ${it.current ? "ring-2 ring-pen ring-offset-1 ring-offset-card" : ""}`}
+          >
+            {i + 1}
+            <span className="mt-1 flex h-2.5 items-center" aria-hidden="true">
+              {it.review && <Flag size={10} strokeWidth={2} />}
+              {it.answered && <Check size={10} strokeWidth={3} />}
+            </span>
+          </button>
+        ))}
+      </div>
+      <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
+        <li className="flex items-center gap-1.5">
+          <span className={`${swatch} border-hl-green bg-hl-green`} /> Answered
+        </li>
+        <li className="flex items-center gap-1.5">
+          <span className={`${swatch} border-hl-lavender bg-hl-lavender`} /> Review
+        </li>
+        <li className="flex items-center gap-1.5">
+          <span className={`${swatch} border-transparent ring-2 ring-pen`} /> Current
+        </li>
+        <li className="flex items-center gap-1.5">
+          <span className={`${swatch} border-muted bg-card`} /> Not answered
+        </li>
+      </ul>
+    </>
   );
 }
 
@@ -607,7 +652,7 @@ function Results({
       <h1 className="mt-3 text-lg font-bold text-ink">
         {test.mode === "quick" ? "Quick test" : "Section test"} results
       </h1>
-      {test.autoSubmitted && <p className="mt-1 text-sm text-ink">Time ran out, so your test was submitted automatically.</p>}
+      {test.autoSubmitted && <p className="mt-2 rounded-lg bg-hl-orange px-3 py-2 text-sm font-semibold text-bench">Time ran out, so your test was submitted automatically.</p>}
 
       {marking && (
         <div className="mt-4 rounded-2xl border border-grid bg-card p-4" role="status" aria-live="polite">
@@ -634,7 +679,7 @@ function Results({
         <div className="flex items-end justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your score</p>
-            <p className="mt-1 text-3xl font-bold text-ink">
+            <p className={`mt-1 text-3xl font-bold ${honest > 0 ? "text-tick" : "text-ink"}`}>
               {formatMarks(honest)} <span className="text-lg text-muted">/ {maxMarks}</span>
             </p>
           </div>
@@ -645,9 +690,9 @@ function Results({
           </p>
         </div>
         {practice > honest && (
-          <div className="mt-3 flex items-center justify-between rounded-lg bg-sticky-green px-3 py-2">
-            <p className="text-xs font-medium text-tick">Practice mark (includes +1 encouragement)</p>
-            <p className="text-sm font-bold text-tick">
+          <div className="mt-3 flex items-center justify-between rounded-full bg-hl-yellow px-4 py-2">
+            <p className="text-xs font-semibold text-bench">Practice mark (includes +1 encouragement)</p>
+            <p className="text-sm font-bold text-bench">
               {formatMarks(practice)} / {maxMarks}
             </p>
           </div>
@@ -684,7 +729,7 @@ function Results({
               </p>
             </div>
             <div className="mt-2 h-1.5 w-full rounded-full bg-grid">
-              <div className="h-1.5 rounded-full bg-tick" style={{ width: `${c.pct * 100}%` }} />
+              <div className="h-1.5 rounded-full bg-pen" style={{ width: `${c.pct * 100}%` }} />
             </div>
           </div>
         ))}
@@ -760,12 +805,12 @@ function ResultRow({
             (right ? (
               <Check size={16} strokeWidth={2} className="text-tick" />
             ) : (
-              <X size={16} strokeWidth={2} className="text-red-text" />
+              <X size={16} strokeWidth={2} className="text-red-pen" />
             ))}
           {mark?.status === "pending" || isCurrent ? (
             <span className="text-xs font-normal text-muted">marking…</span>
           ) : mark?.status === "error" ? (
-            <span className="text-xs font-normal text-red-text">not marked</span>
+            <span className="text-xs font-normal text-ink">not marked</span>
           ) : (
             `${formatMarks(honest)} / ${q.marks}`
           )}
@@ -781,7 +826,7 @@ function ResultRow({
             {answer?.selected ? formatFormula(q.options?.find((o) => same(o.label, answer.selected))?.text ?? "") : ""}
           </p>
           <p className="mt-1 text-ink">
-            Official answer: ({q.correctOption}) {official ? formatFormula(official.text) : ""}
+            Official answer: ({q.correctOption}) {official ? <FormulaText text={formatFormula(official.text)} /> : ""}
           </p>
         </div>
       ) : (
