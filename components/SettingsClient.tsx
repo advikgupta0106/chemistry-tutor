@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
+import AppearancePicker from "@/components/AppearancePicker";
 import { clearProgress } from "@/lib/progress";
 import { clearNotes } from "@/lib/notes";
 import { clearBookmarks } from "@/lib/bookmarks";
@@ -127,6 +128,12 @@ export default function SettingsClient() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-grid bg-card p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Appearance</p>
+        <p className="mb-3 mt-0.5 text-xs text-muted">System follows your phone&apos;s light or dark setting.</p>
+        <AppearancePicker />
       </div>
 
       <div className="mt-6">
