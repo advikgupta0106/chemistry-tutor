@@ -1,7 +1,8 @@
 # Chem Tutor — Project Spec for Claude Code
 
 This file is the source of truth for design and structure. Match the attached
-reference mockup exactly. When in doubt, look at the mockup, not defaults.
+reference mockup for layout. When in doubt, look at the mockup, not defaults.
+Colours, fonts and theming follow Graph Paper Lab (below), not the mockup.
 
 ## Stack
 - Next.js 15 (App Router) + Tailwind CSS
@@ -10,38 +11,26 @@ reference mockup exactly. When in doubt, look at the mockup, not defaults.
 - Content: static JSON files in `/content` (see content-schema.json)
 - Target: mobile-first (students on phones), then desktop dashboard layout
 
-## Design tokens (from the reference mockup)
-Colors:
-- `bg`         #0B0A10  (near-black, slight purple cast — page background)
-- `surface`    #16141F  (cards, panels)
-- `surface-2`  #1E1B2A  (inputs, nested cards, chips)
-- `border`     #2A2738  (1px card borders, subtle)
-- `accent`     #8B5CF6  (primary purple — buttons, active states, progress)
-- `accent-2`   #A78BFA  (gradients: accent → accent-2)
-- `success`    #4ADE80  (confidence "High", positive stats)
-- `warning`    #FB923C  (streak card, highlights)
-- `text`       #F4F4F6
-- `text-dim`   #9CA3AF
-
-Type:
-- Display + body: Inter (700 for headings, 500 medium labels, 400 body)
-- Numbers/stats: Inter 700, large (stat cards: 28–32px number, 12px label above)
-- Chemistry formulas: render subscripts properly (CH₃COOH) — use <sub> or KaTeX,
-  never plain "CH3COOH" in user-facing text
-
-Shape & feel:
-- Card radius 16px; buttons/chips radius 10–12px; phone-frame screens radius 24px
-- Cards: `surface` bg + 1px `border`, NO heavy shadows — depth comes from
-  layered surface colors, not shadows
-- Primary button: solid accent purple, white text, radius 12px
-- Active nav item: accent purple pill/highlight
-- Progress: thin rounded bars (purple/blue/green per topic) + circular ring
-  (SVG stroke, green, % in center) on dashboard
-- Background texture: faint molecular/network line art at ~5% opacity on hero
-  and empty areas only — never behind body text
-- Icons: lucide-react, 1.5px stroke, inside small rounded-square tinted
-  containers (each topic gets its own tint: green flask, blue atom, purple
-  bonds, orange flame, red redox — as in mockup)
+## Design: Graph Paper Lab
+The look is "Graph Paper Lab", with a light and a dark theme. The README's
+"Look: Graph Paper Lab" section is the reference; in short:
+- All colours are CSS variables in `app/globals.css` (`:root` for light,
+  `[data-theme="dark"]` for dark), mapped into Tailwind with its default
+  palette removed. Never put a hex value in a component. The only exceptions
+  are chemistry colours: reaction data, the beaker scenes in
+  `components/reaction-animation/`, and the CPK atoms in `lib/cpk.ts`.
+- Highlighters (`hl-*`) are backgrounds only, with `bench` text. Green means
+  answered/science, lavender means marked for review only, red only means
+  wrong, `pen` is anything tappable plus formulas.
+- 22px graph grid on the page background only (`.graph-page`); words never
+  sit on it.
+- Poppins headings, Inter body, JetBrains Mono formulas (`FormulaText`).
+- Theme follows the phone by default; Settings > Appearance; applied before
+  first paint by `lib/themeScript.ts`. Saved in localStorage only.
+- Run `node scripts/check-contrast.mjs` after any colour change: every
+  text/background pair must reach 4.5:1 in both themes.
+- Chemistry formulas: render subscripts properly (CH₃COOH), never plain
+  "CH3COOH" in user-facing text.
 
 ## Screens (build in this order, one per session)
 1. `/`            Dashboard — greeting, 4 stat cards (Topics Learned, Practice
@@ -53,14 +42,14 @@ Shape & feel:
                   Class 12 / JEE / NEET), topic rows with tinted icon +
                   chapter count + chevron.
 3. `/solve`       Reaction Solver — tabs (Solve / Balance / Predict), input,
-                  purple Solve button, result card with Answer, Explanation,
+                  primary Solve button, result card with Answer, Explanation,
                   Reaction Type, Confidence (green "High").
 4. `/molecule/[id]` Molecule Viewer — 3D canvas (3Dmol.js), 3D/2D toggle,
                   name + formula, properties panel (molar mass, type,
                   hybridization, bond angle), Ball & Stick / Space Fill /
                   Wireframe toggle, molecule thumbnail strip, About card.
-5. `/mechanism/[id]` Mechanism steps — numbered step list (active step in
-                  purple), step explanation with structure images, Key Point
+5. `/mechanism/[id]` Mechanism steps — numbered step list (active step
+                  highlighted), step explanation with structure images, Key Point
                   callout card at bottom.
 6. `/practice`    Quiz — one question per screen, instant explanation after
                   answering, wrong-answer review at end, updates streak/score.
