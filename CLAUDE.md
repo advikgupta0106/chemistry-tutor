@@ -1,8 +1,7 @@
 # Chem Tutor — Project Spec for Claude Code
 
-This file is the source of truth for design and structure. Match the attached
-reference mockup for layout. When in doubt, look at the mockup, not defaults.
-Colours, fonts and theming follow Graph Paper Lab (below), not the mockup.
+This file is the source of truth for design and structure. Colours, fonts
+and theming follow Graph Paper Lab (below).
 
 ## Stack
 - Next.js 15 (App Router) + Tailwind CSS
