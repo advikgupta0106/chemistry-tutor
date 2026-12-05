@@ -1,9 +1,10 @@
 "use client";
 
+import ErrorBox from "@/components/ErrorBox";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Search, Sparkles, AlertCircle, Box, ServerCrash } from "lucide-react";
+import { ArrowLeft, Search, Sparkles, Box } from "lucide-react";
 import type { Molecule } from "@/lib/content";
 import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
@@ -183,25 +184,13 @@ export default function MoleculesClient({ molecules }: { molecules: Molecule[] }
       )}
 
       {state === "error" && (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl bg-sticky p-4">
-          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
-          <p className="text-sm text-ink">{errorMessage}</p>
-        </div>
+        <ErrorBox className="mt-4">{errorMessage}</ErrorBox>
       )}
 
       {state === "service-error" && (
-        <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-grid bg-card p-6 text-center">
-          <ServerCrash size={24} strokeWidth={1.5} className="text-muted" />
-          <p className="text-sm text-muted">
-            The molecule database is busy right now. Please try again in a moment.
-          </p>
-          <button
-            onClick={handleSearch}
-            className="rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
-          >
-            Retry
-          </button>
-        </div>
+        <ErrorBox className="mt-4" onRetry={handleSearch}>
+          The molecule database is busy right now. Please try again in a moment.
+        </ErrorBox>
       )}
 
       {identifyResult && (

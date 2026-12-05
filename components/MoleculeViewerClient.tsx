@@ -12,11 +12,10 @@ import {
   RotateCcw,
   Ruler,
   ChevronRight,
-  WifiOff,
-  ServerCrash,
   Bookmark,
 } from "lucide-react";
 import type { Molecule } from "@/lib/content";
+import ErrorBox from "@/components/ErrorBox";
 import { CPK_COLORS } from "@/lib/cpk";
 import { cssColor } from "@/lib/cssColor";
 import FormulaText from "@/components/FormulaText";
@@ -416,23 +415,12 @@ export default function MoleculeViewerClient({
       if (image2DState === "error" || image2DState === "service-error") {
         const isServiceError = image2DState === "service-error";
         return (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-bench px-8 text-center">
-            {isServiceError ? (
-              <ServerCrash size={28} strokeWidth={1.5} className="text-bench-muted" />
-            ) : (
-              <WifiOff size={28} strokeWidth={1.5} className="text-bench-muted" />
-            )}
-            <p className="text-sm text-bench-muted">
+          <div className="flex h-full w-full items-center justify-center bg-bench p-6">
+            <ErrorBox onRetry={() => setImage2DRetryCount((c) => c + 1)}>
               {isServiceError
                 ? "The molecule database is busy right now. Please try again in a moment."
                 : "Couldn't load the 2D structure. Check your connection and try again."}
-            </p>
-            <button
-              onClick={() => setImage2DRetryCount((c) => c + 1)}
-              className="rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
-            >
-              Retry
-            </button>
+            </ErrorBox>
           </div>
         );
       }
@@ -461,31 +449,13 @@ export default function MoleculeViewerClient({
           </div>
         )}
         {loadState === "error" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bench px-8 text-center">
-            <WifiOff size={28} strokeWidth={1.5} className="text-bench-muted" />
-            <p className="text-sm text-bench-muted">
-              Couldn&apos;t load the 3D structure. Check your connection and try again.
-            </p>
-            <button
-              onClick={handleRetry}
-              className="rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
-            >
-              Retry
-            </button>
+          <div className="absolute inset-0 flex items-center justify-center bg-bench p-6">
+            <ErrorBox onRetry={handleRetry}>Couldn&apos;t load the 3D structure. Check your connection and try again.</ErrorBox>
           </div>
         )}
         {loadState === "service-error" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bench px-8 text-center">
-            <ServerCrash size={28} strokeWidth={1.5} className="text-bench-muted" />
-            <p className="text-sm text-bench-muted">
-              The molecule database is busy right now. Please try again in a moment.
-            </p>
-            <button
-              onClick={handleRetry}
-              className="rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
-            >
-              Retry
-            </button>
+          <div className="absolute inset-0 flex items-center justify-center bg-bench p-6">
+            <ErrorBox onRetry={handleRetry}>The molecule database is busy right now. Please try again in a moment.</ErrorBox>
           </div>
         )}
       </div>

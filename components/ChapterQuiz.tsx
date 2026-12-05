@@ -1,7 +1,8 @@
 "use client";
 
+import ErrorBox from "@/components/ErrorBox";
 import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, Check, RotateCcw, X, XCircle } from "lucide-react";
+import { Check, RotateCcw, X, XCircle } from "lucide-react";
 import type { Chapter, Topic } from "@/lib/content";
 import { buildChapterContent } from "@/lib/chapterContent";
 import { recordAnswer } from "@/lib/progress";
@@ -141,18 +142,9 @@ export default function ChapterQuiz({
     return (
       <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
         {header}
-        <div className="mt-5 flex flex-col items-start gap-3 rounded-2xl bg-sticky p-4">
-          <div className="flex items-start gap-3">
-            <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
-            <p className="text-sm text-ink">{errorMessage}</p>
-          </div>
-          <button
-            onClick={loadFresh}
-            className="rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
-          >
-            Retry
-          </button>
-        </div>
+        <ErrorBox className="mt-5" onRetry={loadFresh}>
+          {errorMessage}
+        </ErrorBox>
       </div>
     );
   }

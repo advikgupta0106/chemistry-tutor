@@ -1,7 +1,7 @@
 "use client";
 
+import ErrorBox from "@/components/ErrorBox";
 import { useEffect, useState } from "react";
-import { AlertCircle, ServerCrash } from "lucide-react";
 import MoleculeViewerClient from "@/components/MoleculeViewerClient";
 import type { Molecule } from "@/lib/content";
 import { fetchPubChemProperties } from "@/lib/pubchem";
@@ -75,27 +75,15 @@ export default function PubChemMoleculeClient({
 
   if (state === "service-error") {
     return (
-      <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-20 text-center md:max-w-2xl">
-        <ServerCrash size={28} strokeWidth={1.5} className="text-muted" />
-        <p className="text-sm text-muted">
-          The molecule database is busy right now. Please try again in a moment.
-        </p>
-        <button
-          onClick={() => setRetryCount((c) => c + 1)}
-          className="mt-1 rounded-lg bg-pen px-4 py-2 text-xs font-semibold text-paper"
-        >
-          Retry
-        </button>
-      </div>
+      <ErrorBox onRetry={() => setRetryCount((c) => c + 1)}>
+        The molecule database is busy right now. Please try again in a moment.
+      </ErrorBox>
     );
   }
 
   if (state === "not-found" || !molecule) {
     return (
-      <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-20 text-center md:max-w-2xl">
-        <AlertCircle size={28} strokeWidth={1.5} className="text-muted" />
-        <p className="text-sm text-muted">Couldn&apos;t load this molecule from PubChem.</p>
-      </div>
+      <ErrorBox>Couldn&apos;t load this molecule from PubChem.</ErrorBox>
     );
   }
 

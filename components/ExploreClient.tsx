@@ -1,8 +1,9 @@
 "use client";
 
+import ErrorBox from "@/components/ErrorBox";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Search, Filter, Sparkles, ChevronRight, AlertCircle } from "lucide-react";
+import { ArrowLeft, Search, Filter, Sparkles, ChevronRight } from "lucide-react";
 import TopicRow from "@/components/TopicRow";
 import type { Topic } from "@/lib/content";
 import { API_URL } from "@/lib/apiUrl";
@@ -150,10 +151,7 @@ export default function ExploreClient({ topics }: { topics: Topic[] }) {
       </div>
 
       {rateLimitMessage && (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl bg-sticky p-4">
-          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
-          <p className="text-sm text-ink">{rateLimitMessage}</p>
-        </div>
+        <ErrorBox className="mt-4">{rateLimitMessage}</ErrorBox>
       )}
 
       {aiState === "loading" && (

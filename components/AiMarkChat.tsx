@@ -1,4 +1,5 @@
-import { Check, Lightbulb, Loader2, RotateCcw, X } from "lucide-react";
+import { Check, Lightbulb, Loader2, X } from "lucide-react";
+import ErrorBox from "@/components/ErrorBox";
 import FormulaText from "@/components/FormulaText";
 import { displayText, formatMarks } from "@/lib/boardText";
 import { formatFormula } from "@/lib/formatFormula";
@@ -36,16 +37,9 @@ export default function AiMarkChat({ answer, reply }: { answer: string; reply: C
       )}
 
       {reply.kind === "error" && (
-        <Bubble>
-          <p className="text-sm text-ink">{reply.message}</p>
-          <button
-            onClick={reply.onRetry}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-pen bg-card px-3 py-1.5 text-xs font-semibold text-pen"
-          >
-            <RotateCcw size={14} strokeWidth={1.5} />
-            Retry
-          </button>
-        </Bubble>
+        <ErrorBox className="mr-4 self-start" onRetry={reply.onRetry}>
+          {reply.message}
+        </ErrorBox>
       )}
 
       {reply.kind === "result" && <Result result={reply.result} stale={reply.stale} />}

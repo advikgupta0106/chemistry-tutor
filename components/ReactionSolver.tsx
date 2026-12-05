@@ -1,7 +1,8 @@
 "use client";
 
+import ErrorBox from "@/components/ErrorBox";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import FormulaText from "@/components/FormulaText";
 import { formatFormula, normalizeReactionInput } from "@/lib/formatFormula";
 import { API_URL } from "@/lib/apiUrl";
@@ -256,10 +257,7 @@ function SolveTab({ topics }: { topics: Topic[] }) {
       </button>
 
       {state === "error" && (
-        <div className="mt-5 flex items-start gap-3 rounded-2xl bg-sticky p-4">
-          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
-          <p className="text-sm text-ink">{errorMessage}</p>
-        </div>
+        <ErrorBox className="mt-5">{errorMessage}</ErrorBox>
       )}
 
       {result && (

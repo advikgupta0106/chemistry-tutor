@@ -11,7 +11,6 @@ import {
   Clock,
   Flag,
   Loader2,
-  RotateCcw,
   X,
 } from "lucide-react";
 import FormulaText from "@/components/FormulaText";
@@ -36,6 +35,7 @@ import {
   type WrittenMark,
 } from "@/lib/sectionTest";
 import AiMarkChat from "@/components/AiMarkChat";
+import ErrorBox from "@/components/ErrorBox";
 import { TYPE_LABEL } from "@/components/PastPapersClient";
 import { displayText, formatMarks } from "@/lib/boardText";
 import { fmtDuration } from "@/components/TestHistoryList";
@@ -699,15 +699,9 @@ function Results({
         )}
         {marking && <p className="mt-2 text-xs text-muted">Written answers still being marked count as 0 for now.</p>}
         {errors.length > 0 && !marking && (
-          <div className="mt-3 flex items-center justify-between rounded-lg border border-grid bg-sticky px-3 py-2">
-            <p className="text-xs text-ink">
-              {errors.length} answer{errors.length > 1 ? "s" : ""} couldn’t be marked yet.
-            </p>
-            <button onClick={retryAll} className="inline-flex items-center gap-1 text-xs font-semibold text-ink">
-              <RotateCcw size={13} strokeWidth={1.5} />
-              Retry
-            </button>
-          </div>
+          <ErrorBox className="mt-3" onRetry={retryAll}>
+            {errors.length} answer{errors.length > 1 ? "s" : ""} couldn’t be marked yet.
+          </ErrorBox>
         )}
       </div>
 
@@ -810,7 +804,7 @@ function ResultRow({
           {mark?.status === "pending" || isCurrent ? (
             <span className="text-xs font-normal text-muted">marking…</span>
           ) : mark?.status === "error" ? (
-            <span className="text-xs font-normal text-ink">not marked</span>
+            <span className="text-xs font-normal text-red-text">not marked</span>
           ) : (
             `${formatMarks(honest)} / ${q.marks}`
           )}

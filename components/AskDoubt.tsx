@@ -1,7 +1,8 @@
 "use client";
 
+import ErrorBox from "@/components/ErrorBox";
 import { useState } from "react";
-import { AlertCircle, MessageCircleQuestion } from "lucide-react";
+import { MessageCircleQuestion } from "lucide-react";
 import FormulaText from "@/components/FormulaText";
 import { formatFormula, formatChapterText } from "@/lib/formatFormula";
 import type { Chapter } from "@/lib/content";
@@ -99,10 +100,7 @@ export default function AskDoubt({
       </div>
 
       {state === "error" && (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl bg-sticky p-4">
-          <AlertCircle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink" />
-          <p className="text-sm text-ink">{errorMessage}</p>
-        </div>
+        <ErrorBox className="mt-4">{errorMessage}</ErrorBox>
       )}
 
       {pairs.length > 0 && (
