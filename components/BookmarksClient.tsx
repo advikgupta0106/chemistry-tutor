@@ -41,9 +41,7 @@ export default function BookmarksClient({
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <h1 className="text-lg font-bold text-ink">Bookmarks</h1>
-      <p className="text-sm text-muted">Topics and molecules you&apos;ve saved.</p>
+    <div>
 
       {isEmpty && (
         <div className="mt-10 flex flex-col items-center gap-2 text-center">

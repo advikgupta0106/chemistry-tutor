@@ -1,8 +1,6 @@
-import NotebookClient from "@/components/NotebookClient";
-import { pageMetadata } from "@/lib/pageMetadata";
+import { redirect } from "next/navigation";
 
-export const metadata = pageMetadata("Notebook", "Your saved notes and answers from across the app.");
-
-export default function NotebookPage() {
-  return <NotebookClient />;
+// Notes and bookmarks now live together under Me > Saved.
+export default function OldNotebookPage() {
+  redirect("/saved?tab=notes");
 }

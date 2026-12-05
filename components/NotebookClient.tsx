@@ -41,12 +41,8 @@ export default function NotebookClient() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-lg font-bold text-ink">Notebook</h1>
-          <p className="text-sm text-muted">Your saved notes.</p>
-        </div>
+    <div>
+      <div className="flex justify-end">
         <button
           onClick={openNewForm}
           className="flex h-9 w-9 items-center justify-center rounded-full bg-pen"

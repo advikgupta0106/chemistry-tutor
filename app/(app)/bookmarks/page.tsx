@@ -1,14 +1,6 @@
-import BookmarksClient from "@/components/BookmarksClient";
-import { getAllTopics, getAllMolecules } from "@/lib/content";
-import { pageMetadata } from "@/lib/pageMetadata";
+import { redirect } from "next/navigation";
 
-export const metadata = pageMetadata(
-  "Bookmarks",
-  "Your saved chapters and molecules, all in one place."
-);
-
-export default function BookmarksPage() {
-  const allTopics = getAllTopics();
-  const allMolecules = getAllMolecules();
-  return <BookmarksClient allTopics={allTopics} allMolecules={allMolecules} />;
+// Notes and bookmarks now live together under Me > Saved.
+export default function OldBookmarksPage() {
+  redirect("/saved?tab=bookmarks");
 }
