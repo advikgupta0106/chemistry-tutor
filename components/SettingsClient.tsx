@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 import AppearancePicker from "@/components/AppearancePicker";
@@ -78,11 +79,10 @@ export default function SettingsClient() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <h1 className="text-lg font-bold text-ink">Settings</h1>
-      <p className="text-sm text-muted">Manage your account and local data.</p>
+    <div>
+      <PageHeader title="Me" description="Class, appearance and the data saved on this device." />
 
-      <div className="mt-6 rounded-2xl border border-grid bg-card p-4">
+      <div className="rounded-2xl border border-grid bg-card p-4">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pen-tint text-lg font-bold text-pen">
             {name.trim() ? name.trim()[0].toUpperCase() : "?"}

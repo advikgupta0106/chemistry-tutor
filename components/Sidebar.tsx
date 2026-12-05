@@ -2,53 +2,32 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  LayoutDashboard,
-  Compass,
-  FlaskConical,
-  Atom,
-  PenLine,
-  NotebookText,
-  Bookmark,
-  TrendingUp,
-  Settings,
-} from "lucide-react";
 import Logo from "@/components/Logo";
+import { SECTIONS, sectionFor } from "@/lib/nav";
 
-const ITEMS = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/explore", label: "Explore", icon: Compass },
-  { href: "/reactions", label: "Reactions", icon: FlaskConical },
-  { href: "/molecules", label: "Molecules", icon: Atom },
-  { href: "/practice", label: "Practice", icon: PenLine },
-  { href: "/notebook", label: "Notebook", icon: NotebookText },
-  { href: "/bookmarks", label: "Bookmarks", icon: Bookmark },
-  { href: "/progress", label: "Progress", icon: TrendingUp },
-  { href: "/settings", label: "Settings", icon: Settings },
-];
-
+// Desktop (1024px and up). The active item comes from the URL only.
 export default function Sidebar() {
-  const pathname = usePathname();
+  const current = sectionFor(usePathname())?.id;
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-grid bg-card px-4 py-6 md:flex">
-      <div className="px-2 pb-8">
-        <Logo size="sm" />
-      </div>
-
-      <nav className="flex flex-1 flex-col gap-1">
-        {ITEMS.map(({ href, label, icon: Icon }) => {
-          const active = pathname.startsWith(href);
+    <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-grid bg-card px-4 py-6 lg:flex">
+      <Link href="/dashboard" className="mb-8 flex h-11 items-center self-start rounded-lg px-3" aria-label="Atomica, go to Today">
+        <Logo />
+      </Link>
+      <nav aria-label="Main" className="flex flex-col gap-1">
+        {SECTIONS.map(({ id, href, label, icon: Icon }) => {
+          const active = id === current;
           return (
             <Link
-              key={href}
+              key={id}
               href={href}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
-                active ? "bg-pen text-paper" : "text-pen hover:bg-pen-tint"
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] ${
+                active ? "bg-pen-tint font-semibold text-pen" : "font-medium text-muted hover:bg-paper"
               }`}
             >
-              <Icon size={18} strokeWidth={1.5} />
-              <span className={active ? "font-medium" : ""}>{label}</span>
+              <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+              {label}
             </Link>
           );
         })}

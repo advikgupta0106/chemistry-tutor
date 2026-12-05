@@ -119,6 +119,55 @@ body {
   }
 }
 
+/* Type scale. These are the only text sizes. */
+@layer components {
+  .text-page-title {
+    font-family: var(--font-poppins), var(--font-inter), sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 32px;
+  }
+  @media (min-width: 640px) {
+    .text-page-title {
+      font-size: 28px;
+      line-height: 36px;
+    }
+  }
+  .text-section {
+    font-family: var(--font-poppins), var(--font-inter), sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .text-card-title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .text-body {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .text-small {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .text-label {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--muted);
+  }
+  .text-big-number {
+    font-family: var(--font-poppins), var(--font-inter), sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
 /* 22px graph grid: page background only. */
 .graph-page {
   background-color: var(--paper);
@@ -171,6 +220,15 @@ body {
    reads the same on any surface. 4.82:1 light, 6.14:1 dark. */
 .error-tint {
   background-color: color-mix(in srgb, var(--red-text) 8%, var(--card));
+}
+
+/* Selected state for pickers, tabs, segmented controls and chips: pen-tint
+   background, 1.5px pen border, pen text. Never a solid pen fill. */
+.selected {
+  background-color: var(--pen-tint);
+  border-color: var(--pen);
+  border-width: 1.5px;
+  color: var(--pen);
 }
 
 /* A formula written in blue pen. */

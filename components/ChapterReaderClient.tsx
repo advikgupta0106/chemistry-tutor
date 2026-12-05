@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Beaker, Bookmark, Check, ChevronRight, PenLine } from "lucide-react";
+import { Beaker, Bookmark, Check, ChevronRight, PenLine } from "lucide-react";
 import type { Topic, Chapter, Molecule } from "@/lib/content";
 import FormulaText from "@/components/FormulaText";
 import { formatChapterText } from "@/lib/formatFormula";
 import { isChapterRead, markChapterRead, unmarkChapterRead, getProgress } from "@/lib/progress";
+import PageHeader from "@/components/PageHeader";
 import AskDoubt from "@/components/AskDoubt";
 import ChapterQuiz from "@/components/ChapterQuiz";
 import ReportError from "@/components/ReportError";
@@ -45,23 +46,19 @@ export default function ChapterReaderClient({
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <Link
-            href={`/explore/${topic.id}`}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-card"
-          >
-            <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
-          </Link>
-          <div className="min-w-0">
-            <p className="text-xs text-muted">{topic.short_title ?? topic.title}</p>
-            <h1 className="truncate text-lg font-bold text-ink">
-              {chapter.number}. {chapter.title}
-            </h1>
-          </div>
-        </div>
-        {hasContent && (
+    // Reading column: 720px, about 68 characters a line.
+    <div className="max-w-[720px]">
+      <PageHeader
+        title={chapter.title}
+        breadcrumb={[
+          { label: "Learn", href: "/explore" },
+          {
+            label: `${topic.title} · Topic ${topic.chapters.findIndex((c) => c.id === chapter.id) + 1} of ${topic.chapters.length}`,
+            href: `/explore/${topic.id}`,
+          },
+        ]}
+        actions={
+        hasContent && (
           <button
             onClick={() => setQuizMode(true)}
             className="flex shrink-0 items-center gap-1.5 rounded-xl bg-pen px-3 py-2 text-xs font-semibold text-paper"
@@ -69,11 +66,12 @@ export default function ChapterReaderClient({
             <PenLine size={14} strokeWidth={2} />
             Practice
           </button>
-        )}
-      </div>
+        )
+        }
+      />
 
       {chapter.summary && (
-        <p className="mt-5 text-sm text-muted"><FormulaText text={formatChapterText(chapter.summary)} /></p>
+        <p className="text-sm text-muted"><FormulaText text={formatChapterText(chapter.summary)} /></p>
       )}
 
       {!hasContent && (

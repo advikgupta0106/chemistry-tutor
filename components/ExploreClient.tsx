@@ -1,9 +1,10 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import ErrorBox from "@/components/ErrorBox";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Search, Filter, Sparkles, ChevronRight } from "lucide-react";
+import { Search, Sparkles, ChevronRight } from "lucide-react";
 import TopicRow from "@/components/TopicRow";
 import type { Topic } from "@/lib/content";
 import { API_URL } from "@/lib/apiUrl";
@@ -120,23 +121,10 @@ export default function ExploreClient({ topics }: { topics: Topic[] }) {
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-card"
-          >
-            <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
-          </Link>
-          <h1 className="text-lg font-bold text-ink">Explore Topics</h1>
-        </div>
-        <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
-          <Filter size={16} strokeWidth={1.5} className="text-pen" />
-        </button>
-      </div>
+    <div>
+      <PageHeader title="Learn" description="Pick a chapter to read, or ask a question." />
 
-      <div className="relative mt-5">
+      <div className="relative">
         <Search size={18} strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
         <input
           type="text"

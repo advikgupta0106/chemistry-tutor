@@ -1,8 +1,8 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, RotateCcw, Sparkles, Timer, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, RotateCcw, Sparkles, X } from "lucide-react";
 import AiMarkChat from "@/components/AiMarkChat";
 import TestHistoryList from "@/components/TestHistoryList";
 import TopicIcon from "@/components/TopicIcon";
@@ -77,35 +77,17 @@ export default function PastPapersClient({
 
   if (!chapter) {
     return (
-      <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-        <Link href="/practice" className="on-paper inline-flex items-center gap-1.5 text-sm text-pen">
-          <ArrowLeft size={16} strokeWidth={1.5} />
-          Practice
-        </Link>
-        <h1 className="mt-3 text-lg font-bold text-ink">Past board questions</h1>
-        <p className="mt-1 text-sm text-muted">
-          Class 10 chemistry from CBSE Science board papers, 2022–2026, marked with the official marking schemes.
-        </p>
+      <div>
+        <PageHeader
+          title="Practice"
+          description="Class 10 chemistry from CBSE Science board papers, 2022 to 2026, marked with the official marking schemes."
+        />
 
         {userClass === "11" && (
           <p className="mt-4 rounded-xl border border-grid bg-paper p-3 text-sm text-muted">
             These are Class 10 questions. You can still practise them, or switch class in Settings.
           </p>
         )}
-
-        <Link
-          href="/past-papers/test"
-          className="mt-5 flex items-center gap-3 rounded-2xl border border-pen bg-pen-tint p-4 hover:border-pen"
-        >
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pen-tint">
-            <Timer size={20} strokeWidth={1.5} className="text-pen" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-ink">Chemistry section tests</p>
-            <p className="mt-0.5 text-xs text-muted">Timed like the board exam, marked when you submit</p>
-          </div>
-          <ChevronRight size={18} strokeWidth={1.5} className="shrink-0 text-muted" />
-        </Link>
 
         <TestHistoryList limit={5} />
 
@@ -138,15 +120,16 @@ export default function PastPapersClient({
   const availableMarks = new Set(chapterQuestions.map((q) => q.marks));
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
+    <div>
+      <PageHeader title="Practice" />
       <button
         onClick={() => setChapterId(null)}
-        className="on-paper inline-flex items-center gap-1.5 text-sm text-pen"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm text-pen"
       >
-        <ArrowLeft size={16} strokeWidth={1.5} />
-        Chapters
+        <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
+        All chapters
       </button>
-      <h1 className="mt-3 text-lg font-bold text-ink">{chapter.title}</h1>
+      <h2 className="text-section mt-1 text-ink">{chapter.title}</h2>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by marks">
         <FilterChip active={marksFilter === null} onClick={() => pickMarks(null)}>

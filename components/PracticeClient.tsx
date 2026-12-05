@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, X, RotateCcw } from "lucide-react";
@@ -98,8 +99,8 @@ export default function PracticeClient({
 
   if (classQuestions.length === 0) {
     return (
-      <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-        <h1 className="text-lg font-bold text-ink">Practice</h1>
+      <div>
+        <PageHeader title="Practice" description="Multiple-choice questions, one at a time." />
         <p className="mt-4 text-sm text-muted">No questions available yet.</p>
       </div>
     );
@@ -108,9 +109,9 @@ export default function PracticeClient({
   if (finished) {
     const wrong = answered.filter((a) => !a.correct);
     return (
-      <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-        <h1 className="text-lg font-bold text-ink">Practice</h1>
-        <div className="mt-5 rounded-2xl border border-grid bg-card p-6 text-center">
+      <div>
+        <PageHeader title="Practice" description="Multiple-choice questions, one at a time." />
+        <div className="rounded-2xl border border-grid bg-card p-6 text-center">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your Score</p>
           <p className="mt-1 text-3xl font-bold text-ink">
             {score} / {total}
@@ -155,9 +156,9 @@ export default function PracticeClient({
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
+    <div>
+      <PageHeader title="Practice" description="Multiple-choice questions, one at a time." />
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-bold text-ink">Practice</h1>
         <p className="text-sm text-muted">
           Question {index + 1} of {total}
         </p>

@@ -1,8 +1,8 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, Bookmark } from "lucide-react";
+import { ArrowRight, Bookmark } from "lucide-react";
 import type { Mechanism } from "@/lib/content";
 import MechanismStructure from "@/components/MechanismStructure";
 
@@ -69,17 +69,10 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
   const current = mechanism.steps.find((s) => s.number === activeStep) ?? mechanism.steps[0];
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-4xl md:px-10">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
-            <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
-          </Link>
-          <h1 className="text-lg font-bold text-ink">{mechanism.title}</h1>
-        </div>
-      </div>
+    <div>
+      <PageHeader title={mechanism.title} breadcrumb={[{ label: "Learn", href: "/explore" }, { label: "Mechanisms" }]} />
 
-      <div className="mt-5 flex gap-6 border-b border-grid">
+      <div className="flex gap-6 border-b border-grid">
         {(["Steps", "Overview"] as const).map((t) => (
           <button
             key={t}

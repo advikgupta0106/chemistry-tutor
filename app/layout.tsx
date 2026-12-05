@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import ThemeSync from "@/components/ThemeSync";
@@ -28,6 +28,9 @@ const jetbrains = JetBrains_Mono({
 
 const SITE_NAME = "Atomica";
 const SITE_DESCRIPTION = "Your intelligent companion for chemistry mastery.";
+
+// viewport-fit=cover lets the bottom tab bar pad for the phone's safe area.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

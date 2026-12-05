@@ -1,8 +1,9 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, Circle, Bookmark, ChevronRight } from "lucide-react";
+import { Check, Circle, Bookmark, ChevronRight } from "lucide-react";
 import type { Topic } from "@/lib/content";
 import TopicIcon from "@/components/TopicIcon";
 import { getProgress, isChapterRead, type ProgressData } from "@/lib/progress";
@@ -30,14 +31,11 @@ export default function TopicDetailClient({ topic }: { topic: Topic }) {
     : 0;
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/explore" className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
-            <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
-          </Link>
-          <h1 className="text-lg font-bold text-ink">{topic.title}</h1>
-        </div>
+    <div>
+      <PageHeader
+        title={topic.title}
+        breadcrumb={[{ label: "Learn", href: "/explore" }, { label: "Chapters", href: "/explore" }]}
+        actions={
         <button
           onClick={handleToggleBookmark}
           className="flex h-9 w-9 items-center justify-center rounded-full bg-card"
@@ -48,9 +46,10 @@ export default function TopicDetailClient({ topic }: { topic: Topic }) {
             className={bookmarked ? "fill-pen text-pen" : "text-muted"}
           />
         </button>
-      </div>
+        }
+      />
 
-      <div className="mt-5 flex items-center gap-3">
+      <div className="flex items-center gap-3">
         <TopicIcon icon={topic.icon} tint={topic.tint} topicId={topic.id} />
         <div className="min-w-0 flex-1">
           <p className="text-sm text-muted">

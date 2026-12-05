@@ -1,10 +1,10 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
-  ArrowLeft,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -158,7 +158,7 @@ export default function SectionTestClient({
     setTest(null);
   }
 
-  if (!loaded) return <div className="mx-auto max-w-md px-6 pt-8 md:max-w-2xl md:px-10" />;
+  if (!loaded) return <div />;
 
   if (!test) return <Setup questions={questions} onStart={start} />;
 
@@ -197,18 +197,13 @@ function Setup({ questions, onStart }: { questions: BoardQuestion[]; onStart: (m
     bp.map((b) => `${b.count} ${SLOT_LABEL[b.kind]}`).join(" · ");
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <Link href="/past-papers" className="on-paper inline-flex items-center gap-1.5 text-sm text-pen">
-        <ArrowLeft size={16} strokeWidth={1.5} />
-        Past board questions
-      </Link>
-      <h1 className="mt-3 text-lg font-bold text-ink">Chemistry section tests</h1>
-      <p className="mt-1 text-sm text-muted">
-        Class 10 · {questions.length} real CBSE board questions. Timed like the board exam (3 hours for 80 marks). You
-        see answers and marks only after you submit.
-      </p>
+    <div>
+      <PageHeader
+        title="Practice"
+        description={`Class 10 · ${questions.length} real CBSE board questions. Timed like the board exam (3 hours for 80 marks). You see answers and marks only after you submit.`}
+      />
 
-      <div className="mt-5 flex flex-col gap-3">
+      <div className="flex flex-col gap-3">
         <ModeCard
           title="Quick test"
           minutes={QUICK_MINUTES}
@@ -291,8 +286,8 @@ function InTest({
     }));
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-4 pt-6 md:max-w-2xl md:px-10">
-      <div className="sticky top-0 z-10 -mx-6 border-b border-grid bg-card px-6 py-3 md:-mx-10 md:px-10">
+    <div className="-mt-6 lg:-mt-10">
+      <div className="sticky top-0 z-10 -mx-4 border-b border-grid bg-card px-4 py-3 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-ink">{test.mode === "quick" ? "Quick test" : "Section test"}</p>
           <p
@@ -378,7 +373,7 @@ function InTest({
       </div>
 
       {/* Sits above the tab bar on phones, at the bottom of the window on desktop. */}
-      <div className="sticky bottom-[4.25rem] z-10 -mx-6 mt-4 grid grid-cols-3 gap-3 border-t border-grid bg-card px-6 py-3 md:bottom-0 md:-mx-10 md:px-10">
+      <div className="sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-10 -mx-4 mt-4 grid grid-cols-3 gap-3 border-t border-grid bg-card px-4 py-3 sm:-mx-6 sm:px-6 lg:bottom-0 lg:-mx-10 lg:px-10">
         <button
           onClick={() => go(index - 1)}
           disabled={index === 0}
@@ -644,14 +639,11 @@ function Results({
   const markedCount = toMark.length - pending.length;
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <Link href="/past-papers" className="on-paper inline-flex items-center gap-1.5 text-sm text-pen">
-        <ArrowLeft size={16} strokeWidth={1.5} />
-        Past board questions
-      </Link>
-      <h1 className="mt-3 text-lg font-bold text-ink">
-        {test.mode === "quick" ? "Quick test" : "Section test"} results
-      </h1>
+    <div>
+      <PageHeader
+        title={`${test.mode === "quick" ? "Quick test" : "Section test"} results`}
+        breadcrumb={[{ label: "Practice", href: "/past-papers" }, { label: "Section tests" }]}
+      />
       {test.autoSubmitted && <p className="mt-2 rounded-lg bg-hl-orange px-3 py-2 text-sm font-semibold text-bench">Time ran out, so your test was submitted automatically.</p>}
 
       {marking && (

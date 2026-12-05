@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useState } from "react";
 import { Search, FlaskConical, Beaker, ChevronUp } from "lucide-react";
 import { chapterColour } from "@/lib/chapterColour";
@@ -44,11 +45,10 @@ export default function ReactionsClient({
   });
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <h1 className="text-lg font-bold text-ink">Reactions</h1>
-      <p className="text-sm text-muted">Solve, balance and browse reactions from the syllabus.</p>
+    <div>
+      <PageHeader title="Learn" description="Solve, balance and browse reactions from the syllabus." />
 
-      <div className="mt-6">
+      <div>
         <ReactionSolver topics={topics} />
       </div>
 

@@ -128,7 +128,7 @@ export default function ChapterQuiz({
 
   if (loadState === "loading") {
     return (
-      <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
+      <div className="max-w-[720px]">
         {header}
         <div className="mt-10 flex flex-col items-center gap-3 py-10">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-grid border-t-pen" />
@@ -140,7 +140,7 @@ export default function ChapterQuiz({
 
   if (loadState === "error") {
     return (
-      <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
+      <div className="max-w-[720px]">
         {header}
         <ErrorBox className="mt-5" onRetry={loadFresh}>
           {errorMessage}
@@ -152,7 +152,7 @@ export default function ChapterQuiz({
   if (finished) {
     const wrong = answered.filter((a) => !a.correct);
     return (
-      <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
+      <div className="max-w-[720px]">
         {header}
         <div className="mt-5 rounded-2xl border border-grid bg-card p-6 text-center">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your Score</p>
@@ -199,7 +199,7 @@ export default function ChapterQuiz({
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
+    <div className="max-w-[720px]">
       {header}
 
       <div className="mt-4 flex items-center justify-between">

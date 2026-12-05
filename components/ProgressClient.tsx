@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import StatCard from "@/components/StatCard";
 import ProgressRing from "@/components/ProgressRing";
@@ -28,11 +29,10 @@ export default function ProgressClient({ topics }: { topics: Topic[] }) {
   const totalCorrect = progressData.answers.filter((a) => a.correct).length;
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <h1 className="text-lg font-bold text-ink">Progress</h1>
-      <p className="text-sm text-muted">Your real learning stats, tracked on this device.</p>
+    <div>
+      <PageHeader title="Me" description="Your learning stats, tracked on this device." />
 
-      <div className="mt-6 grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <StatCard label="Topics Learned" value={String(stats.topicsLearned)} tint="purple" />
         <StatCard label="Practice Score" value={`${stats.practiceScorePercent}%`} tint="plain" />
         <StatCard label="Reactions Solved" value={String(stats.reactionsSolved)} tint="green" />

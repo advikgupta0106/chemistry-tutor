@@ -2,41 +2,32 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Compass, Atom, NotebookText, TrendingUp, Settings } from "lucide-react";
+import { SECTIONS, sectionFor } from "@/lib/nav";
 
-const TABS = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/explore", label: "Explore", icon: Compass },
-  { href: "/molecules", label: "Molecules", icon: Atom },
-  { href: "/notebook", label: "Notebook", icon: NotebookText },
-  { href: "/progress", label: "Progress", icon: TrendingUp },
-  // Was "/profile", which doesn't exist as a route (a broken link) —
-  // /settings is the closest real equivalent (account + local data).
-  { href: "/settings", label: "Settings", icon: Settings },
-];
-
+// Below 1024px. 64px tall plus the phone's safe area. The active item comes
+// from the URL only.
 export default function BottomTabBar() {
-  const pathname = usePathname();
+  const current = sectionFor(usePathname())?.id;
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-grid bg-card md:hidden">
-      <div className="mx-auto flex max-w-md items-center justify-between px-2 py-2">
-        {TABS.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-grid bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
+    >
+      <div className="mx-auto flex h-16 max-w-xl items-center gap-1 px-2">
+        {SECTIONS.map(({ id, href, label, icon: Icon }) => {
+          const active = id === current;
           return (
             <Link
-              key={href}
+              key={id}
               href={href}
-              className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg py-1.5 ${active ? "bg-pen-tint" : ""}`}
+              aria-current={active ? "page" : undefined}
+              className={`flex h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg text-[13px] ${
+                active ? "bg-pen-tint font-semibold text-pen" : "font-medium text-muted hover:bg-paper"
+              }`}
             >
-              <Icon
-                size={20}
-                strokeWidth={1.5}
-                className={active ? "text-pen" : "text-muted"}
-              />
-              <span className={`truncate text-[11px] ${active ? "font-medium text-pen" : "text-muted"}`}>
-                {label}
-              </span>
+              <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+              {label}
             </Link>
           );
         })}

@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import StatCard from "@/components/StatCard";
@@ -8,19 +9,15 @@ import ProgressRing from "@/components/ProgressRing";
 import ContinueLearningBanner from "@/components/ContinueLearningBanner";
 import type { Topic } from "@/lib/content";
 import { getProgress, isChapterRead, computeStats, type ComputedStats } from "@/lib/progress";
-import { getUserName, onUserNameChange } from "@/lib/userName";
 import { useUserClass, topicMatchesUserClass } from "@/lib/userClass";
 
 export default function DashboardClient({ topics }: { topics: Topic[] }) {
   const [stats, setStats] = useState<ComputedStats | null>(null);
-  const [userName, setUserNameState] = useState<string | null>(null);
   const userClass = useUserClass();
   const classTopics = topics.filter((t) => topicMatchesUserClass(t.class, userClass));
 
   useEffect(() => {
     setStats(computeStats(getProgress(), classTopics));
-    setUserNameState(getUserName());
-    return onUserNameChange(() => setUserNameState(getUserName()));
     // Deliberately re-runs only when userClass changes, not on every
     // render — classTopics/topics are omitted since they'd otherwise be a
     // new array reference each render.
@@ -38,17 +35,10 @@ export default function DashboardClient({ topics }: { topics: Topic[] }) {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pb-10 pt-8 md:px-10">
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-ink">Dashboard</h1>
-          <p className="text-sm text-muted">
-            {userName ? `Welcome back, ${userName}!` : "Welcome back!"}
-          </p>
-        </div>
-      </div>
+    <div>
+      <PageHeader title="Today" />
 
-      <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <StatCard label="Topics Learned" value={String(stats.topicsLearned)} tint="purple" />
         <StatCard label="Practice Score" value={`${stats.practiceScorePercent}%`} tint="plain" />
         <StatCard label="Reactions Solved" value={String(stats.reactionsSolved)} tint="green" />

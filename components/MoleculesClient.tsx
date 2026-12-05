@@ -1,10 +1,11 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import ErrorBox from "@/components/ErrorBox";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Search, Sparkles, Box } from "lucide-react";
+import { Search, Sparkles, Box } from "lucide-react";
 import type { Molecule } from "@/lib/content";
 import FormulaText from "@/components/FormulaText";
 import { formatFormula } from "@/lib/formatFormula";
@@ -148,21 +149,13 @@ export default function MoleculesClient({ molecules }: { molecules: Molecule[] }
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
-      <div className="flex items-center gap-3">
-        <Link
-          href="/"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-card"
-        >
-          <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
-        </Link>
-        <h1 className="text-lg font-bold text-ink">Molecules</h1>
-      </div>
-      <p className="mt-2 text-sm text-muted">
-        Browse the syllabus set, or search any molecule by name, formula, or description.
-      </p>
+    <div>
+      <PageHeader
+        title="Learn"
+        description="Browse the syllabus set, or search any molecule by name, formula or description."
+      />
 
-      <div className="relative mt-5">
+      <div className="relative">
         <Search size={18} strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
         <input
           type="text"
