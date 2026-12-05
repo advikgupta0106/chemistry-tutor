@@ -98,6 +98,7 @@
   --color-bench-panel: var(--bench-panel);
 
   --font-sans: var(--font-inter);
+  --font-heading: var(--font-poppins);
 }
 
 body {

@@ -7,7 +7,8 @@ import QuickActions from "@/components/QuickActions";
 import { chapterColour } from "@/lib/chapterColour";
 import { computeStreak, getProgress, relativeLabel, type ProgressData } from "@/lib/progress";
 import { getAttempts, type PastPaperAttempt } from "@/lib/pastPaperAttempts";
-import { chapterReadiness, QUESTIONS_FOR_FULL_WEIGHT, type BoardIndex } from "@/lib/readiness";
+import ReadinessRing from "@/components/ReadinessRing";
+import { boardReadiness, type BoardIndex } from "@/lib/readiness";
 import { getUserName, onUserNameChange } from "@/lib/userName";
 import { useUserClass, topicMatchesUserClass } from "@/lib/userClass";
 
@@ -74,8 +75,8 @@ export default function HomeClient({ topics, board }: { topics: HomeTopic[]; boa
   const { progress, attempts } = saved;
 
   const mine = topics.filter((t) => topicMatchesUserClass(t.class, userClass));
-  const ready = new Map(mine.map((t) => [t.id, chapterReadiness(t, progress, attempts, board)]));
-  const percent = mine.length ? Math.round(([...ready.values()].reduce((s, v) => s + v, 0) / mine.length) * 100) : 0;
+  const { overall, byChapter: ready } = boardReadiness(mine, progress, attempts, board);
+  const percent = Math.round(overall * 100);
   const streak = computeStreak(progress.activityDates);
 
   const boardChapters = new Set(Object.values(board).map((q) => q.chapterId));
@@ -96,7 +97,9 @@ export default function HomeClient({ topics, board }: { topics: HomeTopic[]; boa
             {streak === 0 ? "Start your streak" : `${streak}-day streak`}
           </span>
         </div>
-        <ReadinessRing percent={percent} />
+        <div className="shrink-0 rounded-2xl border border-grid bg-card p-3">
+          <ReadinessRing percent={percent} />
+        </div>
       </div>
 
       {today && (
@@ -158,11 +161,6 @@ export default function HomeClient({ topics, board }: { topics: HomeTopic[]; boa
         </h2>
         <QuickActions />
       </section>
-
-      <p className="mt-8 text-xs text-muted">
-        Board readiness is half sections read and half marks on questions, counted fully after{" "}
-        {QUESTIONS_FOR_FULL_WEIGHT} questions per chapter.
-      </p>
     </div>
   );
 }
@@ -176,38 +174,5 @@ function Sticky({ label, task, colour, tilt }: { label: string; task: Task; colo
         <span className="mt-1 text-sm text-ink">{task.detail}</span>
       </Link>
     </li>
-  );
-}
-
-function ReadinessRing({ percent }: { percent: number }) {
-  const radius = 40;
-  const around = 2 * Math.PI * radius;
-  return (
-    <div className="flex shrink-0 flex-col items-center rounded-2xl border border-grid bg-card p-3">
-      <div
-        className="relative h-20 w-20"
-        role="img"
-        aria-label={`Board readiness ${percent} percent`}
-      >
-        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
-          <circle cx={50} cy={50} r={radius} fill="none" stroke="var(--grid)" strokeWidth={10} />
-          {percent > 0 && (
-            <circle
-              cx={50}
-              cy={50}
-              r={radius}
-              fill="none"
-              stroke="var(--tick)"
-              strokeWidth={10}
-              strokeLinecap="round"
-              strokeDasharray={around}
-              strokeDashoffset={around * (1 - percent / 100)}
-            />
-          )}
-        </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-ink">{percent}%</span>
-      </div>
-      <p className="mt-1 text-xs font-medium text-muted">Board readiness</p>
-    </div>
   );
 }

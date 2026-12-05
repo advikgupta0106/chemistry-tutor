@@ -1,11 +1,17 @@
 import type { ProgressData } from "@/lib/progress";
 import type { PastPaperAttempt } from "@/lib/pastPaperAttempts";
 
-// Board readiness: how ready the student's own work on this device shows
-// them to be, chapter by chapter. Half is sections read, half is questions:
-// marks earned on this chapter's practice and board questions, reaching full
-// weight once they've tried QUESTIONS_FOR_FULL_WEIGHT of them (so one lucky
-// answer doesn't read as "ready").
+// Board readiness. PROVISIONAL: this formula was invented for the prototype
+// and still needs Advik's approval. Everything about it lives in this file.
+//
+// For each chapter of the student's class:
+//   readiness = 0.5 × (sections read ÷ sections in the chapter)
+//             + 0.5 × (average share of marks earned on the questions tried)
+//                   × min(1, questions tried ÷ QUESTIONS_FOR_FULL_WEIGHT)
+// "Questions tried" counts the latest try at each MCQ-practice question and
+// each marked past-paper question in that chapter. The second factor stops one
+// lucky answer from reading as "ready". Overall readiness is the plain average
+// over the chapters. Nothing here is weighted by board-exam marks.
 export const QUESTIONS_FOR_FULL_WEIGHT = 10;
 
 export type BoardIndex = Record<string, { chapterId: string; marks: number }>;
@@ -42,4 +48,19 @@ export function chapterReadiness(
   const average = tried ? [...scores.values()].reduce((s, v) => s + v, 0) / tried : 0;
   const weight = Math.min(1, tried / QUESTIONS_FOR_FULL_WEIGHT);
   return 0.5 * (read / Math.max(1, topic.chapters.length)) + 0.5 * average * weight;
+}
+
+// Shown behind the "How is this worked out?" button, in one sentence.
+export const READINESS_EXPLANATION = `Half comes from the sections you've read and half from your marks on practice and past-paper questions, which count fully once you've tried ${QUESTIONS_FOR_FULL_WEIGHT} in a chapter; the ring is the average over your class's chapters.`;
+
+// Overall readiness (0–1) and each chapter's, for the student's chapters.
+export function boardReadiness(
+  topics: { id: string; chapters: { id: string }[] }[],
+  progress: ProgressData,
+  attempts: Record<string, PastPaperAttempt>,
+  board: BoardIndex
+): { overall: number; byChapter: Map<string, number> } {
+  const byChapter = new Map(topics.map((t) => [t.id, chapterReadiness(t, progress, attempts, board)]));
+  const overall = topics.length ? [...byChapter.values()].reduce((s, v) => s + v, 0) / topics.length : 0;
+  return { overall, byChapter };
 }
