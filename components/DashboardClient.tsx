@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, LayoutGrid } from "lucide-react";
 import StatCard from "@/components/StatCard";
 import ProgressRow from "@/components/ProgressRow";
 import ProgressRing from "@/components/ProgressRing";
@@ -46,15 +45,6 @@ export default function DashboardClient({ topics }: { topics: Topic[] }) {
           <p className="text-sm text-muted">
             {userName ? `Welcome back, ${userName}!` : "Welcome back!"}
           </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button className="relative flex h-10 w-10 items-center justify-center rounded-full bg-card">
-            <Bell size={18} strokeWidth={1.5} className="text-muted" />
-            <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-pen" />
-          </button>
-          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-card">
-            <LayoutGrid size={18} strokeWidth={1.5} className="text-muted" />
-          </button>
         </div>
       </div>
 

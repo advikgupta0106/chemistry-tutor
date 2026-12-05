@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, LayoutGrid, List, Bookmark } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark } from "lucide-react";
 import type { Mechanism } from "@/lib/content";
 import MechanismStructure from "@/components/MechanismStructure";
 
@@ -76,14 +76,6 @@ export default function MechanismClient({ mechanism }: { mechanism: Mechanism })
             <ArrowLeft size={18} strokeWidth={1.5} className="text-ink" />
           </Link>
           <h1 className="text-lg font-bold text-ink">{mechanism.title}</h1>
-        </div>
-        <div className="flex items-center gap-2">
-          <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
-            <List size={16} strokeWidth={1.5} className="text-muted" />
-          </button>
-          <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card">
-            <LayoutGrid size={16} strokeWidth={1.5} className="text-muted" />
-          </button>
         </div>
       </div>
 
