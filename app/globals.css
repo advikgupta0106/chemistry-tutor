@@ -36,6 +36,7 @@
   --sticky-pink: #FFDEEB;
   --sticky-green: #D3F9D8;
   --bench: #1B2233;
+  --grid-strength: 40%;
 
   /* Things drawn ON the bench, which is dark in both themes. These reuse the
      dark theme's ink, muted and grid values and never change. */
@@ -67,6 +68,7 @@
   --sticky-pink: #452A3C;
   --sticky-green: #1F3D2C;
   --bench: #070B14;
+  --grid-strength: 60%;
 }
 
 @theme inline {
@@ -168,52 +170,23 @@ body {
   }
 }
 
-/* 22px graph grid: page background only. */
+/* 24px graph grid on the page background only: the grid token at 40% in
+   light and 60% in dark. Nothing paints over it to hide it. */
 .graph-page {
+  --grid-line: color-mix(in srgb, var(--grid) var(--grid-strength), transparent);
   background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Today's 160px hero band: the same grid at full strength. */
+.grid-hero {
   background-image:
     linear-gradient(to right, var(--grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/*
- * The grid never runs behind words. Text that isn't already on a solid
- * surface (card, sticky, highlighter, …) gets a plain paper patch.
- */
-@layer base {
-  .graph-page
-    :is(h1, h2, h3, p, label):not([class*="bg-"]):not(
-      :is(
-          .bg-card,
-          .bg-pen,
-          .bg-pen-tint,
-          .bg-sticky,
-          .bg-sticky-pink,
-          .bg-sticky-green,
-          .bg-hl-yellow,
-          .bg-hl-pink,
-          .bg-hl-green,
-          .bg-hl-orange,
-          .bg-hl-sky,
-          .bg-hl-lavender,
-          .bg-bench,
-          .bg-paper,
-          .on-paper
-        )
-        *
-    ) {
-    background-color: var(--paper);
-    box-shadow: 0 0 0 4px var(--paper);
-    border-radius: 2px;
-  }
-}
-
-/* The same patch for a whole row (a header, a nav link, a label). */
-.on-paper {
-  background-color: var(--paper);
-  box-shadow: 0 0 0 4px var(--paper);
-  border-radius: 2px;
+  background-size: 24px 24px;
 }
 
 /* Errors and failed requests: red-text on an 8% red-text tint over card, so it

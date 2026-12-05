@@ -90,7 +90,7 @@ export default function HomeClient({ topics, board }: { topics: HomeTopic[]; boa
   return (
     <div className="mx-auto max-w-md px-6 pb-10 pt-8 md:max-w-2xl md:px-10">
       <div className="flex items-center justify-between gap-4">
-        <div className="on-paper min-w-0">
+        <div className="min-w-0">
           <p className="truncate text-sm text-muted">{userName ? `Hello, ${userName}` : "Hello"}</p>
           <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-ink bg-card px-3 py-1 text-sm font-semibold text-ink">
             <Flame size={16} strokeWidth={1.5} aria-hidden="true" />

@@ -50,7 +50,7 @@ export default function ReportError({
       <div className="mt-8 flex justify-center">
         <button
           onClick={() => setOpen(true)}
-          className="on-paper flex items-center gap-1.5 text-xs text-pen"
+          className="flex min-h-11 items-center gap-1.5 text-sm text-pen"
         >
           <Flag size={13} strokeWidth={1.5} />
           Report an error
