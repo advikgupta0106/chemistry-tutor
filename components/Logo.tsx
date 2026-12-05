@@ -1,44 +1,49 @@
-// The wordmark PNG is white letters with a teal atom, which disappears on
-// light paper. Its shape is used as a mask instead, in two slices, so the
-// letters take `ink` and the atom takes `pen` in either theme. Nothing is
-// redrawn: same file, same proportions, same sizes.
-const ASPECT_RATIO = 1041 / 236;
-const MASK = "url(/brand/atomica-wordmark.png) center / 100% 100% no-repeat";
+// The Atomica wordmark as one inline SVG, 28px tall. "at" and "mica" are
+// Poppins 600 (the app always loads it); an atom takes the place of the "o":
+// an orbit ring with the letters' stroke weight, a nucleus and one electron,
+// sized and placed exactly where Poppins puts its "o", on the baseline.
+// Letters use currentColor (ink); the atom uses pen.
+//
+// Units are Poppins at font-size 100, measured in a browser: "at" advances
+// 106.6, "o" 63.8 (ink 3.4 to 60.4, x-height 56.3, overshoot 0.9), "mica"
+// 260.6; the letters' stems are about 13 units thick.
+const AT_ADVANCE = 106.6;
+const O_ADVANCE = 63.8;
+const O_CENTRE_X = AT_ADVANCE + (3.4 + 60.4) / 2;
+const O_CENTRE_Y = -(56.3 - 0.9) / 2;
+const RING_RADIUS = (60.4 - 3.4 - 13) / 2;
+const STROKE = 13;
+const VIEW = { x: 0, y: -80, w: 428, h: 82 };
+const HEIGHT = 28;
 
-// Where the atom sits in the artwork, as a share of its width.
-const ATOM_LEFT = (262 / 1041) * 100;
-const ATOM_RIGHT = (480 / 1041) * 100;
-
-const sizeMap = {
-  sm: { height: 28 },
-  md: { height: 36 },
-  lg: { height: 88 },
-} as const;
-
-export default function Logo({ size = "md" }: { size?: keyof typeof sizeMap }) {
-  const { height } = sizeMap[size];
-  const width = Math.round(height * ASPECT_RATIO);
-  const mask = { mask: MASK, WebkitMask: MASK };
+export default function Logo() {
+  const font = { fontFamily: "var(--font-poppins), Poppins, sans-serif", fontWeight: 600, fontSize: 100 };
+  const electronAngle = -Math.PI / 4;
 
   return (
-    <span
+    <svg
+      viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
+      height={HEIGHT}
+      width={Math.round((HEIGHT * VIEW.w) / VIEW.h)}
       role="img"
       aria-label="Atomica"
-      className="relative block max-w-full"
-      style={{ width, aspectRatio: `${1041} / ${236}` }}
+      className="block text-ink"
     >
-      <span
-        className="absolute inset-0 bg-ink"
-        style={{ ...mask, clipPath: `inset(0 ${100 - ATOM_LEFT}% 0 0)` }}
-      />
-      <span
-        className="absolute inset-0 bg-pen"
-        style={{ ...mask, clipPath: `inset(0 ${100 - ATOM_RIGHT}% 0 ${ATOM_LEFT}%)` }}
-      />
-      <span
-        className="absolute inset-0 bg-ink"
-        style={{ ...mask, clipPath: `inset(0 0 0 ${ATOM_RIGHT}%)` }}
-      />
-    </span>
+      <text x={0} y={0} fill="currentColor" style={font}>
+        at
+      </text>
+      <g fill="var(--pen)">
+        <circle cx={O_CENTRE_X} cy={O_CENTRE_Y} r={RING_RADIUS} fill="none" stroke="var(--pen)" strokeWidth={STROKE} />
+        <circle cx={O_CENTRE_X} cy={O_CENTRE_Y} r={8} />
+        <circle
+          cx={O_CENTRE_X + Math.cos(electronAngle) * (RING_RADIUS + STROKE / 2 + 1)}
+          cy={O_CENTRE_Y + Math.sin(electronAngle) * (RING_RADIUS + STROKE / 2 + 1)}
+          r={7.5}
+        />
+      </g>
+      <text x={AT_ADVANCE + O_ADVANCE} y={0} fill="currentColor" style={font}>
+        mica
+      </text>
+    </svg>
   );
 }
