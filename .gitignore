@@ -53,3 +53,6 @@ content/source/
 # from api/'s dependencies, and never committed
 scripts/.venv/
 .claude/
+
+# Screenshot matrix and contact sheets from the design QA runs
+design-qa/
